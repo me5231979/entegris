@@ -2,7 +2,8 @@
 """Build VUCA for Team Leaders, a web course, into vuca/index.html.
 
 One HTML file with inline CSS, JS, fonts and logos, plus the cover video in
-assets/video/. The build copies both to docs/vuca/ for GitHub Pages.
+assets/video/. The build copies both to docs/vuca/ for GitHub Pages, then builds
+the live simulation in vuca/sim/ (see vuca/sim/build.py).
 Source lives in vuca/src/. Run: python3 vuca/build.py
 """
 import base64, os, re, shutil, sys
@@ -114,6 +115,9 @@ def build():
     for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
         shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
     print(f'web  vuca/index.html  {len(html)/1024:.0f} KB  (+ assets/video, copied to docs/vuca/)')
+    sys.path.insert(0, os.path.join(HERE, 'sim'))
+    import build as sim_build  # vuca/sim/build.py: the live simulation linked from section 06
+    sim_build.build()
 
 if __name__ == '__main__':
     build()

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>mock LMS 2004</title></head><body>
+<script>
+window.calls=[]; window.data={'cmi.completion_status':'unknown'};
+window.API_1484_11={
+ Initialize:function(){calls.push(['init']);return 'true';},
+ GetValue:function(k){calls.push(['get',k]);return data[k]||'';},
+ SetValue:function(k,v){calls.push(['set',k,v]);data[k]=v;return 'true';},
+ Commit:function(){calls.push(['commit']);return 'true';},
+ Terminate:function(){calls.push(['finish']);return 'true';},
+ GetLastError:function(){return '0';},GetErrorString:function(){return '';},GetDiagnostic:function(){return '';}};
+window.msgs=[]; addEventListener('message',function(e){msgs.push(e.data);});
+</script>
+<iframe id="f" src="pkg/index.html?fast=1" style="width:1440px;height:900px;border:0"></iframe></body></html>

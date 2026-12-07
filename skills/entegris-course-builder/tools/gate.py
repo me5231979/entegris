@@ -9,6 +9,7 @@ Checks (on visible text, scripts and styles removed):
   placeholders no {{shortcode}} or __PLACEHOLDER__ left in the build
   h1          exactly one h1 (the cover)
   headlines   every h2 and module h3 has exactly one <em> word and ends in . ? or !
+              (a heading with class ui-label is an interface label and is skipped)
   cites       every <sup class="cite"> points at an existing #src-N
   alts        every <img> has an alt attribute
   classroom   no classroom-only phrasing (web courses are self-paced)
@@ -35,7 +36,9 @@ def main(path, src=None):
     if left: fails.append('placeholders: ' + ', '.join(left))
     n_h1 = len(re.findall(r'<h1[\s>]', body))
     if n_h1 != 1: fails.append(f'h1: expected 1, found {n_h1}')
-    for tag, inner in re.findall(r'<(h2|h3)[^>]*>(.*?)</\1>', body, flags=re.S):
+    for tag, attrs, inner in re.findall(r'<(h2|h3)([^>]*)>(.*?)</\1>', body, flags=re.S):
+        if 'ui-label' in attrs:  # interface labels in a simulation, not headlines
+            continue
         if tag == 'h3' and '<em' not in inner and not re.search(r'module-head', body[max(0, body.find(inner) - 200):body.find(inner)]):
             continue
         ems = len(re.findall(r'<em[\s>]', inner))

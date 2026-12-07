@@ -1,0 +1,122 @@
+<a class="skip" href="#scene">Skip to the line</a>
+<header class="top">
+  <a class="brand" href="../index.html#p/apply/1" aria-label="Back to VUCA for Team Leaders"><img src="data:image/png;base64,__LOGO_WHITE__" alt="Entegris" width="112" height="24"></a>
+  <p class="top-title"><span class="eyebrow">Live simulation</span><span class="tt">Second shift, line 3</span></p>
+  <dl class="hud">
+    <div class="hud-item"><dt>Shift clock</dt><dd><span id="clock" class="clock">22:10</span></dd></div>
+    <div class="hud-item"><dt>Shift ends</dt><dd>23:00</dd></div>
+    <div class="hud-item"><dt>Order due</dt><dd>06:00</dd></div>
+    <div class="hud-item"><dt>Team</dt><dd><span id="mood" class="mood" data-l="1">Tense</span></dd></div>
+  </dl>
+  <div class="top-btns">
+    <button type="button" class="tbtn" id="pauseBtn" aria-pressed="false">Pause</button>
+    <button type="button" class="tbtn" id="helpBtn">How it works</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="stage">
+    <section class="scene-wrap" aria-labelledby="sceneH">
+      <h1 id="sceneH" class="sr-only">Line 3, clean molding room, second shift</h1>
+      <div class="scene" id="scene" tabindex="-1">
+        <img src="assets/img/scene.webp" alt="Night shift in the line 3 clean molding room. Three operators in white hooded cleanroom coveralls with the Entegris logo, masks and safety glasses look toward you: Dana with her arms crossed, Luis holding a smoky grey FOUP door frame, and Keisha beside the work instruction binder. The machine screen glows between them, and the resin dryer with its lot tag stands behind Keisha." width="1920" height="1086">
+        <span class="lamp lamp-red" aria-hidden="true"></span><span class="lamp lamp-green" aria-hidden="true"></span>
+        <span class="stopband" aria-hidden="true">Line stopped</span>
+        <button type="button" class="hs" data-open="dana" style="left:17%;top:58%"><span class="lbl">Dana, lead operator</span></button>
+        <button type="button" class="hs" data-open="luis" style="left:41%;top:56%"><span class="lbl">Luis, process tech</span></button>
+        <button type="button" class="hs" data-open="keisha" style="left:81%;top:60%"><span class="lbl">Keisha, operator</span></button>
+        <button type="button" class="hs" data-open="hmi" style="left:62.5%;top:44%"><span class="lbl">Machine screen</span></button>
+        <button type="button" class="hs" data-open="tag" style="left:71.6%;top:30%"><span class="lbl">Resin lot tag</span></button>
+        <button type="button" class="hs" data-open="wi" style="left:67%;top:69%"><span class="lbl">Work instruction</span></button>
+        <button type="button" class="hs hs-andon" data-open="stop" style="left:52.5%;top:6.5%"><span class="lbl">Stack light: stop the line</span></button>
+      </div>
+      <p class="mini-read" id="miniRead" aria-hidden="true"></p>
+      <p class="scene-hint">Select a person or object to look closer. Every action takes shift time; the clock pauses while a window is open.</p>
+    </section>
+
+    <section class="cast" aria-labelledby="castH">
+      <h2 id="castH" class="panel-h ui-label">On the floor</h2>
+      <ul class="cast-list">
+        <li><button type="button" class="person" data-open="dana"><img src="assets/img/dana.webp" alt="" width="64" height="64"><span><b>Dana Whitfield</b><small>Lead operator, 19 years on line 3</small></span></button></li>
+        <li><button type="button" class="person" data-open="luis"><img src="assets/img/luis.webp" alt="" width="64" height="64"><span><b>Luis Ortega</b><small>Process technician</small></span></button></li>
+        <li><button type="button" class="person" data-open="keisha"><img src="assets/img/keisha.webp" alt="" width="64" height="64"><span><b>Keisha Tran</b><small>Operator, four months on the line</small></span></button></li>
+      </ul>
+    </section>
+
+    <section class="dock" aria-labelledby="dockH">
+      <h2 id="dockH" class="panel-h ui-label">Your moves</h2>
+      <div class="dock-grid">
+        <button type="button" class="act" data-open="huddle"><span class="r">Stabilize</span>Huddle the team<small>3 min</small></button>
+        <button type="button" class="act" data-open="sort"><span class="r">Explore</span>Sort your notes<small>No clock time</small></button>
+        <button type="button" class="act" data-open="call"><span class="r">Simplify</span>Call Quality, x4410<small>4 min</small></button>
+        <button type="button" class="act" data-open="radio"><span class="r">Explore</span>Radio maintenance<small>1 min</small></button>
+        <button type="button" class="act" id="inspectBtn" aria-pressed="false"><span class="r">Test</span>Measure every part<small id="inspectState">Off</small></button>
+        <button type="button" class="act" data-open="revert"><span class="r">Test</span>Roll back hold pressure<small>2 min</small></button>
+        <button type="button" class="act" data-open="update"><span class="r">Stabilize</span>Give the team an update<small>2 min</small></button>
+        <button type="button" class="act act-stop" data-open="stop" id="stopBtn"><span class="r">Always allowed</span><span id="stopLbl">Stop the line</span><small id="stopSub">Andon</small></button>
+        <button type="button" class="act act-end" data-open="end"><span class="r">Finish</span>End the shift<small>Go to debrief</small></button>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side" aria-label="Line 3 machine screen and your notes">
+    <section class="hmi" aria-labelledby="hmiH">
+      <div class="hmi-bar"><h2 id="hmiH" class="ui-label">Line 3 HMI</h2><span class="hmi-status" id="lineStatus">Running</span></div>
+      <p class="hmi-cap">Latch slot width, average of each 2 minute sample (mm)</p>
+      <canvas id="chart" width="340" height="210" role="img" aria-label="Trend chart"></canvas>
+      <p class="hmi-read" id="readout">Latest average 12.060 mm</p>
+      <dl class="hmi-stats">
+        <div><dt>Upper control limit</dt><dd>12.06</dd></div>
+        <div><dt>Upper spec limit</dt><dd>12.10</dd></div>
+        <div><dt>Parts since 22:10</dt><dd id="partsN">0</dd></div>
+        <div><dt>Held for Quality</dt><dd id="heldN">0</dd></div>
+        <div><dt>Every part measured</dt><dd id="inspN">No</dd></div>
+        <div><dt>Hold pressure</dt><dd id="hpN">86 MPa</dd></div>
+      </dl>
+    </section>
+    <section class="notes" aria-labelledby="notesH">
+      <h2 id="notesH" class="panel-h ui-label">Your notes <span id="notesN">0 of 9</span></h2>
+      <ul id="notesList" class="notes-list"><li class="empty">Nothing yet. Talk to people and look at the evidence.</li></ul>
+    </section>
+    <details class="log">
+      <summary>Shift log</summary>
+      <ol id="logList"></ol>
+    </details>
+  </aside>
+</main>
+
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+<dialog id="dlg" aria-labelledby="dlgH">
+  <div class="dlg-in">
+    <button type="button" class="dlg-x" id="dlgX" aria-label="Close">&times;</button>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
+
+<dialog id="intro" class="full" aria-labelledby="introH">
+  <div class="intro-in">
+    <div class="intro-media"><img src="assets/img/scene.webp" alt="" width="1920" height="1086"></div>
+    <div class="intro-copy">
+      <p class="eyebrow">VUCA for Team Leaders &middot; Live simulation &middot; About 10 minutes</p>
+      <h2 id="introH">Second shift, line 3. The readings are <em>drifting</em>.</h2>
+      <p>It&rsquo;s 22:10 and you supervise second shift in the clean molding room. Line 3 molds FOUP door frames, part of the wafer carriers chipmakers use. The latch slot width has crept toward its upper limit for two hours. Parts are still in spec, a customer order ships at 06:00, maintenance is stuck on line 7, and your team disagrees on the cause.</p>
+      <p>Look around, talk to people, decide. Every move costs shift time, and the clock pauses while a window is open. Stopping the line is always allowed.</p>
+      <ul class="four">
+        <li><b>Stabilize</b> the team so they can think.</li>
+        <li><b>Explore</b> what you know, what you assume, and what you need to ask.</li>
+        <li><b>Simplify</b> the call down to one decision and one decider.</li>
+        <li><b>Test</b> a safe, small step and check it worked.</li>
+      </ul>
+      <p class="fine">People, plant, part numbers and footage are fictional and AI generated. Videos have captions and transcripts and never autoplay.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" id="startBtn">Start the shift</button>
+        <a class="btn btn-ghost course-link" href="../index.html#p/apply/1">Do the text version instead</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="debrief" class="full" aria-labelledby="dbH">
+  <div class="db-in" id="dbBody"></div>
+</dialog>

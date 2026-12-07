@@ -666,6 +666,19 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 .cover.still .cover-rings{ animation:none !important; }
 @media (max-width:760px){ .cover-vuca{ display:grid; grid-template-columns:1fr 1fr; gap:8px 18px; } }
 
+/* live simulation callout (section 06) */
+.simcall{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:0; margin:22px 0 6px; max-width:980px; background:#393630; color:#fff; border-left:3px solid var(--eg-red); }
+.simcall img{ width:100%; height:100%; object-fit:cover; object-position:22% 50%; display:block; min-height:220px; }
+.simcall-copy{ padding:20px 24px; --tx:#FFFFFF; --tx3:#ECE9E7; --eyebrow:#ECE9E7; --bdh:rgba(255,255,255,.5); }
+.simcall-copy .eyebrow{ color:#ECE9E7; }
+.simcall-copy p{ color:#ECE9E7; }
+.simcall-h{ font-family:var(--serif); font-size:1.7rem; line-height:1.15; color:#fff !important; margin:6px 0 8px; }
+.simcall-h em{ font-family:var(--serif-it); color:#fff; text-decoration:underline; text-decoration-color:var(--eg-red); text-decoration-thickness:2px; text-underline-offset:5px; }
+.simcall .btn-primary{ background:#fff; color:#393630; border-color:#fff; }
+.simcall .btn-primary:hover{ background:#ECE9E7; }
+.simcall .hinttxt{ color:#ECE9E7; }
+@media (max-width:760px){ .simcall{ grid-template-columns:1fr; } .simcall img{ aspect-ratio:16/9; min-height:0; } }
+
 </style>
 </head>
 <body>
@@ -704,8 +717,8 @@ html.paged .page:has(.cover){ background:#1E1C19; }
   <div class="pp-h">Your progress</div>
   <p class="prog-sum" id="progSum">0 of 9 sections complete.</p>
   <ol class="prog-list" id="progList"></ol>
-  <p class="prog-fine">Progress is saved only in this browser: which sections you marked done and the page you were on. Nothing you type is stored, and nothing is sent anywhere. Reset it anytime in the footer.</p>
-  <p class="prog-fine" id="progStorageNote" hidden>Your browser is blocking saved progress (this happens in private browsing). Marks work during this visit and reset when you close the tab.</p>
+  <p class="prog-fine">Only your marked sections and current page are saved, in this browser. Nothing you type is stored or sent. Reset it in the footer.</p>
+  <p class="prog-fine" id="progStorageNote" hidden>Your browser is blocking saved progress, so marks reset when you close the tab.</p>
 </div>
 <p class="sr" id="progStatus" role="status" aria-live="polite"></p>
 
@@ -765,24 +778,24 @@ html.paged .page:has(.cover){ background:#1E1C19; }
   <div class="wrap">
     <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Welcome &middot; What you will be able to do</span></span>
     <h2>Diagnose first, then <em>respond</em>.</h2>
-    <p class="hello">Welcome to VUCA for Team Leaders.</p>
-    <p class="lead">A machine goes down. A rush order lands. Two people call out, and a new procedure arrives half explained. You can&rsquo;t prevent every surprise on the floor, but you can shape how your team responds to it.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> <b>By the end of this course, you will be able to:</b></p>
+    <p class="hello">Welcome.</p>
+    <p class="lead">A machine goes down. A rush order lands. Two people call out. Your team looks to you.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> <b>By the end, you will be able to:</b></p>
     <ul class="outcomes" aria-label="Course objectives">
       <li><b>Define</b> volatility, uncertainty, complexity, and ambiguity, and sort shop-floor examples into the right condition (at least 7 of 8 correct).</li>
       <li><b>Diagnose</b> what is making a situation hard, then <b>choose</b> the matching response (stabilize, explore, simplify, or test) and name two actions for it.</li>
-      <li><b>Separate</b> facts, assumptions, and open questions in a supply delay, using the Facts, Assumptions, Questions tool.</li>
-      <li><b>Write</b> a two-minute team update that covers all five elements: what is known, what is not, the priority, the next step, and the next update.</li>
-      <li><b>Commit</b> to one leadership action you will take within the next seven days, in a personal action plan.</li>
+      <li><b>Separate</b> facts, assumptions, and open questions in a supply delay with the Facts, Assumptions, Questions tool.</li>
+      <li><b>Write</b> a two-minute team update with all five elements: what is known, what is not, the priority, the next step, and the next update.</li>
+      <li><b>Commit</b> to one leadership action for the next seven days, in a personal action plan.</li>
     </ul>
-    <p class="meta-line"><b>About 75 minutes</b> &middot; on your own &middot; nothing reported &middot; progress stays in your browser</p>
+    <p class="meta-line"><b>About 75 minutes</b> &middot; self-paced &middot; nothing reported</p>
     
     <div class="cta-row">
       <a class="btn btn-primary" href="#start">Start the course <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="#quiz">Skip to the knowledge check</a>
     </div>
     <ol class="hw-mini" aria-label="How to move through this course">
-      <li>Turn pages with the arrows below, your keyboard arrow keys, or a swipe</li>
-      <li>Do each activity as it comes; only the knowledge check is scored</li>
+      <li>Turn pages with the arrows, arrow keys, or a swipe</li>
+      <li>Only the knowledge check is scored</li>
       <li>Mark sections done in the bottom bar</li>
       <li>Finish with your one-week action plan</li>
       
@@ -792,7 +805,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 </section>
 
 <div class="topics th-light" role="img" aria-label="Topics: volatility, uncertainty, complexity, ambiguity, stabilize, explore, simplify, test and learn, clear team updates, safety and quality first">
-  <div class="wrap"><p class="tlabel mono">Each condition has its own response, and you find the right one by diagnosing first.</p></div>
+  <div class="wrap"><p class="tlabel mono">Each condition has its own response. Diagnose first.</p></div>
   <div class="marquee" aria-hidden="true"><div class="track">
     <div class="set"><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test and learn</span><span class="it">Clear team updates</span><span class="it">Safety and quality first</span></div>
     <div class="set"><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test and learn</span><span class="it">Clear team updates</span><span class="it">Safety and quality first</span></div>
@@ -814,7 +827,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
     <div class="sec-head">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Why this matters at Entegris</span></span>
       <h2>Steady leaders protect what we <em>make</em>.</h2>
-      <p>Entegris calls itself &ldquo;the Science of Innovation&rdquo; and names Manufacturing Excellence as a core competency: ultraclean component and materials manufacturing, and &ldquo;leading-edge quality control with integrated SPC.&rdquo;<sup class="cite"><a href="#src-3" aria-label="Source 3">3</a></sup> That precision gets decided on the floor, shift by shift, usually while something is changing. The team leader is the person who keeps safety and quality steady when the plan moves.</p>
+      <p>Entegris names Manufacturing Excellence as a core competency of &ldquo;the Science of Innovation&rdquo;: ultraclean manufacturing and &ldquo;leading-edge quality control with integrated SPC.&rdquo;<sup class="cite"><a href="#src-3" aria-label="Source 3">3</a></sup> Team leaders keep that precision steady when the plan moves.</p>
     </div>
     <div class="why-grid" role="list">
       <div class="fact" role="listitem"><b>1966</b><span>Founded; 60 years in business in September 2026<sup class="cite"><a href="#src-3" aria-label="Source 3">3</a></sup></span></div>
@@ -825,30 +838,30 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Connect to the Great Leader Profile</span>
         <h3>The GLP, under <em>pressure</em>.</h3>
-        <p>The Great Leader Profile describes how leaders at Entegris show up every day.<sup class="cite"><a href="#src-4" aria-label="Source 4">4</a></sup> VUCA moments are where those characteristics get tested. Flip each card to see the move that puts it into practice. (Select a card or press Enter.)</p>
+        <p>VUCA moments test the Great Leader Profile.<sup class="cite"><a href="#src-4" aria-label="Source 4">4</a></sup> Select a card to see the move that puts it into practice.</p>
       </div>
       <div class="flip-grid four" data-flip>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">01</span><h4>Leads with Tenacity and Humility</h4><span class="def">Resilient and open to learning from others.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>See the move</span></span>
-          <span class="face back"><span class="tag">Stabilize and explore</span><p>Stay calm when the schedule shifts, and say out loud, &ldquo;Here is what we don&rsquo;t know yet.&rdquo; Humility is admitting the gap; tenacity is moving the team to the next step anyway.</p></span>
+          <span class="face back"><span class="tag">Stabilize and explore</span><p>Stay calm when the schedule shifts, and say, &ldquo;Here is what we don&rsquo;t know yet.&rdquo; Humility admits the gap; tenacity moves the team to the next step anyway.</p></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">02</span><h4>Makes Data-Driven Decisions with Speed</h4><span class="def">Timely, informed choices that drive results.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>See the move</span></span>
-          <span class="face back"><span class="tag">Explore</span><p>Separate facts from assumptions before you act, then act on what you know. Moving without data means guessing, and waiting for perfect data stalls the shift.</p></span>
+          <span class="face back"><span class="tag">Explore</span><p>Separate facts from assumptions, then act on what you know. Waiting for perfect data stalls the shift.</p></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
-          <span class="face front"><span class="abbr" aria-hidden="true">03</span><h4>Drives Partnerships Across Our Global Organization</h4><span class="def">Collaborates across teams to reach shared goals.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>See the move</span></span>
-          <span class="face back"><span class="tag">Simplify</span><p>Bring operators, quality, maintenance, and engineering to one problem instead of four separate ones, and give every next step an owner and a date.</p></span>
+          <span class="face front"><span class="abbr" aria-hidden="true">03</span><h4>Drives Partnerships Across Our Global Organization</h4><span class="def">Collaborates across teams toward shared goals.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>See the move</span></span>
+          <span class="face back"><span class="tag">Simplify</span><p>Bring operators, quality, maintenance, and engineering to one problem, and give every next step an owner and a date.</p></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">04</span><h4>Fosters Innovation</h4><span class="def">New ideas and continuous improvement.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>See the move</span></span>
-          <span class="face back"><span class="tag">Test</span><p>When there is no obvious answer, run a small, safe test inside safety and quality requirements, review the results, and standardize what works.</p></span>
+          <span class="face back"><span class="tag">Test</span><p>With no obvious answer, run a small test inside safety and quality requirements, review it, and standardize what works.</p></span>
         </button></div>
       </div>
       <div class="evidence">
         <span class="e-label">New to the Great Leader Profile?</span>
-        <p>Take <a href="https://me5231979.github.io/entegris/">The Great Leader Profile: Daily Leadership at Entegris</a>, the companion course on the seven GLP characteristics and the PACE values-driven culture. This course works on its own, and the two reinforce each other.</p>
-        <span class="e-src">Characteristic names and descriptions from the Great Leader Profile course.<sup class="cite"><a href="#src-4" aria-label="Source 4">4</a></sup> The pairing of each characteristic with a VUCA response is this course&rsquo;s own connection.</span>
+        <p>Take <a href="https://me5231979.github.io/entegris/">The Great Leader Profile: Daily Leadership at Entegris</a>, the companion course on the seven GLP characteristics and the PACE values-driven culture.</p>
+        <span class="e-src">Characteristic names and descriptions from the Great Leader Profile course.<sup class="cite"><a href="#src-4" aria-label="Source 4">4</a></sup> The pairing with VUCA responses is this course&rsquo;s own.</span>
       </div>
     </div>
   </div>
@@ -860,17 +873,17 @@ html.paged .page:has(.cover){ background:#1E1C19; }
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">How this course works</span></span>
       <h2>Feel it first, then <em>name</em> it.</h2>
-      <p>You already have years of experience with days that went sideways. This course starts there. You&rsquo;ll live through a small crisis before you get any vocabulary, then name what happened, test it against real scenarios, and leave with one action for your own team.</p>
+      <p>You already know days that went sideways, so the course starts there: a small crisis first, then names for it, real scenarios, and one action for your team.</p>
     </div>
     <div class="hw-list">
       <div class="hw-step"><span class="hw-no" aria-hidden="true">01</span><div><h3>Experience it</h3><p>Rank survival supplies on a deserted island while the rules keep changing.</p><span class="kolb">Concrete experience</span></div><span class="chip">~12 min</span></div>
-      <div class="hw-step"><span class="hw-no" aria-hidden="true">02</span><div><h3>Name it, then see yourself in it</h3><p>Learn the four VUCA conditions with shop-floor examples, then rate how you lead under each one.</p><span class="kolb">Reflective observation</span></div><span class="chip">~18 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">02</span><div><h3>Name it, then see yourself in it</h3><p>Learn the four VUCA conditions, then rate how you lead under each.</p><span class="kolb">Reflective observation</span></div><span class="chip">~18 min</span></div>
       <div class="hw-step"><span class="hw-no" aria-hidden="true">03</span><div><h3>Investigate, then learn the responses</h3><p>Diagnose four floor scenarios, then practice stabilize, explore, simplify, and test.</p><span class="kolb">Making sense of it</span></div><span class="chip">~25 min</span></div>
       <div class="hw-step"><span class="hw-no" aria-hidden="true">04</span><div><h3>Apply it and commit</h3><p>Lead through a drifting machine on second shift, check what stuck, and plan one action for this week.</p><span class="kolb">Active experimentation</span></div><span class="chip">~20 min</span></div>
     </div>
-    <p class="hw-meta">About 75 minutes in total. Every module can be done in one sitting or across several; your place is saved in this browser.</p>
+    <p class="hw-meta">About 75 minutes, in one sitting or several. Your place is saved in this browser.</p>
     
-    <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Why it&rsquo;s built this way.</b> Adults learn best when they know why a topic matters, can draw on their own experience, and can use the idea on a real problem right away.<sup class="cite"><a href="#src-9" aria-label="Source 9">9</a></sup> The four stops follow Kolb&rsquo;s experiential learning cycle: experience, reflect, make sense of it, try it.<sup class="cite"><a href="#src-8" aria-label="Source 8">8</a></sup> You&rsquo;ll be asked how the course felt, what you learned (the knowledge check), and what you&rsquo;ll do differently (your action plan), the first three of Kirkpatrick&rsquo;s four levels of training evaluation.<sup class="cite"><a href="#src-11" aria-label="Source 11">11</a></sup></p></div>
+    <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Why it&rsquo;s built this way.</b> Adults learn best when they see why a topic matters, draw on their own experience, and use the idea right away.<sup class="cite"><a href="#src-9" aria-label="Source 9">9</a></sup> The four stops follow Kolb&rsquo;s experiential learning cycle.<sup class="cite"><a href="#src-8" aria-label="Source 8">8</a></sup> The course rating, knowledge check, and action plan cover the first three of Kirkpatrick&rsquo;s four levels of training evaluation.<sup class="cite"><a href="#src-11" aria-label="Source 11">11</a></sup></p></div>
     <p class="acr-line">Diagnose first, <b>then respond.</b></p>
   </div>
 </section>
@@ -879,27 +892,27 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="experience" class="th-light" aria-label="Experience it: Stranded">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 01 of 09, the experience everything else builds on.</span>
+      <span class="you-are">Section 01 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Experience / 01</span></span>
       <h2>Start with a day that went <em>sideways</em>.</h2>
-      <p>Before any models, think about a real shift. In this section, you will recall one, then live through a short survival game where the facts keep moving.</p>
+      <p>Recall a real shift, then play a short survival game where the facts keep moving.</p>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
         <h3>Your own <em>example</em></h3>
-        <p>In this activity, you will write down one recent workday that didn&rsquo;t go to plan. Keep it short; you&rsquo;ll come back to it.</p>
+        <p>Write down one recent workday that didn&rsquo;t go to plan. Keep it short.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Answer three questions</span><span class="lf-chip"><b>Time</b>3 min</span></div>
       </div>
       <div class="concept">
         <span class="c-label">The idea</span>
-        <p>Machines go down. Customer orders change. Staffing comes in lower than expected. A process gets updated before everyone understands it. You will never predict or prevent every disruption, but you can learn to lead well when the situation is changing, incomplete, complicated, or unclear.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>You can learn to lead well when things are changing, incomplete, complicated, or unclear.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       <div class="shell">
         <label class="field"><span>What changed, and what did the team need from its leader?</span><textarea data-keep="open1" rows="2"></textarea></label>
-        <label class="field"><span>What do you think was the root cause of the challenge?</span><textarea data-keep="open2" rows="2"></textarea></label>
-        <label class="field"><span>How did team members respond, and how did you lead through it?</span><textarea data-keep="open3" rows="2"></textarea></label>
-        <p class="hinttxt">What you type stays on this page only. It is not saved or sent. Your answers appear in the printable summary at the end if you keep this tab open.</p>
+        <label class="field"><span>What was the root cause?</span><textarea data-keep="open2" rows="2"></textarea></label>
+        <label class="field"><span>How did the team respond, and how did you lead?</span><textarea data-keep="open3" rows="2"></textarea></label>
+        <p class="hinttxt">Nothing you type is saved or sent. Keep this tab open and it appears in the printable summary.</p>
       </div>
       
     </div>
@@ -908,8 +921,8 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module B</span>
         <h3>Stranded! The rules keep <em>changing</em></h3>
-        <p>In this activity, you will rank 12 supplies from most to least useful for surviving on a deserted island. Then four pieces of news will arrive, one at a time. After each one, re-rank if you want to.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Rank, react, re-rank</span><span class="lf-chip"><b>Time</b>8 min</span><span class="lf-chip"><b>Tip</b>Use the arrow buttons to move an item up or down</span></div>
+        <p>Rank 12 supplies for surviving on a deserted island. Then four pieces of news arrive; re-rank after each if you want.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Rank, react, re-rank</span><span class="lf-chip"><b>Time</b>8 min</span><span class="lf-chip"><b>Tip</b>Arrow buttons move an item</span></div>
       </div>
       
       <div class="isle" id="isle">
@@ -917,7 +930,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
           <div class="isle-brief">
             <span class="round" id="isleRound">Round 1 of 5 &middot; your first ranking</span>
             <h4 id="isleTitle">Emergency landing</h4>
-            <p id="isleText">You and your group were traveling together when your boat was forced to make an emergency landing on a deserted tropical island. Everyone is safe, but you don&rsquo;t know when help will arrive. Rank the 12 items you have, from most useful (1) to least useful (12).</p>
+            <p id="isleText">Your boat made an emergency landing on a deserted tropical island. Everyone is safe, but you don&rsquo;t know when help will arrive. Rank the 12 items from most useful (1) to least useful (12).</p>
             <div class="isle-alert" id="isleAlert" hidden><span class="al-label">New information</span><p id="isleAlertText"></p></div>
             <div class="steps-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="isleNext">Lock in my ranking <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -930,30 +943,30 @@ html.paged .page:has(.cover){ background:#1E1C19; }
           </div>
         </div>
       </div>
-      <p class="hinttxt">In the original session, tables of four to six run this as a group, arguing for their rankings. On your own, notice the moment you want to argue with yourself.</p>
+      <p class="hinttxt">Notice the moment you want to argue with yourself.</p>
     </div>
 
     <div class="module" data-pg="Debrief the island">
       <div class="module-head">
         <span class="mno">Module C</span>
         <h3>What happened to your <em>decisions</em>?</h3>
-        <p>In this activity, you will look back at how your ranking moved and answer the debrief questions before any labels appear.</p>
+        <p>Look back at your ranking and answer these before any labels appear.</p>
       </div>
       <div class="shell" id="isleSummary"><p class="hinttxt">Finish the island game on the previous page to see how your ranking changed.</p></div>
       <div class="shell">
         <p class="flabel">Debrief questions</p>
         <ul class="vlist">
-          <li>What happened to your decision-making as the situation changed?</li>
-          <li>Which new information changed your priorities the most?</li>
+          <li>What happened to your decisions as the situation changed?</li>
+          <li>Which news changed your priorities most?</li>
           <li>What information did you wish you had?</li>
           <li>Where did you make assumptions?</li>
-          <li>Did part of you want to act quickly while another part wanted more information?</li>
-          <li>What helped you stay productive when the situation became less predictable?</li>
+          <li>Did you want to act fast and wait for information at once?</li>
+          <li>What helped you stay productive as things got less predictable?</li>
         </ul>
         <label class="field"><span>Your quick notes</span><textarea data-keep="isle-notes" rows="2"></textarea></label>
       </div>
       
-      <div class="evidence"><span class="e-label">From the session design</span><p>The island game is placed first on purpose: participants experience uncertainty, shifting priorities, incomplete information, and competing interpretations before the course names any of it.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p><span class="e-src">Source: VUCA for Team Leaders facilitator deck, slide 6 notes.</span></div>
+      <div class="evidence"><span class="e-label">From the session design</span><p>The island game comes first on purpose: you feel uncertainty and shifting priorities before the course names any of it.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p><span class="e-src">Source: VUCA for Team Leaders facilitator deck, slide 6 notes.</span></div>
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="experience" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Mark section 01 done</button></div>
       <div class="bridge"><span class="b-label">Next</span><p>Every change on that island has a <em>name</em>.</p></div>
     </div>
@@ -964,49 +977,49 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="name" class="th-warm" aria-label="Name it: the four VUCA conditions">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 02 of 09, the vocabulary for what you just lived through.</span>
+      <span class="you-are">Section 02 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Name it / 02</span></span>
       <h2>Four conditions, one <em>acronym</em>.</h2>
-      <p>VUCA stands for volatility, uncertainty, complexity, and ambiguity: four kinds of situations that leave you and your team uncomfortable and unsure.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> In this section, you will connect each one to the island and to the floor.</p>
+      <p>VUCA stands for volatility, uncertainty, complexity, and ambiguity: four kinds of situations that leave a team unsure.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
         <h3>The four <em>conditions</em></h3>
-        <p>In this activity, you will flip four cards: a plain definition, where it showed up on the island, and what it looks like in manufacturing.</p>
+        <p>Each card gives a definition, where it showed up on the island, and what it looks like on the floor.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll learn</b>What each letter means</span><span class="lf-chip"><b>You&rsquo;ll do</b>Flip four cards</span><span class="lf-chip"><b>Time</b>4 min</span></div>
       </div>
       <div class="concept">
         <span class="c-label">The idea</span>
-        <p>The acronym is usually traced to the U.S. Army War College in the late 1980s, built on leadership research by Bennis and Nanus.<sup class="cite"><a href="#src-6" aria-label="Source 6">6</a></sup> It became a business term because it names something every leader recognizes: not all hard situations are hard in the same way, and each kind calls for a different response.<sup class="cite"><a href="#src-5" aria-label="Source 5">5</a></sup></p>
+        <p>The acronym is usually traced to the U.S. Army War College in the late 1980s, built on leadership research by Bennis and Nanus.<sup class="cite"><a href="#src-6" aria-label="Source 6">6</a></sup> It caught on in business because each kind of hard situation calls for a different response.<sup class="cite"><a href="#src-5" aria-label="Source 5">5</a></sup></p>
       </div>
       <div class="flip-grid" data-flip>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">V</span><h4>Volatility</h4><span class="def">Rapid change.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Flip for the story</span></span>
-          <span class="face back"><span class="tag">Change happens quickly and is hard to predict</span><p><b>On the island:</b> storm clouds rolled in. The plan from five minutes ago needed to change.</p><p><b>On the floor:</b></p><ul><li>A machine suddenly stops</li><li>A large rush order is added</li><li>Several people call out</li></ul></span>
+          <span class="face back"><span class="tag">Change happens quickly and is hard to predict</span><p><b>On the island:</b> storm clouds rolled in, and the plan had to change.</p><p><b>On the floor:</b></p><ul><li>A machine suddenly stops</li><li>A large rush order is added</li><li>Several people call out</li></ul></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">U</span><h4>Uncertainty</h4><span class="def">Unclear about the outcome.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Flip for the story</span></span>
-          <span class="face back"><span class="tag">Important information is missing</span><p><b>On the island:</b> a plane flew over. Were they looking for you? Will they come back, and when?</p><p><b>On the floor:</b></p><ul><li>No date for a replacement part</li><li>A defect&rsquo;s cause is still under investigation</li><li>Next shift&rsquo;s staffing is unclear</li></ul></span>
+          <span class="face back"><span class="tag">Important information is missing</span><p><b>On the island:</b> a plane flew over. Was it looking for you? Will it come back?</p><p><b>On the floor:</b></p><ul><li>No date for a replacement part</li><li>A defect&rsquo;s cause is still under investigation</li><li>Next shift&rsquo;s staffing is unclear</li></ul></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">C</span><h4>Complexity</h4><span class="def">Multiple factors are connected.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Flip for the story</span></span>
-          <span class="face back"><span class="tag">People, systems, and priorities interconnect</span><p><b>On the island:</b> the shower curtain could collect water, build shelter, or protect supplies. Every choice affected another.</p><p><b>On the floor:</b></p><ul><li>A delay hits scheduling, quality, and shipping</li><li>A process crosses several departments</li><li>A problem has several causes</li></ul></span>
+          <span class="face back"><span class="tag">People, systems, and priorities interconnect</span><p><b>On the island:</b> the shower curtain could collect water, make shelter, or protect supplies. Every choice affected another.</p><p><b>On the floor:</b></p><ul><li>A delay hits scheduling, quality, and shipping</li><li>A process crosses several departments</li><li>A problem has several causes</li></ul></span>
         </button></div>
         <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
           <span class="face front"><span class="abbr" aria-hidden="true">A</span><h4>Ambiguity</h4><span class="def">No obvious answers.</span><span class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Flip for the story</span></span>
-          <span class="face back"><span class="tag">Open to more than one reading</span><p><b>On the island:</b> an unknown fruit. Food or poison? More talking doesn&rsquo;t settle it.</p><p><b>On the floor:</b></p><ul><li>A new procedure is open to interpretation</li><li>Decision rights are unclear</li><li>A process the team has never used</li></ul></span>
+          <span class="face back"><span class="tag">Open to more than one reading</span><p><b>On the island:</b> an unknown fruit. Food or poison? Talking doesn&rsquo;t settle it.</p><p><b>On the floor:</b></p><ul><li>A new procedure is open to interpretation</li><li>Decision rights are unclear</li><li>A process the team has never used</li></ul></span>
         </button></div>
       </div>
       
-      <div class="evidence"><span class="e-label">From the session</span><p>&ldquo;Most workplace change doesn&rsquo;t involve a deserted island, but it can feel surprisingly similar. Leaders are often expected to make decisions with incomplete information, shifting priorities, competing demands, and no guarantee that today&rsquo;s plan will still work tomorrow.&rdquo;</p><span class="e-src">Source: facilitator deck, slide 7 notes.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></span></div>
+      <div class="evidence"><span class="e-label">From the session</span><p>&ldquo;Most workplace change doesn&rsquo;t involve a deserted island, but it can feel surprisingly similar.&rdquo;</p><span class="e-src">Source: facilitator deck, slide 7 notes.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></span></div>
     </div>
 
     <div class="module" data-pg="What it does to people">
       <div class="module-head">
         <span class="mno">Module B</span>
         <h3>What each condition does to <em>people</em></h3>
-        <p>In this activity, you will match eight common team reactions to the condition that usually triggers them. Choose a condition for each reaction; feedback appears right away.</p>
+        <p>Match eight team reactions to the condition that usually triggers them.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Match 8 reactions</span><span class="lf-chip"><b>Time</b>3 min</span></div>
       </div>
       <div class="drill" data-drill data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
@@ -1020,26 +1033,26 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <div class="drill-item" data-answer="c" data-why="When nobody sees the whole system, the same work gets done twice and key people get missed."><p class="drill-q"><span class="qn">07</span>Work is duplicated and stakeholders are missed</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="a" data-why="Treating an unclear situation as clear leads to overconfidence, then rework."><p class="drill-q"><span class="qn">08</span>Overconfidence, then rework</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
-      <p class="hinttxt">Reactions drawn from the discussion answers in the facilitator deck, slide 7.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      <p class="hinttxt">Reactions from the facilitator deck, slide 7.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
 
     <div class="module" data-pg="Sort the shop floor">
       <div class="module-head">
         <span class="mno">Module C &middot; Objective 1</span>
         <h3>Sort the shop <em>floor</em></h3>
-        <p>In this activity, you will sort eight real manufacturing situations into the four conditions. Aim for at least seven of eight.</p>
+        <p>Sort eight real manufacturing situations into the four conditions.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Sort 8 situations</span><span class="lf-chip"><b>Target</b>7 of 8</span><span class="lf-chip"><b>Time</b>4 min</span></div>
       </div>
       <div class="drill" data-drill data-target="7" data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
         <div class="drill-top"><p class="flabel">Which condition is this, mainly?</p><span class="drill-score" aria-live="polite"></span></div>
         <div class="drill-item" data-answer="v" data-why="Sudden, unplanned change: the defining feature of volatility."><p class="drill-q"><span class="qn">01</span>A machine suddenly stops working mid-shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="u" data-why="The outcome depends on information nobody has yet: when the part will arrive."><p class="drill-q"><span class="qn">02</span>The team doesn&rsquo;t know when a replacement part will arrive.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="c" data-why="One delay ripples across many connected functions and commitments."><p class="drill-q"><span class="qn">03</span>A production delay affects scheduling, maintenance, quality, shipping, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="c" data-why="One delay ripples across many connected functions and commitments."><p class="drill-q"><span class="qn">03</span>A production delay hits scheduling, maintenance, quality, shipping, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="a" data-why="Two reasonable readings of who owns the task, and no obvious right one."><p class="drill-q"><span class="qn">04</span>Two team members believe the same task belongs to different roles.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="v" data-why="The plan itself moved, quickly and without warning."><p class="drill-q"><span class="qn">05</span>A large rush order is added, and production priorities change during the shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="v" data-why="The plan itself moved, quickly and without warning."><p class="drill-q"><span class="qn">05</span>A large rush order changes production priorities mid-shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="u" data-why="An investigation is underway; the missing piece is information."><p class="drill-q"><span class="qn">06</span>The cause of a defect is still being investigated.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="c" data-why="Many functions and priorities have to come together for one decision."><p class="drill-q"><span class="qn">07</span>A decision needs input from engineering, quality, operations, and safety.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="a" data-why="The instructions exist but can be read more than one way, so there is no obvious answer."><p class="drill-q"><span class="qn">08</span>A new procedure is open to interpretation and doesn&rsquo;t cover this exact situation.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="a" data-why="The instructions exist but can be read more than one way, so there is no obvious answer."><p class="drill-q"><span class="qn">08</span>A new procedure is open to interpretation and doesn&rsquo;t cover this exact case.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
       <p class="hinttxt">Examples from the facilitator deck, slide 7.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Real situations often carry two conditions; each answer here names the main one.</p>
     </div>
@@ -1048,11 +1061,11 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module D</span>
         <h3>Uncertainty or <em>ambiguity</em>?</h3>
-        <p>These two get mixed up more than any other pair. In this activity, you will call two situations.</p>
+        <p>These two get mixed up most. Call two situations.</p>
       </div>
       <div class="concept">
         <span class="c-label">The idea</span>
-        <p>With <b>uncertainty</b>, information is missing. Find it, and the situation clears up. With <b>ambiguity</b>, the information may all be there, but it can be read in several ways and there is no one obvious answer. More discussion alone often won&rsquo;t settle it.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>With <b>uncertainty</b>, information is missing. Find it, and the situation clears up. With <b>ambiguity</b>, the information may all be there, but it can be read several ways, and more discussion often won&rsquo;t settle it.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       <div class="pick" data-pick>
         <p class="pick-q" id="pk-ua1">The supplier can&rsquo;t confirm when a critical component will arrive. Production may stop in two hours.</p>
@@ -1063,14 +1076,14 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <p class="fb" aria-live="polite"></p>
       </div>
       <div class="pick" data-pick>
-        <p class="pick-q" id="pk-ua2">A revised quality procedure requires an extra verification but doesn&rsquo;t say who performs it or when. Different shifts are doing it differently.</p>
+        <p class="pick-q" id="pk-ua2">A revised quality procedure requires an extra check but doesn&rsquo;t say who does it or when. Shifts are doing it differently.</p>
         <div class="opts" role="group" aria-labelledby="pk-ua2">
           <button type="button" aria-pressed="false" data-fb="It looks like missing information, but each shift already has an answer, and the answers differ. The document can be read two ways. That&rsquo;s ambiguity.">Uncertainty</button>
           <button type="button" aria-pressed="false" data-ok="1" data-fb="The words are on the page; they just support more than one reading. That&rsquo;s why shifts split.">Ambiguity</button>
         </div>
         <p class="fb" aria-live="polite"></p>
       </div>
-      <div class="evidence"><span class="e-label">Why the label matters</span><p>Bennett and Lemoine argue that leaders mislabel these conditions all the time, and that the label decides the fix: volatility calls for preparedness, uncertainty for information, complexity for restructuring and expertise, and ambiguity for experimentation.<sup class="cite"><a href="#src-5" aria-label="Source 5">5</a></sup> The four responses in section 05 follow the same logic.</p><span class="e-src">Bennett, N., &amp; Lemoine, G. J. (2014). What VUCA really means for you. Harvard Business Review.</span></div>
+      <div class="evidence"><span class="e-label">Why the label matters</span><p>Bennett and Lemoine argue that leaders often mislabel these conditions, and the label decides the fix: volatility calls for preparedness, uncertainty for information, complexity for restructuring and expertise, and ambiguity for experimentation.<sup class="cite"><a href="#src-5" aria-label="Source 5">5</a></sup> Section 05 follows the same logic.</p><span class="e-src">Bennett, N., &amp; Lemoine, G. J. (2014). What VUCA really means for you. Harvard Business Review.</span></div>
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="name" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Mark section 02 done</button></div>
       <div class="bridge"><span class="b-label">Next</span><p>Now turn the lens around, onto <em>you</em>.</p></div>
     </div>
@@ -1081,16 +1094,16 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="self" class="th-dark" aria-label="Know your pattern: VUCA self-assessment">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 03 of 09, how you lead when work gets unpredictable.</span>
+      <span class="you-are">Section 03 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Know your pattern / 03</span></span>
       <h2>How do you lead under <em>pressure</em>?</h2>
-      <p>VUCA conditions affect our emotions and behavior as well as the operation. Self-awareness lets a leader respond on purpose instead of simply reacting.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      <p>VUCA conditions affect our emotions and behavior. Self-awareness lets you respond on purpose.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
         <h3>The VUCA <em>self-assessment</em></h3>
-        <p>In this activity, you will rate four statements about how you usually respond when work becomes unpredictable. There are no right or wrong answers; the goal is awareness and growth.<sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup></p>
+        <p>Rate how true each statement is for you when work gets unpredictable. There are no right answers.<sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup></p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Rate 4 statements</span><span class="lf-chip"><b>Scale</b>1 rarely true to 5 consistently true</span><span class="lf-chip"><b>Time</b>4 min</span></div>
       </div>
       
@@ -1109,18 +1122,18 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module B</span>
         <h3>Strength, stretch, <em>shift</em></h3>
-        <p>In this activity, you will name one strength you bring, the condition you find hardest, and one behavior you&rsquo;d like to improve.</p>
+        <p>Three quick prompts about your own pattern.</p>
       </div>
       <div class="concept">
         <span class="c-label">The idea</span>
-        <p>Acting quickly and reacting impulsively can look the same from the outside. What separates them is a pause of a few seconds to notice what is making the moment hard before you act.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>Acting quickly and reacting impulsively look alike. The difference is a few seconds&rsquo; pause to notice what is making the moment hard.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       <div class="shell">
         <label class="field"><span>One strength I bring to VUCA situations</span><textarea data-keep="sa-strength" rows="2"></textarea></label>
         <label class="field"><span>The condition that is most difficult for me, and why</span><textarea data-keep="sa-hard" rows="2"></textarea></label>
         <label class="field"><span>How would my team describe me under pressure? One behavior I&rsquo;d like to improve.</span><textarea data-keep="sa-improve" rows="2"></textarea></label>
       </div>
-      <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Try this on your own.</b> Ask one trusted team member this week: &ldquo;When things get hectic, what do you notice about how I act?&rdquo; Compare their answer with what you wrote above.</p></div>
+      <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Try this on your own.</b> Ask a trusted team member this week: &ldquo;When things get hectic, what do you notice about how I act?&rdquo; Compare their answer with yours.</p></div>
       
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="self" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Mark section 03 done</button></div>
       <div class="bridge"><span class="b-label">Next</span><p>Now put the four conditions to <em>work</em>.</p></div>
@@ -1132,16 +1145,16 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="investigate" class="th-light" aria-label="Investigate: four floor scenarios">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 04 of 09, diagnosing real floor situations.</span>
+      <span class="you-are">Section 04 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Investigate / 04</span></span>
       <h2>Diagnose before you <em>act</em>.</h2>
-      <p>In this section, you will work four manufacturing scenarios: name the condition, think through the risks, and compare your thinking with what experienced leaders suggest.</p>
+      <p>Work four floor scenarios: name the condition, weigh the risks, and compare notes with experienced leaders.</p>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
         <h3>The table <em>investigation</em></h3>
-        <p>In this activity, you will choose a scenario, tick the conditions you see, and check your diagnosis. Then open the discussion prompts and the suggested leader moves. Work all four.</p>
+        <p>Tick the conditions you see in each scenario, check your diagnosis, then read the suggested moves.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Diagnose 4 scenarios</span><span class="lf-chip"><b>Time</b>12 min</span></div>
       </div>
       
@@ -1153,58 +1166,58 @@ html.paged .page:has(.cover){ background:#1E1C19; }
           <button type="button" role="tab" id="tab-s4" aria-controls="tp-s4" aria-selected="false" tabindex="-1">4. The unclear check</button>
         </div>
         <div class="tabpanel" role="tabpanel" id="tp-s1" aria-labelledby="tab-s1" tabindex="0" data-diag="v">
-          <p class="scen">At the beginning of the shift, the team is told that a high-priority customer order must be completed by the end of the day. The production sequence must change, people need to move to different stations, and previously planned work will be delayed.</p>
+          <p class="scen">At shift start, the team learns a high-priority customer order must be finished by end of day. The sequence changes, people move stations, and planned work is delayed.</p>
           <fieldset class="checks"><legend>Which VUCA condition or conditions are present?</legend></fieldset>
           <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-diag-check>Check my diagnosis</button></div>
           <p class="fb" aria-live="polite"></p>
           <div class="reveal-box" hidden>
-            <h5>Discussion prompts</h5><ul><li>How might team members react?</li><li>What mistakes might a leader make here?</li><li>If this is handled poorly, what risks do the leader and the team face?</li></ul>
-            <h5>What experienced leaders suggest</h5><ul><li><b>Expect:</b> stress, frustration, rushing, and mistakes at unfamiliar stations.</li><li><b>Avoid:</b> adding more urgency, skipping the station briefing, or leaving people to guess what got bumped.</li><li><b>Risk:</b> safety and quality slips when people work stations they don&rsquo;t usually run.</li><li><b>Do:</b> pause, confirm what changed and what didn&rsquo;t, name the one priority, set a mid-shift checkpoint, and keep updates calm and frequent.</li></ul>
+            <h5>Discussion prompts</h5><ul><li>How might team members react?</li><li>What mistakes might a leader make here?</li><li>If it&rsquo;s handled poorly, what are the risks?</li></ul>
+            <h5>What experienced leaders suggest</h5><ul><li><b>Expect:</b> stress, rushing, and mistakes at unfamiliar stations.</li><li><b>Avoid:</b> adding urgency or leaving people to guess what got bumped.</li><li><b>Risk:</b> safety and quality slips at stations people don&rsquo;t usually run.</li><li><b>Do:</b> pause, confirm what changed and what didn&rsquo;t, name the priority, set a mid-shift checkpoint, and update calmly and often.</li></ul>
           </div>
         </div>
         <div class="tabpanel" role="tabpanel" id="tp-s2" aria-labelledby="tab-s2" tabindex="0" data-diag="u" hidden>
-          <p class="scen">A critical component has not arrived. The supplier cannot confirm the delivery time, but production may have to stop within two hours if the material is not received.</p>
+          <p class="scen">A critical component has not arrived. The supplier cannot confirm the delivery time, and production may have to stop within two hours without it.</p>
           <fieldset class="checks"><legend>Which VUCA condition or conditions are present?</legend></fieldset>
           <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-diag-check>Check my diagnosis</button></div>
           <p class="fb" aria-live="polite"></p>
           <div class="reveal-box" hidden>
             <h5>Discussion prompts</h5><ul><li>What is unknown?</li><li>What assumptions might people make?</li><li>What questions should you be ready to answer?</li></ul>
-            <h5>What experienced leaders suggest</h5><ul><li><b>Unknown:</b> the arrival time, whether the line stops, and what work can continue.</li><li><b>Assumptions to expect:</b> &ldquo;the supplier forgot us,&rdquo; &ldquo;we&rsquo;ll be sent home,&rdquo; &ldquo;it&rsquo;ll show up like last time.&rdquo;</li><li><b>Be ready for:</b> Are we stopping? What do we do if we do? When will we know more?</li><li><b>Do:</b> separate facts from assumptions, find who has the information, decide what can happen now, and tell the team when the next update is coming.</li></ul>
+            <h5>What experienced leaders suggest</h5><ul><li><b>Unknown:</b> the arrival time, whether the line stops, and what work can continue.</li><li><b>Assumptions to expect:</b> &ldquo;we&rsquo;ll be sent home,&rdquo; &ldquo;it&rsquo;ll show up like last time.&rdquo;</li><li><b>Be ready for:</b> Are we stopping? What then? When will we know more?</li><li><b>Do:</b> separate facts from assumptions, find who has the information, decide what can happen now, and set the next update time.</li></ul>
           </div>
         </div>
         <div class="tabpanel" role="tabpanel" id="tp-s3" aria-labelledby="tab-s3" tabindex="0" data-diag="c" hidden>
-          <p class="scen">Product defects have increased. Operators believe the problem is the material. Quality believes it is the equipment settings. Maintenance believes the equipment is working correctly. Engineering believes the work instruction may be contributing.</p>
+          <p class="scen">Defects are up. Operators blame the material, quality suspects the settings, maintenance says the equipment is fine, and engineering suspects the work instruction.</p>
           <fieldset class="checks"><legend>Which VUCA condition or conditions are present?</legend></fieldset>
           <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-diag-check>Check my diagnosis</button></div>
           <p class="fb" aria-live="polite"></p>
           <div class="reveal-box" hidden>
             <h5>Discussion prompts</h5><ul><li>Who needs to be involved?</li><li>How can the problem be broken into smaller parts?</li><li>What data would be useful?</li></ul>
-            <h5>What experienced leaders suggest</h5><ul><li><b>Involve:</b> operators, quality, maintenance, and engineering, in one conversation instead of four.</li><li><b>Break it down:</b> material, settings, equipment condition, and the work instruction, each checked on its own.</li><li><b>Useful data:</b> defects by shift, lot, and machine; material lot numbers; setting logs; maintenance records.</li><li><b>Do:</b> name the outcome, list the factors, bring in the people, and give every next step an owner and a date. Keep it about the problem, not the blame.</li></ul>
+            <h5>What experienced leaders suggest</h5><ul><li><b>Involve:</b> operators, quality, maintenance, and engineering, in one conversation.</li><li><b>Break it down:</b> check material, settings, equipment, and the work instruction separately.</li><li><b>Useful data:</b> defects by shift, lot, and machine; setting logs; maintenance records.</li><li><b>Do:</b> name the outcome, list the factors, bring in the people, and give every next step an owner and a date. Keep blame out of it.</li></ul>
           </div>
         </div>
         <div class="tabpanel" role="tabpanel" id="tp-s4" aria-labelledby="tab-s4" tabindex="0" data-diag="a" hidden>
-          <p class="scen">A revised quality procedure states that an additional verification is required, but it does not clearly say who performs it or when. Different shifts have begun handling the verification differently.</p>
+          <p class="scen">A revised quality procedure requires an additional verification but doesn&rsquo;t say who performs it or when. Different shifts now handle it differently.</p>
           <fieldset class="checks"><legend>Which VUCA condition or conditions are present?</legend></fieldset>
           <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-diag-check>Check my diagnosis</button></div>
           <p class="fb" aria-live="polite"></p>
           <div class="reveal-box" hidden>
             <h5>Discussion prompts</h5><ul><li>What is open to interpretation?</li><li>What risk does this create?</li><li>What clarification is needed?</li></ul>
-            <h5>What experienced leaders suggest</h5><ul><li><b>Open to interpretation:</b> who performs the check and at what point in the process.</li><li><b>Risk:</b> inconsistent decisions, rework, conflict between shifts, and a quality gap.</li><li><b>Clarify:</b> raise it with the procedure owner or quality now, not at the next audit.</li><li><b>Do:</b> agree an interim approach that stays inside quality requirements, try it in a small controlled way, review it, then standardize.</li></ul>
+            <h5>What experienced leaders suggest</h5><ul><li><b>Open to interpretation:</b> who performs the check, and when.</li><li><b>Risk:</b> inconsistent decisions, rework, friction between shifts, and a quality gap.</li><li><b>Clarify:</b> raise it with the procedure owner or quality now.</li><li><b>Do:</b> agree an interim approach inside quality requirements, try it small, then standardize.</li></ul>
           </div>
         </div>
       </div>
-      <p class="hinttxt">Scenarios and prompts from the participant workbook, VUCA Diagnosis, and facilitator deck, slide 9.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup> Suggested moves draw on the deck&rsquo;s discussion answers and response tools.</p>
+      <p class="hinttxt">Scenarios and prompts from the participant workbook, VUCA Diagnosis, and facilitator deck, slide 9.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup><sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup> Suggested moves draw on the deck.</p>
     </div>
 
     <div class="module" data-pg="What the team needs">
       <div class="module-head">
         <span class="mno">Module B</span>
         <h3>What the team <em>needs</em></h3>
-        <p>In this activity, you will match each team need to the condition that creates it. Together, the four pairs sum up the scenarios you just worked.</p>
+        <p>Match each team need to the condition that creates it.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Match 4 needs</span><span class="lf-chip"><b>Time</b>2 min</span></div>
       </div>
       <div class="drill" data-drill data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
-        <div class="drill-top"><p class="flabel">This is what the team needs most when the condition is...</p><span class="drill-score" aria-live="polite"></span></div>
+        <div class="drill-top"><p class="flabel">The team needs this most when the condition is...</p><span class="drill-score" aria-live="polite"></span></div>
         <div class="drill-item" data-answer="u" data-why="Missing information is the problem, so information and honesty about the gaps are the fix."><p class="drill-q"><span class="qn">01</span>Information and transparency</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="a" data-why="With no obvious answer, the team needs permission to try something small and learn from it."><p class="drill-q"><span class="qn">02</span>Experimentation and learning</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="v" data-why="When everything moves fast, people need a fixed point: what matters right now."><p class="drill-q"><span class="qn">03</span>Stability and priorities</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
@@ -1212,7 +1225,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       </div>
       <div class="concept" style="margin-top:22px">
         <span class="c-label">What if you misdiagnose?</span>
-        <p>Treat ambiguity like volatility and you push for speed when the team needs a careful test. Treat complexity like uncertainty and you go hunting for one missing fact when the real problem is four departments pulling apart. The diagnosis decides the response, so it&rsquo;s worth the extra minute.</p>
+        <p>Treat ambiguity like volatility and you push for speed when the team needs a careful test. Treat complexity like uncertainty and you hunt for one missing fact while four departments pull apart. Diagnosis is worth the extra minute.</p>
       </div>
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="investigate" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Mark section 04 done</button></div>
       <div class="bridge"><span class="b-label">Next</span><p>Four conditions, so four ways to <em>respond</em>.</p></div>
@@ -1224,17 +1237,17 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="respond" class="th-warm" aria-label="Four practical leadership responses">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 05 of 09, the four leadership responses.</span>
+      <span class="you-are">Section 05 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Respond / 05</span></span>
       <h2>Different conditions need different <em>leadership</em>.</h2>
-      <p>What should a team leader do when one of these conditions shows up? It depends on what is making the situation difficult.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> In this section, you will learn and practice one response for each condition.</p>
+      <p>The right move depends on what is making the situation difficult.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Learn and practice one response for each condition.</p>
     </div>
     
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
         <h3>The model in one <em>line</em></h3>
-        <p>We stabilize volatility. We explore uncertainty. We simplify complexity. We test ambiguity.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Each response starts with a diagnostic question you ask yourself.</p>
+        <p>We stabilize volatility. We explore uncertainty. We simplify complexity. We test ambiguity.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Each starts with a diagnostic question.</p>
       </div>
       <div class="resp-grid" role="list">
         <article class="resp" role="listitem"><span class="verb">Stabilize</span><span class="cond">Volatility</span><p class="dq">Is it the speed of change?</p><p class="need">The team needs stability and priorities.</p></article>
@@ -1244,7 +1257,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       </div>
       <div class="concept" style="margin-top:22px">
         <span class="c-label">The idea</span>
-        <p>Real situations don&rsquo;t always fit one box. A single equipment problem can create a sudden schedule change, open questions about the cause, coordination across departments, and no obvious best fix, all at once. Small, everyday inefficiencies count as VUCA moments too, and the same diagnosis gives you a place to start.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>Real situations don&rsquo;t always fit one box: one equipment problem can carry all four conditions at once. Everyday inefficiencies count too, and the same diagnosis gives you a place to start.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       
     </div>
@@ -1253,7 +1266,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module B &middot; Stabilize</span>
         <h3>Stabilize <em>volatility</em></h3>
-        <p>When things change quickly, people get distracted, anxious, or overly reactive. Your job is to create enough stability for people to focus and act safely, without pretending everything is under control.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>When things change quickly, people get distracted, anxious, or reactive. Create enough stability for them to focus and act safely, without pretending all is under control.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       <p class="flabel">Team leader actions</p>
       <ol class="vlist">
@@ -1264,14 +1277,14 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <li><b>Define</b> the next checkpoint.</li>
         <li><b>Communicate</b> frequently and calmly.</li>
       </ol>
-      <p class="say">In a volatile moment, skip the long explanation. The team needs calm, direction, and short-term focus.</p>
+      <p class="say">Skip the long explanation. The team needs calm, direction, and short-term focus.</p>
       <div class="pick" data-pick style="margin-top:22px">
-        <p class="pick-q" id="pk-st">Mid-shift, the schedule changes for the third time today. Which opening line stabilizes the team?</p>
+        <p class="pick-q" id="pk-st">The schedule changes for the third time today. Which opening line stabilizes the team?</p>
         <div class="opts stack" role="group" aria-labelledby="pk-st">
           <button type="button" aria-pressed="false" data-fb="This adds emotion and urgency to a situation that already has plenty. Expect rushing and mistakes.">&ldquo;This is a mess. We&rsquo;re never going to make it. Everybody move fast!&rdquo;</button>
           <button type="button" aria-pressed="false" data-ok="1" data-fb="It names what changed and what didn&rsquo;t, sets one priority, and gives a checkpoint, which is the calm, direction, and short-term focus the team needs.">&ldquo;Quick huddle. Order 114 moves to the front. What hasn&rsquo;t changed: safety checks and quality holds. Priority for the next two hours is 114. We regroup at 2:00.&rdquo;</button>
           <button type="button" aria-pressed="false" data-fb="Venting about the decision spreads frustration and gives no direction. The team still doesn&rsquo;t know what to do next.">&ldquo;I don&rsquo;t know what they&rsquo;re thinking upstairs. Just do your best.&rdquo;</button>
-          <button type="button" aria-pressed="false" data-fb="Accurate, maybe, but a volatile moment is the wrong time for the history. Give the team the next step.">A five-minute explanation of how the scheduling system decides priorities.</button>
+          <button type="button" aria-pressed="false" data-fb="Accurate, maybe, but a volatile moment is the wrong time for the history. Give the team the next step.">A five-minute explanation of how scheduling sets priorities.</button>
         </div>
         <p class="fb" aria-live="polite"></p>
       </div>
@@ -1281,19 +1294,19 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module C &middot; Explore &middot; Objective 3</span>
         <h3>Explore <em>uncertainty</em></h3>
-        <p>When information is incomplete, people fill in the gaps with assumptions, rumors, or waiting. Exploring means slowing down long enough to separate facts, assumptions, and unanswered questions.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Sort 8 statements into three columns</span><span class="lf-chip"><b>Time</b>4 min</span></div>
+        <p>When information is incomplete, people fill the gaps with assumptions, rumors, or waiting. Exploring means slowing down to separate facts, assumptions, and open questions.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Sort 8 statements</span><span class="lf-chip"><b>Time</b>4 min</span></div>
       </div>
       <p class="say">&ldquo;Here is what we know, here is what we do not know yet, and here is what we are doing next.&rdquo;</p>
       <div class="concept" style="margin-top:20px">
         <span class="c-label">The Facts, Assumptions, Questions tool</span>
-        <p><b>Facts:</b> what do we know? <b>Assumptions:</b> what are we guessing? <b>Questions:</b> what do we need to learn? Then ask who has the information, what you can do now, which decision can wait, and when you&rsquo;ll update the team. Silence often makes uncertainty worse.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p><b>Facts:</b> what do we know? <b>Assumptions:</b> what are we guessing? <b>Questions:</b> what do we need to learn? Then ask who has the information, what you can do now, what can wait, and when you&rsquo;ll update the team. Silence makes uncertainty worse.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
       </div>
       <div class="drill" data-drill data-opts="f:Fact|a:Assumption|q:Question">
-        <div class="drill-top"><p class="flabel">The missing component (scenario 2). Is each statement a fact, an assumption, or a question?</p><span class="drill-score" aria-live="polite"></span></div>
+        <div class="drill-top"><p class="flabel">The missing component (scenario 2). Fact, assumption, or question?</p><span class="drill-score" aria-live="polite"></span></div>
         <div class="drill-item" data-answer="f" data-why="Observed and confirmed: it wasn&rsquo;t on the truck."><p class="drill-q"><span class="qn">01</span>The component did not arrive on this morning&rsquo;s truck.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="a" data-why="Nobody has checked this. It&rsquo;s a guess that can spread as a rumor."><p class="drill-q"><span class="qn">02</span>The supplier probably lost our order.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="q" data-why="A real gap you can go and close. Who in purchasing would know?"><p class="drill-q"><span class="qn">03</span>Is there approved stock at another site or another approved source?</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="q" data-why="A real gap you can go and close. Who in purchasing would know?"><p class="drill-q"><span class="qn">03</span>Is there approved stock at another site or source?</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="f" data-why="The supplier said so; that is confirmed information, even if it&rsquo;s unwelcome."><p class="drill-q"><span class="qn">04</span>The supplier cannot confirm a delivery time.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="a" data-why="Worst-case thinking. Nobody has decided this; say so before it becomes the story."><p class="drill-q"><span class="qn">05</span>If the line stops, we&rsquo;ll all be sent home.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="q" data-why="The question that keeps people working: what can we do now?"><p class="drill-q"><span class="qn">06</span>Which jobs can we run that don&rsquo;t need this component?</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
@@ -1305,7 +1318,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <div><h5>Assumptions</h5><ul data-col="a"></ul></div>
         <div><h5>Questions</h5><ul data-col="q"></ul></div>
       </div>
-      <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Think about it.</b> How do team members usually respond when they believe leaders are holding information back? How could you share uncertainty without creating panic?</p></div>
+      <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Think about it.</b> How does your team react when they think leaders are holding information back? How could you share uncertainty without creating panic?</p></div>
       
     </div>
 
@@ -1313,27 +1326,27 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module D &middot; Simplify</span>
         <h3>Simplify <em>complexity</em></h3>
-        <p>Simplifying means creating enough structure that people understand the issue and can act together, even while the situation stays complicated.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <p>Simplifying means giving people enough structure to understand the issue and act together, even while it stays complicated.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Build a four-part map</span><span class="lf-chip"><b>Time</b>3 min</span></div>
       </div>
       <div class="resp-grid" role="list">
-        <div class="resp" role="listitem"><span class="verb">Outcome</span><p class="need">What are we trying to accomplish, or what problem are we solving?</p></div>
-        <div class="resp" role="listitem"><span class="verb">Factors</span><p class="need">What variables are affecting the outcome?</p></div>
+        <div class="resp" role="listitem"><span class="verb">Outcome</span><p class="need">What are we trying to accomplish?</p></div>
+        <div class="resp" role="listitem"><span class="verb">Factors</span><p class="need">What is affecting the outcome?</p></div>
         <div class="resp" role="listitem"><span class="verb">People</span><p class="need">Who needs to be involved?</p></div>
         <div class="resp" role="listitem"><span class="verb">Ownership</span><p class="need">Who will do what by when?</p></div>
       </div>
       <div class="drill" data-drill data-opts="o:Outcome|f:Factors|p:People|w:Ownership" style="margin-top:20px">
         <div class="drill-top"><p class="flabel">Rising defects (scenario 3). Where does each piece of the map go?</p><span class="drill-score" aria-live="polite"></span></div>
-        <div class="drill-item" data-answer="o" data-why="The target everyone works toward. Without it, each department optimizes its own piece."><p class="drill-q"><span class="qn">01</span>Bring the defect rate back within limits without compromising safety.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="o" data-why="The target everyone works toward. Without it, each department optimizes its own piece."><p class="drill-q"><span class="qn">01</span>Bring the defect rate back within limits, safely.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="f" data-why="The variables that could be driving the result, each one checkable."><p class="drill-q"><span class="qn">02</span>Material lot, machine settings, equipment condition, and the work instruction.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="p" data-why="Everyone who holds a piece of the answer, in one conversation."><p class="drill-q"><span class="qn">03</span>Operators, quality, maintenance, and engineering.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="w" data-why="A named owner, a task, and a deadline: ownership."><p class="drill-q"><span class="qn">04</span>Quality pulls defect data by shift and lot by end of day.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="w" data-why="Again a who, a what, and a when."><p class="drill-q"><span class="qn">05</span>Maintenance compares the settings log to standard by Thursday.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="p" data-why="The people closest to the problem are easy to forget when the experts gather."><p class="drill-q"><span class="qn">06</span>The overnight crew that runs the line when most defects appear.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="p" data-why="The people closest to the problem are easy to forget when the experts gather."><p class="drill-q"><span class="qn">06</span>The overnight crew, who run the line when most defects appear.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
       <div class="concept" style="margin-top:22px">
         <span class="c-label">Ask yourself</span>
-        <p>What happens when each department solves only its own part of a problem? Local fixes create broader problems, work gets duplicated, people get missed, and the full cause never gets addressed.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> The map keeps the whole system in view.</p>
+        <p>What happens when each department fixes only its own part? Work gets duplicated, and the full cause goes unaddressed.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> The map keeps the whole system in view.</p>
       </div>
     </div>
 
@@ -1341,8 +1354,8 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Module E &middot; Test</span>
         <h3>Test <em>ambiguity</em></h3>
-        <p>When a situation can be read several ways, more discussion may not settle it. The team may need to try a small, safe approach, review the results, and adjust. Testing replaces opinions with evidence.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Put six steps in order, then judge four tests</span><span class="lf-chip"><b>Time</b>4 min</span></div>
+        <p>When more discussion won&rsquo;t settle it, try a small, safe approach, review the results, and adjust. Testing replaces opinions with evidence.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Order six steps, judge four tests</span><span class="lf-chip"><b>Time</b>4 min</span></div>
       </div>
       <div class="shell" data-seq data-order="q,s,m,r,v,d">
         <p class="flabel" id="seqLbl">Put the test-and-learn steps in order</p>
@@ -1359,31 +1372,31 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <p class="sr" data-seq-live aria-live="polite"></p>
       </div>
       <div class="pick" data-pick style="margin-top:18px">
-        <p class="pick-q" id="pk-test">The unclear verification (scenario 4). Which is a safe, useful test?</p>
+        <p class="pick-q" id="pk-test">The unclear check (scenario 4). Which is a safe, useful test?</p>
         <div class="opts stack" role="group" aria-labelledby="pk-test">
           <button type="button" aria-pressed="false" data-fb="This just lets the problem continue. There&rsquo;s no question, no measure, and no review point.">Let each shift keep doing it their own way and see what happens.</button>
-          <button type="button" aria-pressed="false" data-ok="1" data-fb="This is small, controlled, and inside quality requirements, with a measure and a review point.">With the procedure owner&rsquo;s agreement, for one week the first operator on each shift performs the check at the start of each lot and logs it. Quality reviews the log on Friday.</button>
+          <button type="button" aria-pressed="false" data-ok="1" data-fb="This is small, controlled, and inside quality requirements, with a measure and a review point.">With the procedure owner&rsquo;s agreement, for one week the first operator on each shift does the check at the start of each lot and logs it. Quality reviews the log Friday.</button>
           <button type="button" aria-pressed="false" data-fb="Skipping a required check isn&rsquo;t a test. A test always stays inside the standards.">Skip the verification until someone rewrites the procedure.</button>
           <button type="button" aria-pressed="false" data-fb="A large change before you understand the problem, and likely outside your authority. Start small.">Rewrite the procedure yourselves and roll it out to every line tomorrow.</button>
         </div>
         <p class="fb" aria-live="polite"></p>
       </div>
-      <div class="evidence"><span class="e-label">Non-negotiable</span><p>In manufacturing, any test must stay within safety, quality, regulatory, and process-control requirements. Test-and-learn is a disciplined way to find the right approach when no one has established it yet, and it never means ignoring standards.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Snowden and Boone describe the same move for situations with no clear cause and effect: run small, safe-to-fail experiments, watch what happens, and amplify what works.<sup class="cite"><a href="#src-7" aria-label="Source 7">7</a></sup></p><span class="e-src">Facilitator deck, slide 17 notes; Snowden &amp; Boone (2007), Harvard Business Review.</span></div>
+      <div class="evidence"><span class="e-label">Non-negotiable</span><p>In manufacturing, any test must stay within safety, quality, regulatory, and process-control requirements. Test-and-learn never means ignoring standards.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup> Snowden and Boone describe the same move when cause and effect are unclear: run small, safe-to-fail experiments and amplify what works.<sup class="cite"><a href="#src-7" aria-label="Source 7">7</a></sup></p><span class="e-src">Facilitator deck, slide 17 notes; Snowden &amp; Boone (2007), Harvard Business Review.</span></div>
     </div>
 
     <div class="module" data-pg="Diagnose, then respond">
       <div class="module-head">
         <span class="mno">Module F &middot; Objective 2</span>
         <h3>Diagnose, then <em>respond</em></h3>
-        <p>In this activity, you will ask the diagnostic question for six quick situations and choose the response that fits.</p>
+        <p>Ask the diagnostic question, then choose the response that fits.</p>
         <div class="lframe"><span class="lf-chip"><b>The question</b>What is making this situation difficult right now?</span><span class="lf-chip"><b>Time</b>3 min</span></div>
       </div>
       <div class="drill" data-drill data-opts="s:Stabilize|e:Explore|m:Simplify|t:Test">
         <div class="drill-top"><p class="flabel">Which response leads?</p><span class="drill-score" aria-live="polite"></span></div>
         <div class="drill-item" data-answer="s" data-why="Speed of change is the difficulty. Stabilize: what changed, what didn&rsquo;t, the priority, the checkpoint."><p class="drill-q"><span class="qn">01</span>Two call-outs at shift start, and a rush order lands at the same time.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="e" data-why="The difficulty is missing information, and silence will make it worse. Explore and share what you know."><p class="drill-q"><span class="qn">02</span>Rumors say the line is moving to another building. Leadership hasn&rsquo;t confirmed anything.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="e" data-why="The difficulty is missing information, and silence will make it worse. Explore and share what you know."><p class="drill-q"><span class="qn">02</span>Rumors say the line is moving buildings. Leadership hasn&rsquo;t confirmed anything.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="m" data-why="Many connected factors and functions. Simplify: outcome, factors, people, ownership."><p class="drill-q"><span class="qn">03</span>A late shipment touches scheduling, maintenance, quality, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="t" data-why="No standard yet and no obvious answer. Run a small, safe test and learn."><p class="drill-q"><span class="qn">04</span>The team is trying a changeover method it has never used, and there&rsquo;s no standard for it yet.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="t" data-why="No standard yet and no obvious answer. Run a small, safe test and learn."><p class="drill-q"><span class="qn">04</span>The team is trying a new changeover method, and there&rsquo;s no standard for it yet.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="s" data-why="Rapid shifting priorities: give the team a fixed point and a checkpoint."><p class="drill-q"><span class="qn">05</span>Production priorities changed twice before lunch.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="e" data-why="The outcome hinges on information nobody has yet. Separate what you know from what you&rsquo;re guessing."><p class="drill-q"><span class="qn">06</span>Nobody knows yet whether the new material will pass qualification.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
@@ -1397,25 +1410,35 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="apply" class="th-light" aria-label="The manufacturing VUCA challenge">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 06 of 09, the capstone challenge.</span>
+      <span class="you-are">Section 06 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Apply / 06</span></span>
       <h2>Second shift, and the readings are <em>drifting</em>.</h2>
-      <p>In this section, you will lead through one realistic situation in four steps: diagnose, protect the non-negotiables, respond, and talk to your team. The right technical call depends on your site&rsquo;s procedures and your authority, so there&rsquo;s no single perfect answer.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      <p>Lead through one realistic situation in four steps: diagnose, protect the non-negotiables, respond, and talk to your team. The right technical call depends on your site&rsquo;s procedures and your authority.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
     <div class="case">
-      <p>During the second shift, a critical machine begins producing inconsistent results. The line has not stopped, but quality measurements are moving close to the unacceptable limit.</p>
-      <p>Maintenance is working on another urgent issue and cannot immediately inspect the equipment. The production schedule is already behind, and an important customer order is due the following morning.</p>
-      <p>Operators disagree about whether the problem is caused by the machine, the material, or a recent process adjustment. The work instruction does not clearly address what to do when measurements are still technically acceptable but appear to be trending in the wrong direction.</p>
-      <p>Employees are becoming anxious. Some want to keep running to meet the schedule, while others believe production should stop immediately.</p>
+      <p>On second shift, a critical machine starts producing inconsistent results. The line hasn&rsquo;t stopped, but quality measurements are moving toward the limit.</p>
+      <p>Maintenance is on another urgent issue and can&rsquo;t inspect the equipment yet. The schedule is already behind, and an important customer order is due the next morning.</p>
+      <p>Operators disagree whether the cause is the machine, the material, or a recent process adjustment. The work instruction doesn&rsquo;t say what to do when measurements are acceptable but trending the wrong way.</p>
+      <p>People are getting anxious. Some want to keep running to meet the schedule; others want to stop now.</p>
     </div>
     <p class="hinttxt">Scenario from the participant workbook, Manufacturing VUCA Challenge.<sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup></p>
+    <div class="simcall">
+      <img src="sim/assets/img/scene.webp" alt="" width="1920" height="1086" loading="lazy">
+      <div class="simcall-copy">
+        <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Live simulation &middot; about 10 minutes</span></span>
+        <p class="simcall-h">Run this shift <em>live</em>.</p>
+        <p>Walk up to line 3 at 22:10. Talk to Dana, Luis and Keisha, read the machine&rsquo;s log, call Quality, and decide while the chart keeps drifting. You get a scored debrief on all four responses. The footage is AI generated and fictional, with captions and transcripts.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="sim/index.html">Open the simulation <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <p class="hinttxt">Prefer to read? The four steps below cover the same case in text, at your own pace.</p>
+      </div>
+    </div>
     
 
     <div class="module">
       <div class="module-head">
         <span class="mno">Step 1</span>
         <h3>Diagnose the <em>conditions</em></h3>
-        <p>In this activity, you will tag six details from the case with the condition each one shows.</p>
+        <p>Tag six details from the case with their condition.</p>
       </div>
       <div class="drill" data-drill data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
         <div class="drill-top"><p class="flabel">What kind of difficulty is this detail?</p><span class="drill-score" aria-live="polite"></span></div>
@@ -1427,7 +1450,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <div class="drill-item" data-answer="v" data-why="Pressure is building fast: time is short and emotions are rising."><p class="drill-q"><span class="qn">06</span>The schedule is already behind, and anxiety is rising.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
       <div class="pick" data-pick data-open style="margin-top:16px">
-        <p class="pick-q" id="pk-first">Which condition needs your attention first? There&rsquo;s no single right answer here; pick one and read how it plays out.</p>
+        <p class="pick-q" id="pk-first">Which condition needs your attention first? There&rsquo;s no single right answer; pick one and see how it plays out.</p>
         <div class="opts" role="group" aria-labelledby="pk-first">
           <button type="button" aria-pressed="false" data-fb="A strong first move. Anxiety is rising and the readings are moving, so a calm huddle that protects safety and quality buys you room to explore everything else.">Volatility</button>
           <button type="button" aria-pressed="false" data-fb="Reasonable, as long as the team isn&rsquo;t left waiting while you gather facts. Pair it with a quick stabilizing message.">Uncertainty</button>
@@ -1442,34 +1465,34 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Step 2</span>
         <h3>Protect the <em>non-negotiables</em></h3>
-        <p>In this activity, you will sort eight actions: yours to take now, ones to escalate or check against procedure, and things you never trade away.</p>
+        <p>Sort eight actions: act now, escalate, or never trade away.</p>
       </div>
       <div class="drill" data-drill data-opts="n:Act now (my call)|e:Escalate or check procedure|x:Never trade away">
         <div class="drill-top"><p class="flabel">Where does each one belong?</p><span class="drill-score" aria-live="polite"></span></div>
         <div class="drill-item" data-answer="x" data-why="Safety is protected first, whatever the schedule says."><p class="drill-q"><span class="qn">01</span>Operator safety around the machine.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="x" data-why="Product that doesn&rsquo;t meet quality requirements doesn&rsquo;t ship to hit a date."><p class="drill-q"><span class="qn">02</span>Shipping only product that meets quality requirements.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="n" data-why="Communication is always within your authority, and it&rsquo;s the fastest way to lower anxiety."><p class="drill-q"><span class="qn">03</span>Calling a quick huddle and setting the next update time.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="n" data-why="More frequent checks within the existing procedure gather facts without changing the process. Confirm your site allows it."><p class="drill-q"><span class="qn">04</span>Asking operators to record readings more often while you wait for maintenance.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="n" data-why="More frequent checks within the existing procedure gather facts without changing the process. Confirm your site allows it."><p class="drill-q"><span class="qn">04</span>Asking operators to record readings more often until maintenance arrives.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="e" data-why="Many sites give anyone the right to stop for safety or quality; others reserve it. Know your procedure, and if it&rsquo;s unclear, escalate now rather than after the next reading."><p class="drill-q"><span class="qn">05</span>Deciding whether to stop the line.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="e" data-why="Reprioritizing another department&rsquo;s urgent work is a call for the people who own both jobs."><p class="drill-q"><span class="qn">06</span>Pulling maintenance off the other urgent job.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="e" data-why="Going beyond the work instruction needs engineering and quality, not a workaround on the floor."><p class="drill-q"><span class="qn">07</span>Adjusting machine settings beyond the work instruction to correct the drift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="e" data-why="Going beyond the work instruction needs engineering and quality, not a workaround on the floor."><p class="drill-q"><span class="qn">07</span>Adjusting settings beyond the work instruction to correct the drift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="e" data-why="The date matters, and it isn&rsquo;t yours to trade against quality. Escalate early so others can manage the customer."><p class="drill-q"><span class="qn">08</span>Telling the customer the order might be late.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
-      <p class="hinttxt">Your site&rsquo;s procedures, quality requirements, and safety standards decide the final call. These answers describe a typical setup.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      <p class="hinttxt">Your site&rsquo;s procedures decide the final call; these answers describe a typical setup.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
 
     <div class="module" data-pg="Step 3: Use the four responses">
       <div class="module-head">
         <span class="mno">Step 3</span>
         <h3>Use the four <em>responses</em></h3>
-        <p>In this activity, you will choose your first move for each response.</p>
+        <p>Choose your first move for each response.</p>
       </div>
       <div class="pick" data-pick>
-        <p class="pick-q" id="pk-c1"><b>Stabilize.</b> What will you do first to create control and reduce anxiety?</p>
+        <p class="pick-q" id="pk-c1"><b>Stabilize.</b> What do you do first to reduce anxiety?</p>
         <div class="opts stack" role="group" aria-labelledby="pk-c1">
           <button type="button" aria-pressed="false" data-fb="This minimizes a legitimate risk. Readings near the limit are exactly when people need a leader to slow down.">Keep running at full speed and hope the readings settle.</button>
-          <button type="button" aria-pressed="false" data-ok="1" data-fb="Calm, specific, and it protects safety and quality while you learn more.">Huddle: say what changed, what hasn&rsquo;t (safety and quality limits), the immediate priority (protect quality and follow procedure for trending results), and the next check-in in 30 minutes.</button>
-          <button type="button" aria-pressed="false" data-fb="Silence breeds rumors. The team will fill the gap with worst-case stories while you&rsquo;re gone.">Tell the team you&rsquo;ll handle it, then go find maintenance without saying anything else.</button>
+          <button type="button" aria-pressed="false" data-ok="1" data-fb="Calm, specific, and it protects safety and quality while you learn more.">Huddle: what changed, what hasn&rsquo;t (safety and quality limits), the priority (protect quality, follow procedure for trending results), and a check-in in 30 minutes.</button>
+          <button type="button" aria-pressed="false" data-fb="Silence breeds rumors. The team will fill the gap with worst-case stories while you&rsquo;re gone.">Tell the team you&rsquo;ll handle it, then leave to find maintenance without saying more.</button>
           <button type="button" aria-pressed="false" data-fb="Decision rights aren&rsquo;t a vote. The team needs you to own the call or get it to the person who does.">Ask the team to vote on whether to keep running.</button>
         </div>
         <p class="fb" aria-live="polite"></p>
@@ -1492,7 +1515,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <p class="fb" aria-live="polite"></p>
       </div>
       <div class="pick" data-pick style="margin-top:16px">
-        <p class="pick-q" id="pk-c4"><b>Test.</b> What controlled next step could give useful information without compromising safety or quality?</p>
+        <p class="pick-q" id="pk-c4"><b>Test.</b> Which controlled step gives useful information without risking safety or quality?</p>
         <div class="opts stack" role="group" aria-labelledby="pk-c4">
           <button type="button" aria-pressed="false" data-fb="Uncontrolled, outside the instruction, and it hides the cause you&rsquo;re trying to find.">Try a different machine setting on the live line and see what happens.</button>
           <button type="button" aria-pressed="false" data-ok="1" data-fb="Small, measured, agreed with quality, and it ends in a decision point.">With quality&rsquo;s agreement, measure the next 20 parts individually, compare them with the limit, and decide at a set review time.</button>
@@ -1507,7 +1530,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <div class="module-head">
         <span class="mno">Step 4 &middot; Objective 4</span>
         <h3>Talk to your <em>team</em></h3>
-        <p>In this activity, you will write a two-minute message to the team. The checklist confirms all five elements are there, and the preview shows how it reads aloud.</p>
+        <p>Write a two-minute message to the team. The checklist tracks the five elements; the preview shows how it reads.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Write five short parts</span><span class="lf-chip"><b>Target</b>All five elements</span><span class="lf-chip"><b>Time</b>6 min</span></div>
       </div>
       <div class="msg-grid" id="msg">
@@ -1530,11 +1553,11 @@ html.paged .page:has(.cover){ background:#1E1C19; }
           <p class="flabel" style="margin-top:16px">Read it aloud</p>
           <div class="preview" id="msgPreview" data-empty="Your message appears here as you type."></div>
           <div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="msgExample">Show an example message</button></div>
-          <div class="preview" id="msgEx" hidden>Here&rsquo;s where we are. The machine on line 3 is still inside the limit, but readings have been moving toward it for the last hour. We don&rsquo;t know the cause yet: it could be the machine, the material, or last week&rsquo;s adjustment, and maintenance is on another urgent job. Our priority is quality: nothing ships unless it meets spec. Starting now, we measure every part and log it, and I&rsquo;m bringing in quality to decide with me whether we keep running. I&rsquo;ll update you at 7:30, sooner if anything changes.</div>
+          <div class="preview" id="msgEx" hidden>Here&rsquo;s where we are. The machine on line 3 is still inside the limit, but readings have moved toward it for the last hour. We don&rsquo;t know the cause yet: the machine, the material, or last week&rsquo;s adjustment. Maintenance is on another urgent job. Our priority is quality: nothing ships unless it meets spec. Starting now, we measure and log every part, and I&rsquo;m bringing in quality to decide with me whether we keep running. I&rsquo;ll update you at 7:30, sooner if anything changes.</div>
         </div>
       </div>
       <div class="pick" data-pick style="margin-top:18px">
-        <p class="pick-q" id="pk-tone">Three leaders sent a message tonight. Which one avoids both panic and minimizing a real risk?</p>
+        <p class="pick-q" id="pk-tone">Which message avoids both panic and minimizing a real risk?</p>
         <div class="opts stack" role="group" aria-labelledby="pk-tone">
           <button type="button" aria-pressed="false" data-fb="This one panics. It raises anxiety without giving anyone a next step or a time.">&ldquo;We might be shipping bad parts and this could cost us the customer. Everyone stay alert, this is serious.&rdquo;</button>
           <button type="button" aria-pressed="false" data-fb="This one minimizes. The readings are a legitimate risk; brushing them off costs credibility when the truth comes out.">&ldquo;It&rsquo;s nothing, readings wobble all the time. Keep running and let&rsquo;s hit the number.&rdquo;</button>
@@ -1553,10 +1576,10 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="quiz" class="th-warm" aria-label="Knowledge check">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 07 of 09, the scored knowledge check.</span>
+      <span class="you-are">Section 07 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Knowledge check / 07</span></span>
       <h2>Ten questions, no <em>tricks</em>.</h2>
-      <p>Answer all ten, then check. Eight or more correct means you&rsquo;ve met the course objectives. Your answers and score stay on this page; nothing is stored or reported.</p>
+      <p>Answer all ten, then check. Eight or more correct means you&rsquo;ve met the course objectives. Nothing is stored or reported.</p>
     </div>
     
     <div class="quiz-part" id="quizForm">
@@ -1566,7 +1589,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <label><input type="radio" name="q1" value="c" />Many people and systems are connected.</label>
         <label><input type="radio" name="q1" value="d" />The situation can be read more than one way.</label><p class="fb" aria-live="polite"></p></fieldset>
       <fieldset class="qz" data-ok="c" data-why="Uncertainty is a gap in information. Ambiguity is a situation open to several readings with no obvious answer."><legend><span class="qn">02</span>What is the difference between uncertainty and ambiguity?</legend>
-        <label><input type="radio" name="q2" value="a" />There is no real difference; they are two words for the same thing.</label>
+        <label><input type="radio" name="q2" value="a" />There is no real difference; they mean the same thing.</label>
         <label><input type="radio" name="q2" value="b" />Uncertainty is about speed; ambiguity is about the number of people involved.</label>
         <label><input type="radio" name="q2" value="c" />With uncertainty, information is missing; with ambiguity, the situation can be interpreted in different ways.</label>
         <label><input type="radio" name="q2" value="d" />Uncertainty only happens in planning; ambiguity only happens on the floor.</label><p class="fb" aria-live="polite"></p></fieldset>
@@ -1584,7 +1607,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <label><input type="radio" name="q5" value="a" />A detailed explanation of why the priorities changed.</label>
         <label><input type="radio" name="q5" value="b" />Calm, direction, and short-term focus.</label>
         <label><input type="radio" name="q5" value="c" />A sense of urgency so everyone moves faster.</label>
-        <label><input type="radio" name="q5" value="d" />Time alone to work it out before anyone hears anything.</label><p class="fb" aria-live="polite"></p></fieldset>
+        <label><input type="radio" name="q5" value="d" />Time alone to work it out first.</label><p class="fb" aria-live="polite"></p></fieldset>
     </div>
     <div class="quiz-part" data-pg="Questions 6 to 10">
       <fieldset class="qz" data-ok="c" data-why="Nobody has confirmed it: it&rsquo;s an assumption, and assumptions can spread as rumors."><legend><span class="qn">06</span>Using Facts, Assumptions, Questions: &ldquo;The supplier probably lost our order&rdquo; is a...</legend>
@@ -1619,7 +1642,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
         <span class="mno">Your result</span>
         <h3>Your score and your <em>feedback</em></h3>
       </div>
-      <div class="score" id="quizScore" aria-live="polite"><p>Answer all ten questions on the previous page and select Check my answers. Your score appears here.</p></div>
+      <div class="score" id="quizScore" aria-live="polite"><p>Answer all ten on the previous page and select Check my answers.</p></div>
       <div class="shell" style="margin-top:18px">
         <fieldset class="stars-wrap" style="border:0"><legend class="flabel">How useful was this course for your work? (1 not useful, 5 very useful)</legend>
           <div class="stars" id="rating"></div></fieldset>
@@ -1638,7 +1661,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
     <div class="sec-head">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">What you now know</span></span>
       <h2>Diagnose first, then <em>lead</em>.</h2>
-      <p>VUCA leadership means creating enough clarity to make decisions and move responsibly.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
+      <p>VUCA leadership means creating enough clarity to decide and move responsibly.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></p>
     </div>
     <div class="recap-grid">
       <article class="recap"><span class="rv">Volatility</span><h3>When it&rsquo;s volatile, <em>stabilize</em>.</h3><p>Pause, confirm what changed and what didn&rsquo;t, name the priority, set a checkpoint, stay calm.</p></article>
@@ -1646,7 +1669,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <article class="recap"><span class="rv">Complexity</span><h3>When it&rsquo;s complex, <em>simplify</em>.</h3><p>Outcome, factors, people, ownership. Keep the whole system in view.</p></article>
       <article class="recap"><span class="rv">Ambiguity</span><h3>When it&rsquo;s ambiguous, <em>test</em>.</h3><p>Small, safe, measured, reviewed, and always inside safety and quality requirements.</p></article>
     </div>
-    <div class="evidence" style="margin-top:26px"><span class="e-label">The leader&rsquo;s communication impact</span><p>Your team members don&rsquo;t expect you to know everything. They do expect you to stay thoughtful, communicate clearly, protect what matters, and help the team take the next appropriate step.</p><span class="e-src">Facilitator deck, slide 21.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></span></div>
+    <div class="evidence" style="margin-top:26px"><span class="e-label">The leader&rsquo;s communication impact</span><p>Your team doesn&rsquo;t expect you to know everything. They expect you to communicate clearly, protect what matters, and help them take the next step.</p><span class="e-src">Facilitator deck, slide 21.<sup class="cite"><a href="#src-1" aria-label="Source 1">1</a></sup></span></div>
     <div class="bridge"><span class="b-label">Next</span><p>One action, this <em>week</em>.</p></div>
   </div>
 </section>
@@ -1655,10 +1678,10 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="nextstep" class="th-light" aria-label="Your action plan">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 08 of 09, turning the course into one action.</span>
+      <span class="you-are">Section 08 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Your action plan / 08 &middot; Objective 5</span></span>
       <h2>Pick one situation, and <em>commit</em>.</h2>
-      <p>In this section, you will complete the individual action plan from the workbook for a real situation you are facing now.<sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup> Finish with one action you will take within the next seven days.</p>
+      <p>Fill in the workbook&rsquo;s action plan for a real situation you face now.<sup class="cite"><a href="#src-2" aria-label="Source 2">2</a></sup> End with one action for the next seven days.</p>
     </div>
     
     <div class="shell" id="plan">
@@ -1672,7 +1695,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <label class="field"><span>8. One action I will take within the next week is:</span><small>Make it specific: what, with whom, and by which day.</small><textarea data-plan="8" rows="2"></textarea></label>
       <div class="btn-row">
         <button type="button" class="btn btn-primary print-btn">Print or save my plan (PDF) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><path d="M6 14h12v7H6z"/></svg></button>
-        <span class="hinttxt" id="planHint" style="margin:0">Your plan is not saved. Print it or save it as a PDF before you close this tab.</span>
+        <span class="hinttxt" id="planHint" style="margin:0">Your plan is not saved. Print or save it as a PDF before you close this tab.</span>
       </div>
     </div>
     <div class="adult"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><p><b>Make it stick.</b> Put a reminder in your calendar seven days from today: &ldquo;Did I take my VUCA action? What happened?&rdquo;<sup class="cite"><a href="#src-11" aria-label="Source 11">11</a></sup></p></div>
@@ -1685,52 +1708,52 @@ html.paged .page:has(.cover){ background:#1E1C19; }
 <section id="resources" class="th-warm" aria-label="Sources and glossary">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">You are here: section 09 of 09, where everything in this course comes from.</span>
+      <span class="you-are">Section 09 of 09.</span>
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Sources and glossary / 09</span></span>
       <h2>Where this course comes <em>from</em>.</h2>
-      <p>Every numbered citation in the course points here. The course is built on two Entegris documents, with research to ground the model and the learning design.</p>
+      <p>Every numbered citation points here: two Entegris documents, plus supporting research.</p>
     </div>
     <div class="res-group">
       <h3>Sources</h3>
       <ol class="sources">
-        <li id="src-1"><b>Entegris.</b> <i>VUCA for Team Leaders: Leading in a changing environment.</i> Facilitator deck with speaker notes, final October 2026 (internal). <span class="used">Used for: the VUCA definitions and manufacturing examples (slides 3 and 7), session objectives (slide 4), the opening conversation and island activity (slides 5 and 6), self-assessment debrief (slide 8), table investigation and team needs (slide 9), the four responses and diagnostic questions (slides 12 to 18), the VUCA challenge (slide 19), and the closing message (slide 21).</span></li>
-        <li id="src-2"><b>Entegris.</b> <i>VUCA for Team Leaders participant workbook,</i> final October 2026 (internal). <span class="used">Used for: the VUCA Self-Assessment statements, the four VUCA Diagnosis scenarios, the Manufacturing VUCA Challenge, and the Individual Action Plan.</span></li>
-        <li id="src-3"><b>Entegris.</b> Corporate Overview. <a href="https://www.entegris.com/en/home/about-us/corporate-overview.html">entegris.com</a>, accessed December 2026. <span class="used">Used for: company facts, &ldquo;the Science of Innovation,&rdquo; and the Manufacturing Excellence competency.</span></li>
+        <li id="src-1"><b>Entegris.</b> <i>VUCA for Team Leaders: Leading in a changing environment.</i> Facilitator deck with speaker notes, final October 2026 (internal). <span class="used">Used for: definitions and examples (slides 3, 7), objectives (4), the island activity (5, 6), self-assessment debrief (8), scenarios and team needs (9), the four responses (12 to 18), the challenge (19), and the closing message (21).</span></li>
+        <li id="src-2"><b>Entegris.</b> <i>VUCA for Team Leaders participant workbook,</i> final October 2026 (internal). <span class="used">Used for: the VUCA Self-Assessment, VUCA Diagnosis scenarios, Manufacturing VUCA Challenge, and Individual Action Plan.</span></li>
+        <li id="src-3"><b>Entegris.</b> Corporate Overview. <a href="https://www.entegris.com/en/home/about-us/corporate-overview.html">entegris.com</a>, accessed December 2026. <span class="used">Used for: company facts and the Manufacturing Excellence competency.</span></li>
         <li id="src-4"><b>Entegris.</b> <i>The Great Leader Profile: Daily Leadership at Entegris</i> (course). <a href="https://me5231979.github.io/entegris/">me5231979.github.io/entegris</a>. <span class="used">Used for: the GLP characteristic names and descriptions.</span></li>
-        <li id="src-5"><b>Bennett, N., &amp; Lemoine, G. J. (2014).</b> What VUCA really means for you. <i>Harvard Business Review,</i> January to February 2014. <a href="https://hbr.org/2014/01/what-vuca-really-means-for-you">hbr.org</a> <span class="used">Used for: why the four conditions need different responses.</span></li>
-        <li id="src-6"><b>Bennis, W., &amp; Nanus, B. (1985).</b> <i>Leaders: The strategies for taking charge.</i> Harper &amp; Row. <span class="used">Used for: the leadership research the VUCA acronym grew out of.</span></li>
+        <li id="src-5"><b>Bennett, N., &amp; Lemoine, G. J. (2014).</b> What VUCA really means for you. <i>Harvard Business Review,</i> January to February 2014. <a href="https://hbr.org/2014/01/what-vuca-really-means-for-you">hbr.org</a> <span class="used">Used for: why each condition needs its own response.</span></li>
+        <li id="src-6"><b>Bennis, W., &amp; Nanus, B. (1985).</b> <i>Leaders: The strategies for taking charge.</i> Harper &amp; Row. <span class="used">Used for: the research behind the VUCA acronym.</span></li>
         <li id="src-7"><b>Snowden, D. J., &amp; Boone, M. E. (2007).</b> A leader&rsquo;s framework for decision making. <i>Harvard Business Review,</i> November 2007. <a href="https://hbr.org/2007/11/a-leaders-framework-for-decision-making">hbr.org</a> <span class="used">Used for: safe-to-fail experiments when cause and effect aren&rsquo;t clear.</span></li>
         <li id="src-8"><b>Kolb, D. A. (1984).</b> <i>Experiential learning: Experience as the source of learning and development.</i> Prentice Hall. <span class="used">Used for: the course flow (experience, reflect, make sense, try).</span></li>
-        <li id="src-9"><b>Knowles, M. S., Holton, E. F., &amp; Swanson, R. A. (2015).</b> <i>The adult learner</i> (8th ed.). Routledge. <span class="used">Used for: the adult learning principles behind the design.</span></li>
+        <li id="src-9"><b>Knowles, M. S., Holton, E. F., &amp; Swanson, R. A. (2015).</b> <i>The adult learner</i> (8th ed.). Routledge. <span class="used">Used for: adult learning principles.</span></li>
         <li id="src-10"><b>Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001).</b> <i>A taxonomy for learning, teaching, and assessing.</i> Longman. <span class="used">Used for: the action verbs in the course objectives.</span></li>
-        <li id="src-11"><b>Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2016).</b> <i>Kirkpatrick&rsquo;s four levels of training evaluation.</i> ATD Press. <span class="used">Used for: the reaction rating, knowledge check, and one-week action commitment.</span></li>
+        <li id="src-11"><b>Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2016).</b> <i>Kirkpatrick&rsquo;s four levels of training evaluation.</i> ATD Press. <span class="used">Used for: the rating, knowledge check, and action plan.</span></li>
       </ol>
-      <p class="hinttxt">The course objectives use measurable action verbs from the revised Bloom&rsquo;s taxonomy.<sup class="cite"><a href="#src-10" aria-label="Source 10">10</a></sup></p>
+      <p class="hinttxt">Objectives use measurable verbs from the revised Bloom&rsquo;s taxonomy.<sup class="cite"><a href="#src-10" aria-label="Source 10">10</a></sup></p>
     </div>
     <div class="res-group">
       <h3>Glossary</h3>
       <dl class="gloss">
-        <dt>VUCA</dt><dd>Volatility, uncertainty, complexity, and ambiguity: four kinds of situations that make leading harder.</dd>
+        <dt>VUCA</dt><dd>Volatility, uncertainty, complexity, and ambiguity: four conditions that make leading harder.</dd>
         <dt>Volatility</dt><dd>Change that happens quickly and is hard to predict.</dd>
-        <dt>Uncertainty</dt><dd>A situation where important information is missing or the outcome is unknown.</dd>
-        <dt>Complexity</dt><dd>A situation where many people, processes, systems, or priorities are connected.</dd>
-        <dt>Ambiguity</dt><dd>A situation that can be read in different ways, with no obvious answer.</dd>
+        <dt>Uncertainty</dt><dd>Important information is missing or the outcome is unknown.</dd>
+        <dt>Complexity</dt><dd>Many people, processes, systems, or priorities are connected.</dd>
+        <dt>Ambiguity</dt><dd>The situation can be read different ways, with no obvious answer.</dd>
         <dt>Stabilize</dt><dd>The response to volatility: create calm, a clear priority, and a checkpoint.</dd>
         <dt>Explore</dt><dd>The response to uncertainty: separate facts, assumptions, and questions, then share what you know.</dd>
         <dt>Simplify</dt><dd>The response to complexity: clarify outcome, factors, people, and ownership.</dd>
-        <dt>Test and learn</dt><dd>The response to ambiguity: try a small, safe step, measure it, review it, then adjust or standardize.</dd>
-        <dt>Facts, Assumptions, Questions</dt><dd>A three-column tool for sorting what you know, what you&rsquo;re guessing, and what you need to find out.</dd>
-        <dt>Checkpoint</dt><dd>A set time when the team will stop, reassess, and hear an update.</dd>
-        <dt>Success measure</dt><dd>The result you agree on in advance that tells you whether a test worked.</dd>
-        <dt>Standardize</dt><dd>Make a tested approach the agreed way of working, usually by updating the work instruction.</dd>
+        <dt>Test and learn</dt><dd>The response to ambiguity: try a small, safe step, review it, then adjust or standardize.</dd>
+        <dt>Facts, Assumptions, Questions</dt><dd>A three-column tool: what you know, what you&rsquo;re guessing, and what you need to find out.</dd>
+        <dt>Checkpoint</dt><dd>A set time when the team stops, reassesses, and hears an update.</dd>
+        <dt>Success measure</dt><dd>A result agreed in advance that tells you whether a test worked.</dd>
+        <dt>Standardize</dt><dd>Make a tested approach the agreed way of working, usually in the work instruction.</dd>
         <dt>Non-negotiables</dt><dd>Requirements you protect no matter the pressure, such as safety and quality.</dd>
-        <dt>Escalate</dt><dd>Bring a decision to the person or function with the authority to make it.</dd>
+        <dt>Escalate</dt><dd>Take a decision to whoever has the authority to make it.</dd>
         <dt>Work instruction</dt><dd>The documented steps for doing a task the approved way.</dd>
         <dt>Root cause</dt><dd>The underlying reason a problem happened, as opposed to its symptoms.</dd>
-        <dt>SPC</dt><dd>Statistical process control: using measurements over time to spot when a process starts to drift.</dd>
+        <dt>SPC</dt><dd>Statistical process control: tracking measurements over time to spot when a process drifts.</dd>
         <dt>Great Leader Profile (GLP)</dt><dd>Entegris&rsquo;s seven characteristics of great leadership, built on the PACE values-driven culture.</dd>
-        <dt>Experiential learning</dt><dd>Learning by doing something, reflecting on it, making sense of it, and trying it again.</dd>
-        <dt>Adult learning (andragogy)</dt><dd>Teaching that respects adults&rsquo; experience and connects learning to real problems they face now.</dd>
+        <dt>Experiential learning</dt><dd>Learning by doing, reflecting, making sense of it, and trying again.</dd>
+        <dt>Adult learning (andragogy)</dt><dd>Teaching that respects adults&rsquo; experience and ties learning to real, current problems.</dd>
       </dl>
     </div>
     <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="resources" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5L20 6.5"/></svg>Mark section 09 done</button></div>
@@ -1753,7 +1776,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
       <li>When the situation is complex, <b>simplify</b>.</li>
       <li>When the answer is ambiguous, <b>test and learn</b>.</li>
     </ul>
-    <p>Your one action is in your plan. Revisit any section whenever a shift goes sideways.</p>
+    <p>Your action is in your plan. Come back whenever a shift goes sideways.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#nextstep">Open my action plan <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button type="button" class="btn btn-ghost btn-sm print-btn">Download my course summary (PDF) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8"/><path d="M6 14h12v7H6z"/></svg></button>
@@ -1768,7 +1791,7 @@ html.paged .page:has(.cover){ background:#1E1C19; }
     <div class="fcenter">
       <img src="data:image/png;base64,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" alt="Entegris" width="76" height="44" />
       <p class="fprogram">VUCA for Team Leaders &middot; Leading in a changing environment</p>
-      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). Progress stays in this browser; nothing you type is stored or sent. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
+      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). Nothing you type is stored or sent. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
       <button type="button" class="preset" id="progReset">Reset progress <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
     </div>
   </div>

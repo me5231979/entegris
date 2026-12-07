@@ -16,11 +16,32 @@ Sites cover.
 Web only. The classroom edition, QR code and facilitator guide from the
 first draft were removed and remain in git history if needed.
 
+## Live simulation: Second shift, line 3
+
+`sim/` is a 10 minute timed scenario linked from the Apply section. The
+learner supervises a clean molding room where line 3 molds FOUP door
+frames (fictional people and plant, real Entegris product type). The
+learner runs the VUCA moves against a live clock. The people wear
+cleanroom coveralls with the Entegris logo. Media is AI generated with the
+Higgsfield MCP: 10 stills and 8 captioned clips.
+
+- Build: `python3 vuca/sim/build.py` (also run by `vuca/build.py`) writes
+  `sim/index.html`, copies it to `docs/vuca/sim/`, and packages SCORM.
+- SCORM: `sim/dist/vuca-sim-scorm12.zip`, also served at
+  `docs/vuca/downloads/vuca-sim-scorm12.zip`. Upload it to the LMS as a
+  SCORM 1.2 package. The page also talks to SCORM 2004 if the LMS offers it.
+  It reports score (0 to 100), passed or failed (passed = 70 or more and no
+  quality hold), one interaction per VUCA domain, and session time. Leaving
+  mid-shift saves the attempt as incomplete.
+- Embedding: any parent page receives
+  `postMessage({type:'vuca-sim-result', outcome, score, scores})`.
+- Pattern and media workflow: `skills/entegris-course-builder/references/simulation.md`.
+
 ## Before release
 
 - `[EDIT]` in the footer: the L&D accessibility contact address.
 - Post-course survey link for the L1 feedback text.
-- SCORM wrapper once the content is final.
+- SCORM wrapper for the course itself (the simulation already has one).
 
 ## Gate record
 
@@ -34,6 +55,12 @@ Run 2026-12-07, Chromium (Playwright), local server.
 | Round trip (every module, progress, storage, print, menu, console) | 45 of 45 |
 | Reflow at 320px | no horizontal overflow |
 | Reduced motion | video hidden, poster shown, marquee and rings stopped |
+| Sim copy gate (`gate.py`) | 0 failures |
+| Sim axe, 14 states, 1440 and 320, reduced motion | 0 serious or critical |
+| Sim round trip | strong run A 100, idle C, violation C, stop only B, console clean |
+| Sim SCORM, mock LMS (1.2 and 2004) | pass, fail and mid-shift exit all report correctly |
+| Sim captions | every line verified against the audio, then timed |
+| Word count (verbosity pass) | course 7,614 to 6,460 (down 15%); sim 3,373 to 3,123 (down 7%) |
 
 Cover video: Motion Sites background (red and black smoke), self-hosted,
 hue-shifted toward Entegris red, looped forward and back, under 1.5 MB.

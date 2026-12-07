@@ -49,6 +49,8 @@ Four things are non-negotiable:
    behavior in `app.js`. Do not invent a new interaction without writing that
    behavior first.
 7. **Make the cover** with Motion Sites (`references/cover.md`).
+   Optional: add a live simulation for practice under pressure, with SCORM
+   tracking (`references/simulation.md`).
 8. **Build and run the gates** (`references/accessibility-and-gates.md`).
    Fix and rerun until all pass. Record the run in the course README.
 9. **Publish**: commit to the working branch; `docs/<course>/` is what GitHub
@@ -85,12 +87,13 @@ footer. Nothing typed is stored or sent. API: `window.coursePager`
 - `references/cover.md`: the Motion Sites cover workflow, markup contract, video encoding, contrast check.
 - `references/learning-and-copy.md`: adult learning design, Bloom objectives, Kirkpatrick, citations, copy rules.
 - `references/accessibility-and-gates.md`: WCAG 2.2 AA contract and the four gates with commands.
+- `references/simulation.md`: the live simulation pattern, Higgsfield media workflow, SCORM 1.2 and 2004 tracking, and sim gates.
 - `template/`: the working engine and VUCA content as the worked example.
-- `tools/`: `gate.py`, `a11y-audit.js`, `cover-contrast.js`, and `example-roundtrip-vuca.js` (a Playwright round-trip to adapt per course).
+- `tools/`: `gate.py`, `a11y-audit.js`, `cover-contrast.js`, `example-roundtrip-vuca.js` (a Playwright round-trip to adapt per course), and for simulations `sim-a11y-audit.js`, `sim-captions.py` and `example-roundtrip-sim.js`.
 
 ## Open items to finalize (draft notes)
 
 - Confirm the Libre Caslon, Antonio and Inter type choice with Entegris brand owners (Trade Gothic is the site face but cannot be redistributed).
 - Add the L&D accessibility contact address to the footer `[EDIT]` comment.
-- Decide the SCORM wrapper (completion = quiz passed at 8 of 10, or all sections done) before the first LMS release.
+- Decide the course SCORM wrapper (completion = quiz passed at 8 of 10, or all sections done) before the first LMS release. The simulation already packages and tracks itself (`references/simulation.md`).
 - Decide whether to keep a library of approved Motion Sites cover videos per course family.
