@@ -441,7 +441,7 @@ function buildPrint(){
   var msg = $('#msgPreview') ? $('#msgPreview').textContent.trim() : '';
   if(msg){ h('h2', 'My team update (the challenge, step 4)'); h('p', msg, 'pa'); }
   if(window.VUCA_SA){ h('h2', 'My self-assessment'); var N = { v:'Volatility', u:'Uncertainty', c:'Complexity', a:'Ambiguity' }; Object.keys(N).forEach(function(k){ h('p', N[k] + ': ' + window.VUCA_SA[k] + ' of 5'); }); }
-  var refl = [['sa-strength','One strength I bring'],['sa-hard','The condition that is hardest for me'],['sa-improve','One behavior to improve'],['open1','A day that went sideways: what changed'],['open2','Root cause'],['open3','How I led through it']];
+  var refl = [['sa-strength','One strength I bring'],['sa-hard','The condition that is hardest for me'],['sa-improve','One behavior to improve'],['open1','A day that went sideways: what changed'],['open2','Root cause'],['open3','How I led through it'],['isle-notes','Island game notes']];
   var rf = refl.filter(function(r){ var t = $('[data-keep="' + r[0] + '"]'); return t && t.value.trim(); });
   if(rf.length){ h('h2', 'My reflections'); rf.forEach(function(r){ qa(r[1] + ':', $('[data-keep="' + r[0] + '"]').value.trim()); }); }
   if(window.VUCA_QUIZ != null){ h('h2', 'Knowledge check'); h('p', window.VUCA_QUIZ + ' of 10 correct' + (window.VUCA_QUIZ >= 8 ? ' (objectives met).' : '.')); }
@@ -854,5 +854,30 @@ renderProgress();
     else if(t.hasAttribute('data-go')){ jumping = true; dlg.close(); window.coursePager.go(+t.getAttribute('data-go'), { focus:true }); }
   });
   window.courseAsk = { answer:answer, ask:ask, open:open, pages:PAGES, passages:function(){ if(!PASS) buildPassages(); return PASS; }, toks:toks };
+})();
+/* Save my answers: confirms the learner's answers are in their course summary.
+   The summary reads the fields live from this tab, so nothing is written to storage or sent. */
+(function(){
+  $$('.save-ans').forEach(function(b){
+    var row = b.parentNode, isPlan = row.classList.contains('btn-row');
+    var wrap = isPlan ? row.parentNode : row.parentNode;
+    var st = isPlan ? row.nextElementSibling : row.querySelector('.save-st');
+    var label = b.getAttribute('data-label'), t = b.querySelector('span');
+    var fields = $$('textarea', wrap);
+    b.addEventListener('click', function(){
+      var n = fields.filter(function(f){ return f.value.trim(); }).length;
+      if(!n){ st.className = 'save-st warn'; st.textContent = 'Type at least one answer first.'; fields[0].focus(); return; }
+      b.classList.add('is-saved'); t.textContent = 'Saved'; setTimeout(function(){ try{ st.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){} }, 30);
+      st.className = 'save-st ok';
+      st.textContent = isPlan
+        ? 'Saved to your course summary. It stays in this tab only, so print it or save it as a PDF before you close the tab.'
+        : 'Saved to your course summary (' + n + ' of ' + fields.length + ' answered). Select Next when you are ready. Answers stay in this tab only, so download your summary before you close it.';
+    });
+    fields.forEach(function(f){ f.addEventListener('input', function(){
+      if(!b.classList.contains('is-saved')) return;
+      b.classList.remove('is-saved'); t.textContent = label;
+      st.className = 'save-st'; st.textContent = 'You changed an answer. Select ' + label + ' again.';
+    }); });
+  });
 })();
 })();

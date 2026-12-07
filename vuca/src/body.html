@@ -33,7 +33,7 @@
   <div class="pp-h">Your progress</div>
   <p class="prog-sum" id="progSum">0 of 9 sections complete.</p>
   <ol class="prog-list" id="progList"></ol>
-  <p class="prog-fine">Only your marked sections and current page are saved, in this browser. Nothing you type is stored or sent. Reset it in the footer.</p>
+  <p class="prog-fine">Only your marked sections and current page are kept in this browser. What you type stays in this tab and is never sent. Reset it in the footer.</p>
   <p class="prog-fine" id="progStorageNote" hidden>Your browser is blocking saved progress, so marks reset when you close the tab.</p>
 </div>
 <p class="sr" id="progStatus" role="status" aria-live="polite"></p>
@@ -228,7 +228,8 @@
         <label class="field"><span>What changed, and what did the team need from its leader?</span><textarea data-keep="open1" rows="2"></textarea></label>
         <label class="field"><span>What was the root cause?</span><textarea data-keep="open2" rows="2"></textarea></label>
         <label class="field"><span>How did the team respond, and how did you lead?</span><textarea data-keep="open3" rows="2"></textarea></label>
-        <p class="hinttxt">Nothing you type is saved or sent. Keep this tab open and it appears in the printable summary.</p>
+        <p class="hinttxt">When you finish, select Save my answers, then Next. Your answers go into your course summary.</p>
+        <div class="save-row"><button type="button" class="btn btn-ghost btn-sm save-ans" data-label="Save my answers">{{check}}<span>Save my answers</span></button><p class="save-st" role="status"></p></div>
       </div>
       
     </div>
@@ -280,6 +281,7 @@
           <li>What helped you stay productive as things got less predictable?</li>
         </ul>
         <label class="field"><span>Your quick notes</span><textarea data-keep="isle-notes" rows="2"></textarea></label>
+        <div class="save-row"><button type="button" class="btn btn-ghost btn-sm save-ans" data-label="Save my answers">{{check}}<span>Save my answers</span></button><p class="save-st" role="status"></p></div>
       </div>
       
       <div class="evidence"><span class="e-label">From the session design</span><p>The island game comes first on purpose: you feel uncertainty and shifting priorities before the course names any of it.{{c:1}}</p><span class="e-src">Source: VUCA for Team Leaders facilitator deck, slide 6 notes.</span></div>
@@ -448,6 +450,8 @@
         <label class="field"><span>One strength I bring to VUCA situations</span><textarea data-keep="sa-strength" rows="2"></textarea></label>
         <label class="field"><span>The condition that is most difficult for me, and why</span><textarea data-keep="sa-hard" rows="2"></textarea></label>
         <label class="field"><span>How would my team describe me under pressure? One behavior I&rsquo;d like to improve.</span><textarea data-keep="sa-improve" rows="2"></textarea></label>
+        <p class="hinttxt">When you finish, select Save my answers, then Next. Your answers go into your course summary.</p>
+        <div class="save-row"><button type="button" class="btn btn-ghost btn-sm save-ans" data-label="Save my answers">{{check}}<span>Save my answers</span></button><p class="save-st" role="status"></p></div>
       </div>
       <div class="adult">{{bulb}}<p><b>Try this on your own.</b> Ask a trusted team member this week: &ldquo;When things get hectic, what do you notice about how I act?&rdquo; Compare their answer with yours.</p></div>
       
@@ -1011,9 +1015,11 @@
       <label class="field"><span>7. One conversation I need to have is:</span><textarea data-plan="7" rows="1"></textarea></label>
       <label class="field"><span>8. One action I will take within the next week is:</span><small>Make it specific: what, with whom, and by which day.</small><textarea data-plan="8" rows="2"></textarea></label>
       <div class="btn-row">
+        <button type="button" class="btn btn-ghost btn-sm save-ans" data-label="Save my plan">{{check}}<span>Save my plan</span></button>
         <button type="button" class="btn btn-primary print-btn">Print or save my plan (PDF) {{print}}</button>
-        <span class="hinttxt" id="planHint" style="margin:0">Your plan is not saved. Print or save it as a PDF before you close this tab.</span>
       </div>
+      <p class="save-st" role="status"></p>
+      <p class="hinttxt" id="planHint">Your plan stays in this tab only. Print it or save it as a PDF before you close the tab.</p>
     </div>
     <div class="adult">{{bulb}}<p><b>Make it stick.</b> Put a reminder in your calendar seven days from today: &ldquo;Did I take my VUCA action? What happened?&rdquo;{{c:11}}</p></div>
     
@@ -1108,7 +1114,7 @@
     <div class="fcenter">
       <img src="data:image/png;base64,__LOGO_WHITE__" alt="Entegris" width="76" height="44" />
       <p class="fprogram">VUCA for Team Leaders &middot; Leading in a changing environment</p>
-      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). Nothing you type is stored or sent. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
+      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). What you type stays in this tab and is never sent. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
       <button type="button" class="preset" id="progReset">Reset progress {{reset}}</button>
     </div>
   </div>

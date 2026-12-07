@@ -70,6 +70,18 @@ and what to do with it. 33 clips, one per page, about 13 minutes in all.
   `python3 vuca/build.py`, then check the new take against the script
   (transcribe it; listen for the company name).
 
+## Save my answers
+
+Each set of typed prompts (section 01 reflection, island game notes, the
+self-assessment prompts, and the action plan) ends with a **Save my
+answers** (or **Save my plan**) button. Selecting it confirms, in a
+`role="status"` line, that the answers are in the course summary and tells
+the learner to select Next. With every box empty it asks for an answer
+first. Editing after a save resets the button. The summary reads the boxes
+live from the tab, so saving writes nothing to storage and sends nothing:
+the message says the answers stay in this tab, so download the summary
+before closing it.
+
 ## Ask the course (chat helper)
 
 A chat panel that answers questions about the course using only the course.

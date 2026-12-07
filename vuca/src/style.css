@@ -744,3 +744,16 @@ html.sim-open{ overflow:hidden; }
 .ask-send:hover{ background:#B31A1B; }
 @media (max-width:760px){ .bb-ask .bb-listen-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } .ask-log{ padding:14px 14px 8px; } .ask-head{ padding:12px 12px 12px 16px; } }
 @media print{ .askdlg,.bb-ask{ display:none !important; } }
+
+/* Save my answers */
+.save-row{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:14px; }
+.save-ans .ic{ display:none; }
+.save-ans.is-saved{ border-color:currentColor; }
+.save-ans.is-saved .ic{ display:inline-block; }
+.save-st{ margin:0; font-size:.9rem; color:var(--tx2, #393630); flex:1 1 260px; }
+.save-st:empty{ display:none; }
+.save-st.ok{ font-weight:600; }
+.save-st.ok::before{ content:"\2713\00a0"; }
+.save-st.warn{ color:#B31A1B; font-weight:600; }
+.btn-row + .save-st{ margin-top:10px; }
+@media print{ .save-row, .save-st{ display:none !important; } }
