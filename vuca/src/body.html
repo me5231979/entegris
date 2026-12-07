@@ -246,7 +246,7 @@
         <div class="isle-stage">
           <div class="isle-brief">
             <span class="round" id="isleRound">Round 1 of 5 &middot; your first ranking</span>
-            <h4 id="isleTitle">Emergency landing</h4>
+            <h4 id="isleTitle" tabindex="-1">Emergency landing</h4>
             <p id="isleText">Your boat made an emergency landing on a deserted tropical island. Everyone is safe, but you don&rsquo;t know when help will arrive. Rank the 12 items from most useful (1) to least useful (12).</p>
             <div class="isle-alert" id="isleAlert" hidden><span class="al-label">New information</span><p id="isleAlertText"></p></div>
             <div class="steps-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -257,6 +257,7 @@
             <p class="flabel" id="isleListLabel">Your ranking (1 is most useful)</p>
             <p class="hinttxt" style="margin-top:4px">Drag an item by its handle, or pick its number. Each number is used once, so picking a taken number swaps the two items.</p>
             <ol class="seq" id="isleList" aria-labelledby="isleListLabel"></ol>
+            <div class="btn-row isle-foot"><button type="button" class="btn btn-primary btn-sm" id="isleNext2">Lock in my ranking {{arrow}}</button><span class="hinttxt">The news for the next round appears at the top.</span></div>
             <p class="sr" id="isleLive" aria-live="polite"></p>
           </div>
         </div>

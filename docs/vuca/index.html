@@ -774,6 +774,13 @@ html.sim-open{ overflow:hidden; }
 .btn-row + .save-st{ margin-top:10px; }
 @media print{ .save-row, .save-st{ display:none !important; } }
 
+/* Island: a second Lock in button under the list, so nobody scrolls back up */
+.isle-foot{ margin-top:14px; align-items:center; }
+.isle-foot .hinttxt{ margin:0; }
+.isle-foot[hidden]{ display:none; }
+#isleTitle:focus{ outline:none; }
+#isleTitle:focus-visible{ outline:2px solid var(--focus, #393630); outline-offset:3px; }
+
 </style>
 </head>
 <body>
@@ -1025,7 +1032,7 @@ html.sim-open{ overflow:hidden; }
         <div class="isle-stage">
           <div class="isle-brief">
             <span class="round" id="isleRound">Round 1 of 5 &middot; your first ranking</span>
-            <h4 id="isleTitle">Emergency landing</h4>
+            <h4 id="isleTitle" tabindex="-1">Emergency landing</h4>
             <p id="isleText">Your boat made an emergency landing on a deserted tropical island. Everyone is safe, but you don&rsquo;t know when help will arrive. Rank the 12 items from most useful (1) to least useful (12).</p>
             <div class="isle-alert" id="isleAlert" hidden><span class="al-label">New information</span><p id="isleAlertText"></p></div>
             <div class="steps-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -1036,6 +1043,7 @@ html.sim-open{ overflow:hidden; }
             <p class="flabel" id="isleListLabel">Your ranking (1 is most useful)</p>
             <p class="hinttxt" style="margin-top:4px">Drag an item by its handle, or pick its number. Each number is used once, so picking a taken number swaps the two items.</p>
             <ol class="seq" id="isleList" aria-labelledby="isleListLabel"></ol>
+            <div class="btn-row isle-foot"><button type="button" class="btn btn-primary btn-sm" id="isleNext2">Lock in my ranking <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="hinttxt">The news for the next round appears at the top.</span></div>
             <p class="sr" id="isleLive" aria-live="polite"></p>
           </div>
         </div>
@@ -2499,6 +2507,15 @@ $$('[data-seq]').forEach(function(w){
       msg = 'Game complete. Turn the page to debrief.';
     }
     live.textContent = msg;
+  });
+  var next2 = $('#isleNext2'), foot = next2 && next2.parentNode;
+  function sync(){ if(!next2) return; next2.innerHTML = next.innerHTML; next2.disabled = next.disabled; if(next.disabled && foot) foot.hidden = true; }
+  next.addEventListener('click', sync);
+  if(next2) next2.addEventListener('click', function(){
+    next.click();
+    var brief = $('.isle-brief', root), t = $('#isleTitle');
+    try{ brief.scrollIntoView({ block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }catch(e){ brief.scrollIntoView(); }
+    t.focus({ preventScroll:true });
   });
   function summarize(){
     var s = $('#isleSummary'); if(!s) return;

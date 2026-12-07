@@ -301,6 +301,15 @@ $$('[data-seq]').forEach(function(w){
     }
     live.textContent = msg;
   });
+  var next2 = $('#isleNext2'), foot = next2 && next2.parentNode;
+  function sync(){ if(!next2) return; next2.innerHTML = next.innerHTML; next2.disabled = next.disabled; if(next.disabled && foot) foot.hidden = true; }
+  next.addEventListener('click', sync);
+  if(next2) next2.addEventListener('click', function(){
+    next.click();
+    var brief = $('.isle-brief', root), t = $('#isleTitle');
+    try{ brief.scrollIntoView({ block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }catch(e){ brief.scrollIntoView(); }
+    t.focus({ preventScroll:true });
+  });
   function summarize(){
     var s = $('#isleSummary'); if(!s) return;
     var first = snaps[0], last = snaps[snaps.length - 1], rows = [], total = 0;

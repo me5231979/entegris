@@ -760,3 +760,10 @@ html.sim-open{ overflow:hidden; }
 .save-st.warn{ color:#B31A1B; font-weight:600; }
 .btn-row + .save-st{ margin-top:10px; }
 @media print{ .save-row, .save-st{ display:none !important; } }
+
+/* Island: a second Lock in button under the list, so nobody scrolls back up */
+.isle-foot{ margin-top:14px; align-items:center; }
+.isle-foot .hinttxt{ margin:0; }
+.isle-foot[hidden]{ display:none; }
+#isleTitle:focus{ outline:none; }
+#isleTitle:focus-visible{ outline:2px solid var(--focus, #393630); outline-offset:3px; }

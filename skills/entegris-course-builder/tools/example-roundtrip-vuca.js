@@ -29,12 +29,14 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   // island game
   await goEl('#isle');
   const first = await p.locator('#isleList li .st').first().textContent();
-  await p.locator('#isleList li').nth(0).locator('.mv-dn').click();
+  await p.locator('#isleList li').nth(0).locator('select.rk').selectOption('2');
   ok((await p.locator('#isleList li .st').nth(1).textContent()) === first, 'island move down');
-  ok(await p.evaluate(() => document.activeElement.classList.contains('mv-dn')), 'focus stays on moved control');
-  ok((await p.locator('#isleLive').textContent()).includes('position 2'), 'island move announced');
-  await p.click('#isleNext');
-  for (let r = 0; r < 4; r++) { await p.locator("#isleList li").nth(11 - r).locator(".mv-up").click(); await p.click('#isleNext'); }
+  ok(await p.evaluate(() => document.activeElement.classList.contains('rk')), 'focus stays on moved control');
+  ok((await p.locator('#isleLive').textContent()).includes('number 2'), 'island move announced');
+  ok(await p.evaluate(() => { const v = [...document.querySelectorAll('#isleList select.rk')].map(s => s.value); return new Set(v).size === v.length; }), 'island numbers stay unique');
+  await p.click('#isleNext2');
+  ok(await p.evaluate(() => document.activeElement.id === 'isleTitle'), 'bottom lock-in moves focus to the news');
+  for (let r = 0; r < 4; r++) { await p.locator("#isleList li").nth(11 - r).locator("select.rk").selectOption(String(11 - r)); await p.click(r % 2 ? '#isleNext' : '#isleNext2'); }
   ok(await p.locator('#isleNext').isDisabled(), 'island game completes');
   ok((await p.locator('#isleSummary').textContent()).includes('biggest mover'), 'island summary');
   // drills
@@ -76,7 +78,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     for (let guard = 0; guard < 8; guard++) {
       const keys = await seq.locator('li').evaluateAll(ls => ls.map(l => l.dataset.k));
       const at = keys.indexOf(order[t]); if (at === t) break;
-      await seq.locator(`li[data-k="${order[t]}"] .mv-up`).click();
+      await seq.locator(`li[data-k="${order[t]}"] select.rk`).selectOption(String(t + 1));
     }
   }
   await seq.locator('[data-seq-check]').click();
