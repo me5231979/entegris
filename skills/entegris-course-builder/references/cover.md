@@ -16,8 +16,11 @@ single red call to action. The layout comes from the Motion Sites
 3. `get_prompt` for the layout id to read the structure and animation values.
 4. `list_backgrounds` (kind `background`) to browse alternatives. The
    thumbnails are watermarked previews; judge the subject, not the quality.
-   Pick footage that carries the course's idea. VUCA uses rolling storm clouds
-   (`b83v9mcx10`), which echoes the course's own "storm clouds" change.
+   Pick abstract footage that carries the course's idea in Entegris colors.
+   Avoid scenery, trees, people and landscapes. VUCA uses turbulent red and
+   black smoke (`do16qh3ozj`) for volatility; it was hue-shifted toward
+   Entegris red. Build a contact sheet of the previews (one frame each with
+   ffmpeg) to compare options side by side.
 5. `get_background_video` for the chosen id. It returns either a direct MP4
    (CloudFront) or an HLS `.m3u8` (Mux). Prefer an MP4 source; Mux streams may
    refuse direct download.
@@ -27,9 +30,10 @@ single red call to action. The layout comes from the Motion Sites
 Never hotlink. Download and re-encode into `<course>/assets/video/`:
 
 ```bash
-ffmpeg -i source.mp4 -an -vf "scale=1600:-2,format=yuv420p" -c:v libx264 -preset slow -crf 27 -movflags +faststart cover.mp4
-ffmpeg -i source.mp4 -an -vf "scale=1600:-2" -c:v libvpx-vp9 -b:v 0 -crf 40 -row-mt 1 cover.webm
-ffmpeg -ss 4 -i source.mp4 -frames:v 1 -vf scale=1600:-2 -q:v 4 cover.jpg
+# short clips: play forward then reversed for a seamless loop; hue= nudges color toward brand red
+ffmpeg -i source.mp4 -filter_complex "[0:v]hue=h=12:s=0.95,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart cover.mp4
+ffmpeg -i cover.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 cover.webm
+ffmpeg -ss 4 -i cover.mp4 -frames:v 1 -q:v 4 cover.jpg
 ```
 
 Target under 2 MB per file. Strip audio. The JPG is the poster and the
@@ -58,7 +62,7 @@ See the `section.cover` block at the top of `template/src/body.html`:
 
 ## 4. Look rules
 
-- Video is shown grayscale with a charcoal gradient and a red radial glow
+- Video keeps its color under a charcoal gradient and a red radial glow
   from the lower left. Tune `.cover-shade` alphas until contrast passes.
 - One italic word in the headline, white, with a red underline that skips
   descenders.
@@ -70,4 +74,4 @@ See the `section.cover` block at the top of `template/src/body.html`:
 
 `node tools/cover-contrast.js http://localhost:8765/` seeks the video to five
 points, hides the text, and measures white against the brightest 2% of pixels
-under each label. Every label 4.5:1, headline 3:1. VUCA's worst case is 5.6:1.
+under each label. Every label 4.5:1, headline 3:1. VUCA's worst case is 7.1:1 (headline).

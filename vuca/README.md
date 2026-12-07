@@ -30,10 +30,10 @@ Run 2026-12-07, Chromium (Playwright), local server.
 |---|---|
 | Copy and structure (`gate.py`) | 0 failures |
 | axe, 1440x900, 320x640, reduced motion, every page | 0 serious or critical |
-| Cover contrast over video frames | all labels pass; worst 5.64:1 (course name), headline 6.55:1 |
+| Cover contrast over video frames | all labels pass; worst 12.9:1 (labels), headline 7.13:1 |
 | Round trip (every module, progress, storage, print, menu, console) | 45 of 45 |
 | Reflow at 320px | no horizontal overflow |
 | Reduced motion | video hidden, poster shown, marquee and rings stopped |
 
-Cover video: Motion Sites background (storm clouds), self-hosted and
-re-encoded under 2 MB.
+Cover video: Motion Sites background (red and black smoke), self-hosted,
+hue-shifted toward Entegris red, looped forward and back, under 1.5 MB.
