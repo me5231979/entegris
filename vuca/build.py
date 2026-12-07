@@ -6,7 +6,7 @@ assets/video/. The build copies both to docs/vuca/ for GitHub Pages, then builds
 the live simulation in vuca/sim/ (see vuca/sim/build.py).
 Source lives in vuca/src/. Run: python3 vuca/build.py
 """
-import base64, os, re, shutil, sys
+import json, base64, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
@@ -78,6 +78,12 @@ def build():
         sys.exit('unresolved font placeholder in style.css')
     tracked = ','.join("['%s','%s','%s']" % tuple(t) for t in TRACKED)
     config = "window.COURSE_TRACKED=[%s];window.COURSE_STORE_PREFIX='%s';" % (tracked, STORE_PREFIX)
+    # facilitator narration: page id -> transcript; audio lives in assets/audio/narr/<id>.mp3
+    narr = {x['id']: x['text'] for x in json.load(open(os.path.join(HERE, 'narration', 'scripts.json'), encoding='utf-8'))}
+    for nid in narr:
+        if not os.path.isfile(os.path.join(HERE, 'assets', 'audio', 'narr', nid + '.mp3')):
+            sys.exit('missing narration audio: ' + nid)
+    config += 'window.COURSE_NARR=%s;' % json.dumps(narr, ensure_ascii=False).replace('</', '<\\/')
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,6 +120,10 @@ def build():
     vids = os.path.join(HERE, 'assets', 'video')
     for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
         shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
+    narr_src = os.path.join(HERE, 'assets', 'audio', 'narr')
+    os.makedirs(os.path.join(DOCS, 'assets', 'audio', 'narr'), exist_ok=True)
+    for fn in os.listdir(narr_src):
+        shutil.copyfile(os.path.join(narr_src, fn), os.path.join(DOCS, 'assets', 'audio', 'narr', fn))
     print(f'web  vuca/index.html  {len(html)/1024:.0f} KB  (+ assets/video, copied to docs/vuca/)')
     sys.path.insert(0, os.path.join(HERE, 'sim'))
     import build as sim_build  # vuca/sim/build.py: the live simulation linked from section 06

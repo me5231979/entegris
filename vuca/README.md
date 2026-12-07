@@ -45,6 +45,29 @@ Higgsfield MCP: 10 stills and 8 captioned clips.
 - Standalone or in another page: the same `postMessage` goes to any parent.
 - Pattern and media workflow: `skills/entegris-course-builder/references/simulation.md`.
 
+## Narration (Listen)
+
+A facilitator voice that sets up each screen: what the learner is looking at
+and what to do with it. 33 clips, one per page, about 13 minutes in all.
+
+- Turn it on with **Listen** in the bottom bar. A panel above the bar plays
+  the clip for the current page and shows the transcript (WCAG 1.2.1). It
+  has Pause, Replay, Hide text and Stop narration. While it is on, each page
+  turn plays that page's clip. Opening the simulation pauses it. Nothing
+  plays until the learner selects Listen, and the on/off state is not stored.
+- Voice: Bella (ElevenLabs), generated through Higgsfield's ElevenLabs
+  engine (`text2speech_v2`, variant `elevenlabs`, preset voice
+  `eba85120-4ed5-5202-a6f6-696e2c6fe2b6`).
+- Scripts: `narration/scripts.json`, `{id, text}` per page. The id is the
+  page id from the pager (`<section>-<n>`). The build injects the scripts as
+  `window.COURSE_NARR` and stops if any clip is missing.
+- Audio: `assets/audio/narr/<id>.mp3`, mono 44.1 kHz 64 kbps. Encode with
+  silence trimmed, 150 ms lead, 0.4 s tail, and
+  `loudnorm=I=-16:TP=-1.5:LRA=11`.
+- Changing a page: edit its script, regenerate that one clip, encode it, run
+  `python3 vuca/build.py`, then check the new take against the script
+  (transcribe it; listen for the company name).
+
 ## Before release
 
 - `[EDIT]` in the footer: the L&D accessibility contact address.
@@ -70,6 +93,7 @@ Run 2026-12-07, Chromium (Playwright), local server.
 | Sim SCORM mock (1.2 and 2004) | pass 100, five interactions, idle fails, mid-run exit suspends |
 | Sim SCORM, mock LMS (1.2 and 2004) | pass, fail and mid-shift exit all report correctly |
 | Sim captions | every line verified against the audio, then timed |
+| Narration | 33 clips transcribed and checked against the scripts; Listen, page follow, pause, replay, hide text, stop and focus return pass at 1440 and 375; no new storage |
 | Word count (verbosity pass) | course 7,614 to 6,460 (down 15%); sim 3,373 to 3,123 (down 7%) |
 
 Cover video: Motion Sites background (red and black smoke), self-hosted,

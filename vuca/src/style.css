@@ -560,6 +560,31 @@ html.paged .book-bar{ display:flex; }
 .bb-btn svg{ width:20px; height:20px; }
 .book-bar :focus-visible{ outline-color:#fff; }
 @media (max-width:760px){ .bb-dots{ display:none; } .bb-done .bb-done-t{ display:none; } }
+/* facilitator narration: Listen toggle in the book bar, transcript panel above it */
+.bb-listen{ display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 13px; flex-shrink:0; border:1px solid rgba(255,255,255,.4); background:transparent; color:#fff; cursor:pointer;
+  font-family:var(--cond); font-weight:700; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; }
+.bb-listen svg{ width:17px; height:17px; }
+.bb-listen:hover{ border-color:#fff; }
+.bb-listen[aria-pressed="true"]{ background:#fff; color:#393630; border-color:#fff; }
+.nar{ position:fixed; right:clamp(8px,2vw,24px); bottom:calc(var(--bar-h,64px) + 10px); z-index:209; width:min(560px, calc(100vw - 16px)); background:#393630; color:#fff;
+  border-top:3px solid #B31A1B; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.nar[hidden]{ display:none; }
+.nar-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px 8px 16px; }
+.nar-h{ margin:0; display:flex; align-items:center; gap:9px; min-width:0; font-family:var(--cond); font-weight:700; font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; color:#ECE9E7; }
+.nar-dot{ width:9px; height:9px; border-radius:50%; background:#fff; flex-shrink:0; }
+.nar.playing .nar-dot{ background:#E0484A; animation:narPulse 1.4s ease-in-out infinite; }
+@keyframes narPulse{ 50%{ opacity:.35; } }
+.nar-ctl{ display:flex; flex-wrap:wrap; gap:6px; }
+.nar-b{ min-height:36px; padding:0 11px; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; cursor:pointer; font:600 .8rem/1 var(--sans); }
+.nar-b:hover{ background:#fff; color:#393630; }
+.nar-b:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.nar-bar{ height:3px; background:rgba(255,255,255,.18); margin:0 16px; }
+.nar-bar span{ display:block; height:100%; width:0; background:#fff; }
+.nar-body{ margin:0; padding:10px 16px 14px; max-height:min(28vh, 220px); overflow-y:auto; font:400 .95rem/1.55 var(--sans); color:#fff; }
+.nar-body[hidden]{ display:none; }
+html.nar-on .page{ padding-bottom:var(--nar-h, 0px); }
+@media (max-width:760px){ .bb-listen .bb-listen-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } .nar{ right:8px; } .nar-body{ max-height:22vh; font-size:.9rem; } }
+@media (prefers-reduced-motion: reduce){ .nar.playing .nar-dot{ animation:none; } }
 
 /* ═══════════ REDUCED MOTION ═══════════ */
 @media (prefers-reduced-motion:reduce){

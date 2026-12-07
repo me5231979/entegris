@@ -1116,6 +1116,20 @@
 
 <div id="printSummary" aria-hidden="true"></div>
 
+<section class="nar" id="narPanel" aria-label="Narration" hidden>
+  <div class="nar-top">
+    <p class="nar-h"><span class="nar-dot" aria-hidden="true"></span><span id="narLabel">Narration</span></p>
+    <div class="nar-ctl">
+      <button type="button" class="nar-b" id="narPlay">Pause</button>
+      <button type="button" class="nar-b" id="narReplay">Replay</button>
+      <button type="button" class="nar-b" id="narText" aria-expanded="true" aria-controls="narBody">Hide text</button>
+      <button type="button" class="nar-b" id="narStop">Stop narration</button>
+    </div>
+  </div>
+  <div class="nar-bar" aria-hidden="true"><span id="narProg"></span></div>
+  <p class="nar-body" id="narBody"></p>
+</section>
+
 <div class="book-bar" id="bookBar" role="navigation" aria-label="Book controls">
   <div class="bb-left">
     <span class="bb-sec" id="bbSec" aria-hidden="true">Welcome</span>
@@ -1123,6 +1137,7 @@
   </div>
   <nav class="bb-dots" id="bbDots" aria-label="Course sections"></nav>
   <div class="bb-ctl">
+    <button type="button" class="bb-listen" id="narBtn" aria-pressed="false" aria-controls="narPanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span class="bb-listen-t">Listen</span></button>
     <span class="bb-count" id="bbCount" aria-live="polite">1 / 1</span>
     <button type="button" class="bb-btn" id="pgPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button type="button" class="bb-btn" id="pgNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>

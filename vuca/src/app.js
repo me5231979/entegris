@@ -525,4 +525,63 @@ renderProgress();
     }
   });
 })();
+/* facilitator narration: one recorded clip per page (voice: Bella), with its transcript on screen.
+   Off until the learner selects Listen; then each page turn plays that page's clip. Nothing is stored. */
+(function(){
+  var N = window.COURSE_NARR, btn = document.getElementById('narBtn'), panel = document.getElementById('narPanel');
+  if(!N || !btn || !panel || !window.coursePager || typeof Audio === 'undefined') return;
+  var body = document.getElementById('narBody'), label = document.getElementById('narLabel'), prog = document.getElementById('narProg'),
+      bPlay = document.getElementById('narPlay'), bReplay = document.getElementById('narReplay'),
+      bText = document.getElementById('narText'), bStop = document.getElementById('narStop');
+  var root = document.documentElement, a = new Audio(), on = false, curId = '';
+  a.preload = 'auto';
+  btn.hidden = false;
+  function pageId(){ var c = window.coursePager.current(); return c.key + '-' + c.n; }
+  function fit(){ root.style.setProperty('--nar-h', on ? (panel.offsetHeight + 20) + 'px' : '0px'); }
+  function state(){
+    var playing = !a.paused && !a.ended;
+    panel.classList.toggle('playing', playing);
+    bPlay.textContent = playing ? 'Pause' : 'Play';
+  }
+  function load(play){
+    var id = pageId(), c = window.coursePager.current();
+    curId = id;
+    label.textContent = 'Narration · ' + (c.label || '');
+    if(!N[id]){ body.textContent = 'No narration for this page.'; a.removeAttribute('src'); try{ a.load(); }catch(e){} state(); fit(); return; }
+    body.textContent = N[id];
+    body.scrollTop = 0;
+    prog.style.width = '0';
+    a.src = 'assets/audio/narr/' + id + '.mp3';
+    if(play){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ state(); }); }
+    state(); fit();
+  }
+  function start(){
+    on = true; btn.setAttribute('aria-pressed', 'true');
+    panel.hidden = false; root.classList.add('nar-on');
+    load(true);
+  }
+  function stop(){
+    on = false; btn.setAttribute('aria-pressed', 'false');
+    a.pause(); panel.hidden = true; root.classList.remove('nar-on'); fit();
+  }
+  btn.addEventListener('click', function(){ if(on) stop(); else start(); });
+  bStop.addEventListener('click', function(){ stop(); btn.focus(); });
+  bPlay.addEventListener('click', function(){
+    if(!a.getAttribute('src')) return;
+    if(a.paused || a.ended){ if(a.ended) a.currentTime = 0; var pr = a.play(); if(pr && pr.catch) pr.catch(function(){}); } else a.pause();
+  });
+  bReplay.addEventListener('click', function(){ if(!a.getAttribute('src')) return; a.currentTime = 0; var pr = a.play(); if(pr && pr.catch) pr.catch(function(){}); });
+  bText.addEventListener('click', function(){
+    var show = body.hidden; body.hidden = !show;
+    bText.setAttribute('aria-expanded', show ? 'true' : 'false'); bText.textContent = show ? 'Hide text' : 'Show text'; fit();
+  });
+  ['play','pause','ended'].forEach(function(ev){ a.addEventListener(ev, state); });
+  a.addEventListener('timeupdate', function(){ if(a.duration) prog.style.width = Math.min(100, a.currentTime / a.duration * 100) + '%'; });
+  a.addEventListener('error', function(){ if(a.getAttribute('src')) label.textContent += ' (audio unavailable, text below)'; state(); });
+  document.addEventListener('course:page', function(){ if(on && pageId() !== curId){ a.pause(); load(true); } });
+  window.addEventListener('resize', fit);
+  var so = document.getElementById('simOpen');
+  if(so) so.addEventListener('click', function(){ a.pause(); });
+  window.courseNarration = { audio: a, isOn: function(){ return on; }, start: start, stop: stop };
+})();
 })();

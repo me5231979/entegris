@@ -171,7 +171,7 @@ try{
     go: go,
     goToKey: function(k){ if(k in secFirst) go(secFirst[k], { focus:true }); },
     goToEl: function(el){ var pg = el && el.closest ? el.closest('.page') : null; if(!pg) return; for(var j = 0; j < pages.length; j++){ if(pages[j].el === pg){ go(j); try{ el.scrollIntoView({ block:'center' }); }catch(e){} return; } } },
-    current: function(){ return cur >= 0 ? { key: pages[cur].key, index: cur } : { key:'', index:0 }; },
+    current: function(){ return cur >= 0 ? { key: pages[cur].key, n: pages[cur].n, label: pages[cur].pgLabel, index: cur } : { key:'', n:0, label:'', index:0 }; },
     count: pages.length
   };
   document.addEventListener('click', function(e){

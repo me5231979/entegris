@@ -51,6 +51,8 @@ Four things are non-negotiable:
 7. **Make the cover** with Motion Sites (`references/cover.md`).
    Optional: add a live simulation for practice under pressure, with SCORM
    tracking (`references/simulation.md`).
+   Optional: add facilitator narration with a Listen button
+   (`references/narration.md`).
 8. **Build and run the gates** (`references/accessibility-and-gates.md`).
    Fix and rerun until all pass. Record the run in the course README.
 9. **Publish**: commit to the working branch; `docs/<course>/` is what GitHub
@@ -87,6 +89,7 @@ footer. Nothing typed is stored or sent. API: `window.coursePager`
 - `references/cover.md`: the Motion Sites cover workflow, markup contract, video encoding, contrast check.
 - `references/learning-and-copy.md`: adult learning design, Bloom objectives, Kirkpatrick, citations, copy rules.
 - `references/accessibility-and-gates.md`: WCAG 2.2 AA contract and the four gates with commands.
+- `references/narration.md`: facilitator narration, script voice, voice generation, encoding, Listen UI contract, and checks.
 - `references/simulation.md`: the live simulation pattern, Higgsfield media workflow, SCORM 1.2 and 2004 tracking, and sim gates.
 - `template/`: the working engine and VUCA content as the worked example.
 - `tools/`: `gate.py`, `a11y-audit.js`, `cover-contrast.js`, `example-roundtrip-vuca.js` (a Playwright round-trip to adapt per course), and for simulations `sim-a11y-audit.js`, `sim-captions.py` and `example-roundtrip-sim.js`.
