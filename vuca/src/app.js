@@ -56,7 +56,7 @@ function syncBarDone(){
   var k = window.coursePager.current().key;
   var tracked = TRACKED.some(function(t){ return t[0] === k; });
   b.hidden = !tracked;
-  if(tracked){ var d = isDone(k); b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.querySelector('.bb-done-t').textContent = d ? 'Done' : 'Mark done'; b.setAttribute('aria-label', d ? 'Section done. Select to undo.' : 'Mark this section done'); }
+  if(tracked){ var d = isDone(k); b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.querySelector('.bb-done-t').textContent = d ? 'Done' : 'Mark done'; b.setAttribute('aria-label', d ? 'Done with this section. Select to undo.' : 'Mark done for this section'); }
 }
 $$('.mark-done').forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-done'); setDone(k, !isDone(k)); }); });
 var bbd = $('#bbDone');
@@ -496,4 +496,33 @@ window.addEventListener('beforeprint', buildPrint);
 $$('a[href]').forEach(function(a){ var h = a.getAttribute('href'); if(h && h.charAt(0) !== '#' && !/^mailto:/.test(h)){ a.target = '_blank'; a.rel = 'noopener'; if(!a.querySelector('.sr')){ var s = document.createElement('span'); s.className = 'sr'; s.textContent = ' (opens in a new tab)'; a.appendChild(s); } } });
 
 renderProgress();
+
+/* Live simulation, opened inside the course. The sim runs in an iframe with ?embed=1, so it never talks to an LMS
+   itself; it posts its result here. The result is shown for this visit only and is not stored. */
+(function(){
+  var open = document.getElementById('simOpen'), dlg = document.getElementById('simDlg');
+  if(!open || !dlg || typeof dlg.showModal !== 'function') return;   // without dialog support the link opens the sim page
+  var fr = document.getElementById('simFrame'), res = document.getElementById('simResult');
+  var LABEL = {A:'line 3 back in control', B:'safe, but not settled', C:'Quality put the run on hold'};
+  function shut(){ if(dlg.open) dlg.close(); }
+  open.addEventListener('click', function(e){
+    e.preventDefault();
+    var extra = /[?&]fast\b/.test(location.search) ? '&fast=1' : '';
+    fr.src = open.getAttribute('href') + '?embed=1' + extra;
+    document.documentElement.classList.add('sim-open');
+    dlg.showModal();
+    fr.focus();
+  });
+  dlg.addEventListener('close', function(){ fr.src = 'about:blank'; document.documentElement.classList.remove('sim-open'); open.focus(); });
+  document.getElementById('simClose').addEventListener('click', shut);
+  window.addEventListener('message', function(e){
+    if(e.source !== fr.contentWindow || !e.data || typeof e.data !== 'object') return;
+    if(e.data.type === 'vuca-sim-close'){ shut(); }
+    else if(e.data.type === 'vuca-sim-result'){
+      res.hidden = false;
+      res.innerHTML = '<b>Your run: ' + Number(e.data.score) + ' of 100</b>, ' + (LABEL[e.data.outcome] || 'finished') + '. Run it again anytime, or work through the steps below.';
+      window.courseSimResult = {outcome:e.data.outcome, score:e.data.score, scores:e.data.scores};
+    }
+  });
+})();
 })();

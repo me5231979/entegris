@@ -18,8 +18,11 @@ first draft were removed and remain in git history if needed.
 
 ## Live simulation: Second shift, line 3
 
-`sim/` is a 10 minute timed scenario linked from the Apply section. The
-learner supervises a clean molding room where line 3 molds FOUP door
+`sim/` is a 10 minute timed scenario that opens inside the course, in a
+full-screen panel on the Apply page, so the course and the sim are one
+experience. The learner first names the four VUCA conditions on the floor
+(the diagnose step, matching the course's Step 1), then supervises a
+clean molding room where line 3 molds FOUP door
 frames (fictional people and plant, real Entegris product type). The
 learner runs the VUCA moves against a live clock. The people wear
 cleanroom coveralls with the Entegris logo. Media is AI generated with the
@@ -33,8 +36,13 @@ Higgsfield MCP: 10 stills and 8 captioned clips.
   It reports score (0 to 100), passed or failed (passed = 70 or more and no
   quality hold), one interaction per VUCA domain, and session time. Leaving
   mid-shift saves the attempt as incomplete.
-- Embedding: any parent page receives
-  `postMessage({type:'vuca-sim-result', outcome, score, scores})`.
+- In the course: the Apply page loads `sim/index.html?embed=1` in a
+  full-screen dialog. Embed mode makes no LMS calls; the "back to the
+  course" links close the panel. The sim posts
+  `{type:'vuca-sim-result', outcome, score, scores}` to the course, which
+  shows the score on the Apply page for that visit only (nothing new is
+  stored, so the privacy promise holds).
+- Standalone or in another page: the same `postMessage` goes to any parent.
 - Pattern and media workflow: `skills/entegris-course-builder/references/simulation.md`.
 
 ## Before release
@@ -58,6 +66,8 @@ Run 2026-12-07, Chromium (Playwright), local server.
 | Sim copy gate (`gate.py`) | 0 failures |
 | Sim axe, 14 states, 1440 and 320, reduced motion | 0 serious or critical |
 | Sim round trip | strong run A 100, idle C, violation C, stop only B, console clean |
+| Sim inside the course | panel opens, diagnose 4 of 4, score returns to the page, 0 LMS calls, close and back links return focus, no mobile overflow |
+| Sim SCORM mock (1.2 and 2004) | pass 100, five interactions, idle fails, mid-run exit suspends |
 | Sim SCORM, mock LMS (1.2 and 2004) | pass, fail and mid-shift exit all report correctly |
 | Sim captions | every line verified against the audio, then timed |
 | Word count (verbosity pass) | course 7,614 to 6,460 (down 15%); sim 3,373 to 3,123 (down 7%) |

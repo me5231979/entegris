@@ -18,6 +18,11 @@ the worked example: `vuca/sim/`. Treat it as the template for any new sim.
 - **Hidden state the learner never sees directly**: process drift, team
   anxiety, parts made, parts caught, parts escaped. The learner reads it
   through the chart, the people and the toasts.
+- **A diagnose step first.** Before acting, the learner names which
+  condition each clue on the floor shows, using the course's own
+  diagnosis (VUCA: volatility, uncertainty, complexity, ambiguity). It costs
+  no clock time and feeds the Explore score, so the sim tests the course's
+  first move, not only its responses.
 - **Evidence cards** the learner collects (facts, assumptions, questions)
   and sorts with feedback.
 - **One moves panel** mapped to the course's framework (Stabilize, Explore,
@@ -44,7 +49,8 @@ the worked example: `vuca/sim/`. Treat it as the template for any new sim.
 4. Verify every spoken line with `video_analysis_create`, then write VTT
    cues from the verified timings (`tools/sim-captions.py`). Re-encode to
    1280 wide, crf 24, AAC 96k, faststart, with a JPG poster.
-5. Every clip gets captions, a transcript in the dialog, and never autoplays.
+5. Every clip gets captions and a transcript in the dialog, and plays only
+   when the learner opens it.
 
 ## Tracking: SCORM and embedding
 
@@ -65,6 +71,29 @@ The page tracks itself; nothing else is needed in the LMS.
 - `vuca/sim/scorm.py` writes `dist/<name>-scorm12.zip` with an
   `imsmanifest.xml` (SCORM 1.2, mastery score 70). It runs as part of the
   sim build.
+
+### Inside the course (one experience)
+
+Open the sim in the course rather than sending the learner to another page:
+
+- A `<dialog>` at the end of the body holds a bar (title and a "Close and
+  return to the course" button) and an `<iframe>` that starts at
+  `about:blank`.
+- The start button is a real link to `sim/index.html`. The script cancels
+  it, sets the iframe to `sim/index.html?embed=1`, opens the dialog with
+  `showModal()` and locks page scroll. If `showModal` is missing, the link
+  just navigates.
+- `?embed=1` makes the sim skip the LMS scan and turns its "back to the
+  course" links into `postMessage({type:'vuca-sim-close'})`.
+- The course listens for messages from that iframe only
+  (`e.source === iframe.contentWindow`). Close closes the dialog;
+  result writes the score into a status line under the start button.
+- Closing resets the iframe to `about:blank` (stops media) and returns
+  focus to the start button.
+- Keep the result in memory. Do not add storage keys the course's privacy
+  note does not list.
+- The standalone SCORM package still works for an LMS that wants the sim
+  as its own item.
 
 Test it with a mock LMS: a page that defines `window.API` or
 `window.API_1484_11`, logs every call, and iframes the unzipped package.

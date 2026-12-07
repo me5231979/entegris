@@ -194,7 +194,7 @@ dialog.full{max-width:min(1180px,calc(100vw - 24px))}
 .four{margin:6px 0 12px;padding-left:18px}
 .four li{margin:3px 0}
 .fine{font-size:13px;color:var(--tx3)}
-@media (max-width:860px){.intro-in{grid-template-columns:1fr}.intro-media{aspect-ratio:16/9;min-height:0}}
+@media (max-width:860px){.intro-in{display:block}.intro-media{aspect-ratio:16/9;min-height:0}}
 .db-in{padding:24px 28px 28px;max-height:calc(100vh - 24px);overflow:auto}
 .db-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:860px){.db-top{grid-template-columns:1fr}}

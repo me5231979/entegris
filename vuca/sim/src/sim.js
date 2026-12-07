@@ -2,6 +2,7 @@
 'use strict';
 var Q = new URLSearchParams(location.search);
 var FAST = Q.has('fast');
+var EMBED = Q.has('embed');   // opened inside the course: the course owns navigation and any LMS reporting
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var RATE = FAST ? 3 : 0.2;             // shift minutes per real second
 var START = 22*60 + 10, END = 23*60;   // 22:10 to 23:00
@@ -29,6 +30,14 @@ var CARDS = {
   c9: {k:'F', src:'Work instruction WI-0412', t:'WI-0412 covers out-of-spec parts. It says nothing about in-spec parts trending up.'}
 };
 var KIND = {F:'Fact', A:'Assumption', Q:'Question'};
+// diagnose: same answers and reasons as Step 1 of the course case
+var COND = {v:'Volatility', u:'Uncertainty', c:'Complexity', a:'Ambiguity'};
+var DIAG = [
+  {k:'v', t:'The average has climbed for two hours, and the climb is speeding up.', why:'What is changing quickly? The readings, during the shift. Volatility calls for stabilize.'},
+  {k:'u', t:'Nobody has inspected the machine, so the cause is unknown.', why:'What information is missing? The cause. Uncertainty calls for explore.'},
+  {k:'c', t:'The fix touches the line, maintenance, Quality and the 06:00 order.', why:'What is interconnected? Several functions and a customer commitment. Complexity calls for simplify.'},
+  {k:'a', t:'WI-0412 says nothing about in-spec parts trending the wrong way.', why:'What can be read more than one way? The instruction is silent on this case. Ambiguity calls for test.'}
+];
 var WHY = {
   c1:'You can see it on the chart, so it’s a fact.',
   c2:'It’s in the machine’s own log, so it’s a fact.',
@@ -332,6 +341,24 @@ var VIEWS = {
       '<p>Nobody has heard from you in a while, so they’re filling the gap. A huddle or an update would steady them.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
   },
+  diagnose: function(){
+    var rows = DIAG.map(function(d, i){
+      var prev = S.diag && S.diag.picks[i];
+      return '<div class="sortrow" role="group" aria-labelledby="dl-' + i + '"><span id="dl-' + i + '">' + esc(d.t) + '</span><div class="seg">' +
+        ['v', 'u', 'c', 'a'].map(function(k){ return '<label><input type="radio" name="d-' + i + '" value="' + k + '"' + (prev === k ? ' checked' : '') + '>' + COND[k] + '</label>'; }).join('') +
+        '</div><p class="fbk" id="dfb-' + i + '"></p></div>';
+    }).join('');
+    show('<h2>What makes tonight <em>hard</em>?</h2><p><span class="rtag">Diagnose</span> Name the condition behind each detail. The condition tells you which response to reach for. No clock time.</p>' + rows +
+      '<div id="err"></div>' + btns([{act:'go', label:'Check my diagnosis'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
+    wire({close:closeDlg, go:function(){
+      var picks = [], right = 0;
+      for(var i = 0; i < DIAG.length; i++){ var r = body.querySelector('input[name="d-' + i + '"]:checked'); if(!r){ $('#err').innerHTML = '<p class="err" role="alert">Tag all four details first.</p>'; return; } picks.push(r.value); }
+      DIAG.forEach(function(d, i){ var ok = picks[i] === d.k; if(ok) right++; $('#dfb-' + i).textContent = (ok ? 'Right. ' : 'Not quite: it’s ' + COND[d.k].toLowerCase() + '. ') + d.why; });
+      if(!S.diag || right >= S.diag.right) S.diag = {picks:picks, right:right};
+      log('Diagnosed the shift: ' + right + ' of 4 conditions right.');
+      $('#err').innerHTML = '<p role="status"><b>' + right + ' of 4 right.</b> All four conditions are live tonight, so you’ll need all four responses.</p>';
+    }});
+  },
   sort: function(){
     var ids = Object.keys(S.cards);
     if(ids.length < 3){ show('<h2>Not enough to <em>sort</em> yet.</h2><p><span class="rtag">Explore</span> You have ' + ids.length + ' note' + (ids.length === 1 ? '' : 's') + '. Talk to the team and check the screen, tag and binder first.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
@@ -427,7 +454,7 @@ var VIEWS = {
       wire({close:closeDlg, go:function(){ S.line = 'run'; if(!S.inspect) setInspect(true, true); cost(2, 'Restarted line 3 at 80 MPa.'); syncControls(); toast('Line 3 is running again.'); closeDlg(); }});
       return;
     }
-    show('<h2>Stop line <em>3</em>?</h2><div class="dmedia tall"><img src="assets/img/stopped.webp" alt="The same room with the stack light red and an alarm on the screen. Luis holds a door frame and a caliper; Keisha holds a clipboard with a red hold tag." width="1600" height="905"></div><p>Stopping is always allowed. Nothing new can go out of spec, but the 06:00 order is at risk and restarting needs Quality’s OK.</p>' +
+    show('<h2>Stop line <em>3</em>?</h2><div class="dmedia tall"><img src="assets/img/stopped.webp" alt="The same room with the stack light red and an alarm on the screen. Luis holds a door frame and a caliper; Keisha holds a clipboard with a red hold tag." width="1600" height="905"></div><p>At this site anyone can stop for quality. Nothing new can go out of spec, but the 06:00 order is at risk and restarting needs Quality’s OK.</p>' +
       btns([{act:'go', label:'Stop the line', cls:'btn-red', auto:1}, {act:'close', label:'Keep running', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){ S.line = 'stop'; S.stopAt = S.stopAt || S.t; S.anxiety = Math.max(0, S.anxiety - 10); log('Stopped line 3.'); syncControls(); toast('Line 3 stopped. Stack light red.'); closeDlg(); }});
   },
@@ -437,8 +464,8 @@ var VIEWS = {
   },
   help: function(){
     show('<h2>How this <em>works</em>.</h2><p>You supervise second shift. The clock pauses while a window is open, and each move costs the time on its button. The shift ends at 23:00 or when you end it.</p>' +
-      '<ul class="four"><li><b>Look:</b> select a person or object, or use the list.</li><li><b>Stabilize:</b> huddle, then keep the update you promise.</li><li><b>Explore:</b> collect notes and sort them.</li><li><b>Simplify:</b> give Quality one decision and a decider.</li><li><b>Test:</b> measure every part; change the machine only with approval.</li></ul>' +
-      '<p>Stopping the line is always allowed. Your score shows at the debrief.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
+      '<ul class="four"><li><b>Look:</b> select a person or object, or use the list.</li><li><b>Diagnose:</b> name the condition behind each detail.</li><li><b>Stabilize:</b> huddle, then keep the update you promise.</li><li><b>Explore:</b> collect notes and sort them.</li><li><b>Simplify:</b> give Quality one decision and a decider.</li><li><b>Test:</b> measure every part; change the machine only with approval.</li></ul>' +
+      '<p>At this site anyone can stop the line for quality. Your score shows at the debrief.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
   }
 };
@@ -466,7 +493,7 @@ function doRevert(unapproved){
 var LMS = (function(){
   var api = null, ver = null, live = false, done = false;
   function scan(w){ for(var i = 0; w && i < 12; i++){ try{ if(w.API_1484_11) return [w.API_1484_11, '2004']; if(w.API) return [w.API, '1.2']; }catch(e){ return null; } if(w.parent === w) break; w = w.parent; } return null; }
-  var f = scan(window); if(!f){ try{ if(window.opener) f = scan(window.opener); }catch(e){} }
+  var f = EMBED ? null : scan(window); if(!f && !EMBED){ try{ if(window.opener) f = scan(window.opener); }catch(e){} }
   if(f){ api = f[0]; ver = f[1]; }
   function set(k12, k04, v){ if(!api || !live) return; try{ if(ver === '2004'){ if(k04) api.SetValue(k04, String(v)); } else if(k12){ api.LMSSetValue(k12, String(v)); } }catch(e){} }
   function commit(){ try{ ver === '2004' ? api.Commit('') : api.LMSCommit(''); }catch(e){} }
@@ -509,6 +536,12 @@ var LMS = (function(){
 var T0 = Date.now();
 window.addEventListener('pagehide', function(){ LMS.leave((Date.now() - T0) / 1000); });
 if(LMS.on){ document.documentElement.classList.add('in-lms'); var br = document.querySelector('.brand'); if(br){ br.removeAttribute('href'); br.removeAttribute('aria-label'); } }
+if(EMBED){
+  // inside the course: "back to the course" closes the panel instead of navigating
+  document.documentElement.classList.add('embedded');
+  var br2 = document.querySelector('.brand'); if(br2){ br2.removeAttribute('href'); br2.removeAttribute('aria-label'); }
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('.course-link'); if(!a) return; e.preventDefault(); try{ window.parent.postMessage({type:'vuca-sim-close'}, '*'); }catch(err){} });
+}
 
 // ---------- scoring + debrief ----------
 function scores(){
@@ -519,8 +552,8 @@ function scores(){
   st = Math.max(0, Math.min(20, st));
   notes.st = !S.huddle ? 'You never huddled the team, so their nerves set the pace.' : S.huddle.good < 3 ? 'Your huddle left room for panic or a shrug.' : !S.update ? 'Strong huddle, but the update you owed never came.' : S.update.good < 5 ? 'Good huddle; parts of your update panicked, minimized or guessed.' : 'Steady huddle and a complete update.';
   var found = Object.keys(S.cards).length;
-  ex = found + (S.sort ? Math.round(S.sort.right / 9 * 11) : 0);
-  notes.ex = found + ' of 9 notes found. ' + (S.sort ? S.sort.right + ' sorted correctly.' : 'You never sorted them, so facts and assumptions stayed mixed.');
+  ex = Math.round(found / 9 * 6) + (S.sort ? Math.round(S.sort.right / 9 * 8) : 0) + (S.diag ? Math.round(S.diag.right * 1.5) : 0);
+  notes.ex = (S.diag ? 'Diagnosis ' + S.diag.right + ' of 4. ' : 'You never named the conditions. ') + found + ' of 9 notes found' + (S.sort ? ', ' + S.sort.right + ' sorted correctly.' : ', never sorted.');
   if(S.call){ si = S.call.score; }
   if(S.marcusPush) si -= 3;
   si = Math.max(0, Math.min(20, si));
@@ -566,7 +599,7 @@ function finish(why){
   $('#dbBody').innerHTML = '<p class="eyebrow">Debrief &middot; Second shift, line 3</p><h2 id="dbH" tabindex="-1">' + head + '</h2>' +
     '<div class="db-top"><div>' + media + '<p>' + esc(text) + '</p></div><div><span class="outcome o-' + out + '">Outcome ' + out + '</span><p class="total">' + sc.total + ' / 100</p>' +
     '<ul class="bars">' + bar('Stabilize', sc.st, sc.notes.st) + bar('Explore', sc.ex, sc.notes.ex) + bar('Simplify', sc.si, sc.notes.si) + bar('Test', sc.te, sc.notes.te) + bar('Non-negotiables', sc.nn, sc.notes.nn) + '</ul></div></div>' +
-    '<h3>What a strong shift looks like</h3><p>Huddle early with a steady message and measure every part. Notice the climb began after the 20:15 pressure change, before the resin change. Call Quality with one decision, that fact and a clear decider. Roll back only with approval, then wait for five averages to settle. Keep the update time you promised.</p>' +
+    '<h3>What a strong shift looks like</h3><p>Name the conditions, then huddle early with a steady message and measure every part. Notice the climb began after the 20:15 pressure change, before the resin change. Call Quality with one decision, that fact and a clear decider. Roll back only with approval, then wait for five averages to settle. Keep the update time you promised.</p>' +
     '<h3>Your shift, minute by minute</h3><ol class="tline">' + tl + '</ol>' +
     (LMS.on ? '<p class="lms-note">Your result is saved: ' + (LMS.pass(out, sc.total) ? 'passed' : 'not passed yet') + ', ' + sc.total + ' of 100. You need 70 and no quality hold to pass. You can close this window.</p>' : '') +
     '<div class="btn-row"><button type="button" class="btn" id="againBtn">Run the shift again</button><a class="btn btn-ghost course-link" href="../index.html#p/apply/1">Back to the course</a></div>';
@@ -612,7 +645,7 @@ function loop(ts){
   lastTs = ts; requestAnimationFrame(loop);
 }
 sizeChart(); syncControls(); renderNotes(); render();
-intro.showModal(); $('#startBtn').focus();
+intro.showModal(); $('#startBtn').focus({preventScroll:true}); $('.intro-in', intro).scrollTop = 0;
 requestAnimationFrame(loop);
 window.sim = {S:S, open:open, advance:function(m){ advance(m); render(); }, finish:finish, scores:scores};
 })();

@@ -14,7 +14,8 @@ async function strong(f){
   for (const k of ['dana','luis','keisha']) { await f.click(`.person[data-open="${k}"], .hs[data-open="${k}"]`); await sleep(100); await close(f); }
   for (const k of ['hmi','tag','wi']) { await f.click(`.hs[data-open="${k}"]`); await sleep(100); await close(f); }
   await f.click('[data-open="radio"]'); await f.click('[data-act="ok"]'); await sleep(100);
-  await f.click('[data-open="sort"]'); const ids = await f.evaluate(()=>Object.keys(sim.S.cards));
+  await f.click('[data-open="diagnose"]'); for (const [i,k] of [[0,'v'],[1,'u'],[2,'c'],[3,'a']]) await f.check(`#dlgBody input[name="d-${i}"][value="${k}"]`); await f.click('[data-act="go"]'); await sleep(80); await f.click('#dlgX'); await sleep(80);
+    await f.click('[data-open="sort"]'); const ids = await f.evaluate(()=>Object.keys(sim.S.cards));
   const K={c1:'F',c2:'F',c3:'Q',c4:'F',c5:'A',c6:'F',c7:'Q',c8:'A',c9:'F'};
   for (const id of ids) await f.check(`#dlgBody input[name="s-${id}"][value="${K[id]}"]`);
   await f.click('[data-act="go"]'); await sleep(80); await close(f);

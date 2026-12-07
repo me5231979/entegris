@@ -4,9 +4,9 @@
 <header class="nav" id="nav">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#top" aria-label="Entegris, VUCA for Team Leaders, course home">
+      <a class="logo" href="#top">
         <img src="data:image/png;base64,__LOGO__" alt="Entegris" width="82" height="48" />
-        <span class="ctitle" aria-hidden="true"><b>VUCA for Team Leaders</b>Leading in a changing environment</span>
+        <span class="ctitle"><b>VUCA for Team Leaders</b> Leading in a changing environment<span class="sr">, course home</span></span>
       </a>
       <div class="bar-r">
         <nav class="links" aria-label="Primary">
@@ -743,8 +743,9 @@
       <div class="simcall-copy">
         <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Live simulation &middot; about 10 minutes</span></span>
         <p class="simcall-h">Run this shift <em>live</em>.</p>
-        <p>Walk up to line 3 at 22:10. Talk to Dana, Luis and Keisha, read the machine&rsquo;s log, call Quality, and decide while the chart keeps drifting. You get a scored debrief on all four responses. The footage is AI generated and fictional, with captions and transcripts.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="sim/index.html">Open the simulation {{arrow}}</a></div>
+        <p>Walk up to line 3 at 22:10. Talk to Dana, Luis and Keisha, read the machine&rsquo;s log, call Quality, and decide while the chart keeps drifting. It opens right here, and you get a scored debrief on your diagnosis and all four responses. The footage is AI generated and fictional, with captions and transcripts.</p>
+        <div class="btn-row"><a class="btn btn-primary" id="simOpen" href="sim/index.html">Start the simulation {{arrow}}</a></div>
+        <p class="sim-result" id="simResult" role="status" hidden></p>
         <p class="hinttxt">Prefer to read? The four steps below cover the same case in text, at your own pace.</p>
       </div>
     </div>
@@ -1127,3 +1128,11 @@
     <button type="button" class="bb-btn" id="pgNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
 </div>
+
+<dialog id="simDlg" class="simdlg" aria-labelledby="simDlgH">
+  <div class="simdlg-bar">
+    <p id="simDlgH" class="simdlg-h">Live simulation &middot; Second shift, line 3</p>
+    <button type="button" class="simdlg-x" id="simClose">Close and return to the course</button>
+  </div>
+  <iframe id="simFrame" title="Live simulation: Second shift, line 3" src="about:blank" allow="autoplay; fullscreen"></iframe>
+</dialog>

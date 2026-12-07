@@ -56,7 +56,7 @@ function syncBarDone(){
   var k = window.coursePager.current().key;
   var tracked = TRACKED.some(function(t){ return t[0] === k; });
   b.hidden = !tracked;
-  if(tracked){ var d = isDone(k); b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.querySelector('.bb-done-t').textContent = d ? 'Done' : 'Mark done'; b.setAttribute('aria-label', d ? 'Section done. Select to undo.' : 'Mark this section done'); }
+  if(tracked){ var d = isDone(k); b.setAttribute('aria-pressed', d ? 'true' : 'false'); b.querySelector('.bb-done-t').textContent = d ? 'Done' : 'Mark done'; b.setAttribute('aria-label', d ? 'Done with this section. Select to undo.' : 'Mark done for this section'); }
 }
 $$('.mark-done').forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-done'); setDone(k, !isDone(k)); }); });
 var bbd = $('#bbDone');

@@ -17,6 +17,7 @@ async function pick(p, name, i){ await p.check(`#dlgBody input[name="${name}"][v
     for (const k of ['dana','luis','keisha']) await look(p, k);
     for (const k of ['hmi','tag','wi']) { await p.click(`.hs[data-open="${k}"]`); await sleep(100); await close(p); }
     await p.click('[data-open="radio"]'); await p.click('[data-act="ok"]'); await sleep(100);
+    await p.click('[data-open="diagnose"]'); for (const [i,k] of [[0,'v'],[1,'u'],[2,'c'],[3,'a']]) await p.check(`#dlgBody input[name="d-${i}"][value="${k}"]`); await p.click('[data-act="go"]'); await sleep(80); await p.click('#dlgX'); await sleep(80);
     await p.click('[data-open="sort"]'); const ids = await p.evaluate(()=>Object.keys(sim.S.cards));
     const K = {c1:'F',c2:'F',c3:'Q',c4:'F',c5:'A',c6:'F',c7:'Q',c8:'A',c9:'F'};
     for (const id of ids) await p.check(`#dlgBody input[name="s-${id}"][value="${K[id]}"]`);
