@@ -287,8 +287,8 @@ $$('[data-seq]').forEach(function(w){
     first.forEach(function(k){ var d = first.indexOf(k) - last.indexOf(k); if(Math.abs(d) > Math.abs(bigD)){ bigD = d; big = k; } });
     s.innerHTML = '<p class="flabel">How your ranking moved</p><ul class="vlist">' + rows.join('') + '</ul>' +
       '<p style="margin-top:12px">Your top three went from <b>' + esc(first.slice(0,3).join(', ')) + '</b> to <b>' + esc(last.slice(0,3).join(', ')) + '</b>.' +
-      (big ? ' The biggest mover was <b>' + esc(big) + '</b> (' + (bigD > 0 ? 'up ' : 'down ') + Math.abs(bigD) + ' places).' : ' Nothing moved in the end, which is its own kind of answer.') + '</p>' +
-      '<p class="hinttxt">' + total + ' moves in total across four changes. There is no correct ranking; the point is what the changes did to your thinking.</p>';
+      (big ? ' The biggest mover was <b>' + esc(big) + '</b> (' + (bigD > 0 ? 'up ' : 'down ') + Math.abs(bigD) + ' places).' : ' Your ranking ended where it started. Did you hold firm on purpose, or did the changes not register?') + '</p>' +
+      '<p class="hinttxt">' + total + ' moves in total across four changes. There is no correct ranking, so focus on how the changes affected your thinking.</p>';
     window.VUCA_ISLE = { first:first, last:last, total:total };
   }
 })();
