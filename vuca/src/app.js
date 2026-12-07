@@ -525,7 +525,7 @@ renderProgress();
     }
   });
 })();
-/* facilitator narration: one recorded clip per page (voice: Bella), with its transcript on screen.
+/* facilitator narration: one recorded clip per page (voice: Bella), with its transcript one select away (Show text).
    Off until the learner selects Listen; then each page turn plays that page's clip. Nothing is stored. */
 (function(){
   var N = window.COURSE_NARR, btn = document.getElementById('narBtn'), panel = document.getElementById('narPanel');
@@ -537,7 +537,7 @@ renderProgress();
   a.preload = 'auto';
   btn.hidden = false;
   function pageId(){ var c = window.coursePager.current(); return c.key + '-' + c.n; }
-  function fit(){ root.style.setProperty('--nar-h', on ? (panel.offsetHeight + 20) + 'px' : '0px'); }
+  function fit(){ root.style.setProperty('--nar-h', on ? panel.offsetHeight + 'px' : '0px'); }
   function state(){
     var playing = !a.paused && !a.ended;
     panel.classList.toggle('playing', playing);
@@ -577,7 +577,7 @@ renderProgress();
   });
   ['play','pause','ended'].forEach(function(ev){ a.addEventListener(ev, state); });
   a.addEventListener('timeupdate', function(){ if(a.duration) prog.style.width = Math.min(100, a.currentTime / a.duration * 100) + '%'; });
-  a.addEventListener('error', function(){ if(a.getAttribute('src')) label.textContent += ' (audio unavailable, text below)'; state(); });
+  a.addEventListener('error', function(){ if(a.getAttribute('src')){ label.textContent += ' (audio unavailable, text below)'; if(body.hidden) bText.click(); } state(); });
   document.addEventListener('course:page', function(){ if(on && pageId() !== curId){ a.pause(); load(true); } });
   window.addEventListener('resize', fit);
   var so = document.getElementById('simOpen');

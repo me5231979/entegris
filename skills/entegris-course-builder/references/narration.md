@@ -44,19 +44,22 @@ Use `-nostdin` inside shell loops, or ffmpeg eats the loop's input.
 
 - A **Listen** toggle button in the bottom bar (`#narBtn`, `aria-pressed`,
   `aria-controls="narPanel"`). Hidden until the script loads.
-- A panel above the bar (`section#narPanel`, `aria-label="Narration"`):
-  label "Narration · <page label>", Pause/Play, Replay, Hide/Show text
-  (`aria-expanded`), Stop narration, a progress bar, and the transcript.
+- A slim strip docked full width above the bar (`section#narPanel`,
+  `aria-label="Narration"`): label "Narration · <page label>", Pause/Play,
+  Replay, Show/Hide text (`aria-expanded`, collapsed by default), Stop, a
+  progress line, and the transcript. Learners asked to see the screen while
+  it plays, so the transcript stays one select away and never opens on its own.
 - Nothing autoplays. Audio starts only from the learner's Listen click.
 - While on, each `course:page` event loads and plays that page's clip.
   Opening a simulation or video pauses it.
 - Stop returns focus to the Listen button.
 - On a load error, append "(audio unavailable, text below)" to the label and
-  keep the transcript.
+  open the transcript.
 - The on/off state is not stored. The privacy promise (named localStorage
   keys only) still holds.
-- The page gets bottom padding equal to the panel height so nothing is
-  covered; reduced motion stops the playing pulse.
+- The strip never overlays content: `fit()` writes its height to `--nar-h`
+  and `html.nar-on main#main` moves its bottom edge up by that much. Reduced
+  motion stops the playing pulse.
 
 ## Build
 

@@ -1122,12 +1122,12 @@
     <div class="nar-ctl">
       <button type="button" class="nar-b" id="narPlay">Pause</button>
       <button type="button" class="nar-b" id="narReplay">Replay</button>
-      <button type="button" class="nar-b" id="narText" aria-expanded="true" aria-controls="narBody">Hide text</button>
-      <button type="button" class="nar-b" id="narStop">Stop narration</button>
+      <button type="button" class="nar-b" id="narText" aria-expanded="false" aria-controls="narBody">Show text</button>
+      <button type="button" class="nar-b" id="narStop">Stop</button>
     </div>
   </div>
   <div class="nar-bar" aria-hidden="true"><span id="narProg"></span></div>
-  <p class="nar-body" id="narBody"></p>
+  <div class="nar-body" id="narBody" role="region" aria-label="Transcript" tabindex="0" hidden></div>
 </section>
 
 <div class="book-bar" id="bookBar" role="navigation" aria-label="Book controls">

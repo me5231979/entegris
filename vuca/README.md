@@ -50,9 +50,11 @@ Higgsfield MCP: 10 stills and 8 captioned clips.
 A facilitator voice that sets up each screen: what the learner is looking at
 and what to do with it. 33 clips, one per page, about 13 minutes in all.
 
-- Turn it on with **Listen** in the bottom bar. A panel above the bar plays
-  the clip for the current page and shows the transcript (WCAG 1.2.1). It
-  has Pause, Replay, Hide text and Stop narration. While it is on, each page
+- Turn it on with **Listen** in the bottom bar. A slim strip docks above
+  the bar and plays the clip for the current page. The page area shrinks to
+  make room, so the strip never covers the screen. It has Pause, Replay,
+  Show text (the transcript, WCAG 1.2.1, collapsed by default) and Stop.
+  While it is on, each page
   turn plays that page's clip. Opening the simulation pauses it. Nothing
   plays until the learner selects Listen, and the on/off state is not stored.
 - Voice: Bella (ElevenLabs), generated through Higgsfield's ElevenLabs
