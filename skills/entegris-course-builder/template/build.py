@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Build VUCA for Team Leaders, a web course, into vuca/index.html.
+"""Build an Entegris web course into <course>/index.html.
 
 One HTML file with inline CSS, JS, fonts and logos, plus the cover video in
-assets/video/. The build copies both to docs/vuca/ for GitHub Pages.
-Source lives in vuca/src/. Run: python3 vuca/build.py
+assets/video/. The build copies the page and its media to docs/<course>/ for
+GitHub Pages. Source lives in <course>/src/. Run: python3 <course>/build.py
+
+Optional features switch on when their data is present:
+  narration/scripts.json + assets/audio/narr/<id>.mp3   Listen button (references/narration.md)
+  chat/qa.json                                          Ask the course (references/chat.md)
+  sim/build.py                                          live simulation (references/simulation.md)
+Worked examples of each data file are in examples/. Copy and rewrite them;
+never ship the VUCA answers or scripts in another course.
 """
-import base64, os, re, shutil, sys
+import json, base64, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 ROOT = os.path.dirname(HERE)
-DOCS = os.path.join(ROOT, 'docs', 'vuca')
+SLUG = os.path.basename(HERE)  # the course folder name, e.g. 'vuca'
+DOCS = os.path.join(ROOT, 'docs', SLUG)
 
 def read(*p, mode='r'):
     with open(os.path.join(*p), mode, **({} if 'b' in mode else {'encoding': 'utf-8'})) as f:
@@ -77,6 +85,28 @@ def build():
         sys.exit('unresolved font placeholder in style.css')
     tracked = ','.join("['%s','%s','%s']" % tuple(t) for t in TRACKED)
     config = "window.COURSE_TRACKED=[%s];window.COURSE_STORE_PREFIX='%s';" % (tracked, STORE_PREFIX)
+    # facilitator narration (optional): page id -> transcript; audio in assets/audio/narr/<id>.mp3
+    narr = {}
+    narr_json = os.path.join(HERE, 'narration', 'scripts.json')
+    if os.path.isfile(narr_json):
+        narr = {x['id']: x['text'] for x in json.load(open(narr_json, encoding='utf-8'))}
+        for nid in narr:
+            if not os.path.isfile(os.path.join(HERE, 'assets', 'audio', 'narr', nid + '.mp3')):
+                sys.exit('missing narration audio: ' + nid)
+        config += 'window.COURSE_NARR=%s;' % json.dumps(narr, ensure_ascii=False).replace('</', '<\\/')
+    # course chat helper (optional): curated answers written from the course text (no AI service, nothing sent)
+    qa_json = os.path.join(HERE, 'chat', 'qa.json')
+    if os.path.isfile(qa_json):
+        qa = json.load(open(qa_json, encoding='utf-8'))
+        qa_ids = {x['id'] for x in qa}
+        for x in qa:
+            bad = [n for n in x.get('next', []) if n not in qa_ids]
+            if bad or (narr and x.get('p') and x['p'] not in narr):
+                sys.exit('chat/qa.json: bad link in %s: %s %s' % (x['id'], bad, x.get('p')))
+        config += 'window.COURSE_QA=%s;' % json.dumps(qa, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    if 'href="sim/index.html"' in body and not os.path.isfile(os.path.join(HERE, 'sim', 'build.py')):
+        print('note: the page links to sim/index.html but there is no sim/ folder. Build one '
+              '(references/simulation.md) or remove the simulation block from src/body.html.')
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,7 +143,17 @@ def build():
     vids = os.path.join(HERE, 'assets', 'video')
     for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
         shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
-    print(f'web  vuca/index.html  {len(html)/1024:.0f} KB  (+ assets/video, copied to docs/vuca/)')
+    narr_src = os.path.join(HERE, 'assets', 'audio', 'narr')
+    if narr and os.path.isdir(narr_src):
+        os.makedirs(os.path.join(DOCS, 'assets', 'audio', 'narr'), exist_ok=True)
+        for fn in os.listdir(narr_src):
+            shutil.copyfile(os.path.join(narr_src, fn), os.path.join(DOCS, 'assets', 'audio', 'narr', fn))
+    print(f'web  {SLUG}/index.html  {len(html)/1024:.0f} KB  (copied to docs/{SLUG}/)'
+          f'  narration: {"on" if narr else "off"}  chat: {"on" if os.path.isfile(qa_json) else "off"}')
+    if os.path.isfile(os.path.join(HERE, 'sim', 'build.py')):
+        sys.path.insert(0, os.path.join(HERE, 'sim'))
+        import build as sim_build  # <course>/sim/build.py: the live simulation
+        sim_build.build()
 
 if __name__ == '__main__':
     build()

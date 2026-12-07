@@ -32,11 +32,16 @@ interaction and accessibility.
 ## Components (classes in `style.css`)
 
 `.sec-head`, `.module`/`.module-head` with `.mno` and `.lframe` chips,
-`.idea` callout, `.evidence` (quoted source with `.e-src`), `.bridge` (next
-section, italic word), `.btn-primary`/`.btn-ghost`/`.btn-sm`, `.flip-btn`
-cards, `.drill`, `.pick`, `.seq`, `.isle` (simulator), `.rate` + `.scale`,
-`.tabs`/`.tabpanel`, `.checks`, `.msg-grid` builder, `.qz` quiz, `.stars`,
-`.recap-grid`, `.sources`, `.gloss`, `.cta` wrap-up, `.book-bar`.
+`.concept` ("The idea"), `.evidence` (quoted source with `.e-src`), `.bridge`
+(next section, italic word), `.btn-primary`/`.btn-ghost`/`.btn-sm`,
+`.flip-btn` cards, `.drill`, `.pick`, `.seq` (grip, number picker, label),
+`.isle` (change simulator with `.isle-foot`), `.save-row`, `.rate` +
+`.scale`, `.tabs`/`.tabpanel`, `.checks`, `.msg-grid` builder, `.qz` quiz,
+`.stars`, `.recap-grid`, `.sources`, `.gloss`, `.cta` wrap-up, `.book-bar`,
+`.nar` (narration strip), `.askdlg` (Ask drawer), `.simdlg`.
+
+How these sit on the screen, the layout rules learners taught us, and
+screenshots of each: `design-system.md`.
 
 ## Motion
 
