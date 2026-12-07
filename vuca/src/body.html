@@ -1137,6 +1137,7 @@
   </div>
   <nav class="bb-dots" id="bbDots" aria-label="Course sections"></nav>
   <div class="bb-ctl">
+    <button type="button" class="bb-listen bb-ask" id="askBtn" aria-haspopup="dialog" aria-controls="askDlg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="bb-listen-t">Ask</span></button>
     <button type="button" class="bb-listen" id="narBtn" aria-pressed="false" aria-controls="narPanel" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span class="bb-listen-t">Listen</span></button>
     <span class="bb-count" id="bbCount" aria-live="polite">1 / 1</span>
     <button type="button" class="bb-btn" id="pgPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -1150,4 +1151,20 @@
     <button type="button" class="simdlg-x" id="simClose">Close and return to the course</button>
   </div>
   <iframe id="simFrame" title="Live simulation: Second shift, line 3" src="about:blank" allow="autoplay; fullscreen"></iframe>
+</dialog>
+
+<dialog id="askDlg" class="askdlg" aria-labelledby="askH" aria-describedby="askD">
+  <div class="ask-head">
+    <div>
+      <p id="askH" class="ask-h">Ask the course</p>
+      <p id="askD" class="ask-d">Answers come only from this course. No AI service, and nothing you ask is sent or saved.</p>
+    </div>
+    <button type="button" class="ask-x" id="askClose">Close</button>
+  </div>
+  <div class="ask-log" id="askLog" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+  <form class="ask-form" id="askForm">
+    <label for="askIn" class="sr">Your question</label>
+    <input id="askIn" type="text" autocomplete="off" maxlength="200" placeholder="Ask about this course" enterkeyhint="send" />
+    <button type="submit" class="ask-send">Ask</button>
+  </form>
 </dialog>

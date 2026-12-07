@@ -201,6 +201,7 @@ try{
     if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
     if(t && t.getAttribute && t.getAttribute('role') === 'tab') return;
     if(document.body.classList.contains('menu-open')) return;
+    if(document.querySelector('dialog[open]')) return;
     var pp = document.getElementById('progPanel');
     if(pp && !pp.hidden) return;
     e.preventDefault();

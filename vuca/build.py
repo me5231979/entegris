@@ -84,6 +84,14 @@ def build():
         if not os.path.isfile(os.path.join(HERE, 'assets', 'audio', 'narr', nid + '.mp3')):
             sys.exit('missing narration audio: ' + nid)
     config += 'window.COURSE_NARR=%s;' % json.dumps(narr, ensure_ascii=False).replace('</', '<\\/')
+    # course chat helper: curated answers written from the course text (no AI service, nothing sent)
+    qa = json.load(open(os.path.join(HERE, 'chat', 'qa.json'), encoding='utf-8'))
+    qa_ids = {x['id'] for x in qa}
+    for x in qa:
+        bad = [n for n in x.get('next', []) if n not in qa_ids]
+        if bad or (x.get('p') and x['p'] not in narr):
+            sys.exit('chat/qa.json: bad link in %s: %s %s' % (x['id'], bad, x.get('p')))
+    config += 'window.COURSE_QA=%s;' % json.dumps(qa, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>

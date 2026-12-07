@@ -702,3 +702,43 @@ html.sim-open{ overflow:hidden; }
 .simcall .btn-primary:hover{ background:#ECE9E7; }
 .simcall .hinttxt{ color:#ECE9E7; }
 @media (max-width:760px){ .simcall{ grid-template-columns:1fr; } .simcall img{ aspect-ratio:16/9; min-height:0; } }
+/* ── Ask the course: chat helper drawer ── */
+.askdlg{ position:fixed; inset:0 0 0 auto; width:min(460px, 100vw); height:100vh; height:100dvh; max-width:none; max-height:none; margin:0 0 0 auto; padding:0; border:0;
+  background:#FFFFFF; color:#393630; box-shadow:-12px 0 40px rgba(0,0,0,.25); }
+.askdlg[open]{ display:flex; flex-direction:column; }
+.askdlg::backdrop{ background:rgba(30,28,25,.55); }
+.ask-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:16px 16px 14px 20px; background:#393630; color:#fff; border-top:3px solid #B31A1B; }
+.ask-h{ margin:0; font-family:var(--cond); font-weight:700; font-size:1.05rem; letter-spacing:.08em; text-transform:uppercase; color:#fff; }
+.ask-d{ margin:6px 0 0; font:400 .84rem/1.45 var(--sans); color:#ECE9E7; }
+.ask-x{ flex-shrink:0; min-height:40px; padding:0 13px; border:1px solid rgba(255,255,255,.7); background:transparent; color:#fff; cursor:pointer; font:600 .82rem/1 var(--sans); }
+.ask-x:hover{ background:#fff; color:#393630; }
+.ask-x:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.ask-log{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:18px 20px 8px; background:#F7F5F5; display:flex; flex-direction:column; gap:12px; }
+.ask-log:focus-visible{ outline:2px solid #2A6A83; outline-offset:-3px; }
+.ask-msg{ max-width:100%; font:400 .95rem/1.55 var(--sans); }
+.ask-msg p{ margin:0 0 8px; }
+.ask-msg p:last-child{ margin-bottom:0; }
+.ask-msg ul{ margin:0 0 8px; padding-left:20px; }
+.ask-msg li{ margin:2px 0; }
+.ask-msg.you{ align-self:flex-end; max-width:85%; background:#393630; color:#fff; padding:9px 13px; }
+.ask-msg.bot{ align-self:flex-start; background:#fff; color:#393630; padding:12px 14px; border-left:3px solid #B31A1B; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.ask-quote{ margin:8px 0 6px; padding:8px 12px; background:#F5F1EB; border-left:2px solid #BFB6AF; font-style:normal; }
+.ask-src{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:10px 0 0 !important; font-size:.84rem; color:#4F4B45; }
+.ask-src b{ font-weight:600; color:#393630; }
+.ask-go{ min-height:34px; padding:0 11px; border:1px solid #393630; background:#393630; color:#fff; cursor:pointer; font:600 .8rem/1 var(--sans); }
+.ask-go:hover{ background:#B31A1B; border-color:#B31A1B; }
+.ask-next{ margin-top:12px; padding-top:10px; border-top:1px solid #E8E8E8; }
+.ask-next-h{ margin:0 0 6px !important; font-family:var(--cond); font-weight:700; font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:#72706D; }
+.ask-next ul{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+.ask-next li{ margin:0; }
+.ask-chip{ min-height:34px; padding:6px 11px; border:1px solid #2A6A83; background:#fff; color:#1F5266; cursor:pointer; text-align:left; font:500 .84rem/1.3 var(--sans); }
+.ask-chip:hover{ background:#2A6A83; color:#fff; }
+.ask-go:focus-visible,.ask-chip:focus-visible,.ask-send:focus-visible{ outline:2px solid #2A6A83; outline-offset:2px; }
+.ask-form{ display:flex; gap:8px; padding:12px 16px 16px; border-top:1px solid #E8E8E8; background:#fff; }
+.ask-form input{ flex:1 1 auto; min-width:0; min-height:46px; padding:0 12px; border:1px solid #A9A6A2; background:#fff; color:#393630; font:400 1rem/1.2 var(--sans); }
+.ask-form input::placeholder{ color:#72706D; }
+.ask-form input:focus-visible{ outline:2px solid #2A6A83; outline-offset:1px; border-color:#2A6A83; }
+.ask-send{ flex-shrink:0; min-height:46px; padding:0 18px; border:0; background:#393630; color:#fff; cursor:pointer; font:700 .82rem/1 var(--cond); letter-spacing:.1em; text-transform:uppercase; }
+.ask-send:hover{ background:#B31A1B; }
+@media (max-width:760px){ .bb-ask .bb-listen-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } .ask-log{ padding:14px 14px 8px; } .ask-head{ padding:12px 12px 12px 16px; } }
+@media print{ .askdlg,.bb-ask{ display:none !important; } }

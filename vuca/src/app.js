@@ -584,4 +584,275 @@ renderProgress();
   if(so) so.addEventListener('click', function(){ a.pause(); });
   window.courseNarration = { audio: a, isOn: function(){ return on; }, start: start, stop: stop };
 })();
+/* Ask the course: a chat helper that answers only from this course. No AI service and no network:
+   it matches the question to answers written from the course (COURSE_QA) and to the course's own page text,
+   then links to the page. Questions and answers live in memory only and clear on reload. */
+(function(){
+  var QA = window.COURSE_QA, btn = document.getElementById('askBtn'), dlg = document.getElementById('askDlg');
+  if(!QA || !btn || !dlg || typeof dlg.showModal !== 'function' || !window.coursePager) return;
+  var log = document.getElementById('askLog'), form = document.getElementById('askForm'), inp = document.getElementById('askIn');
+  btn.hidden = false;
+
+  /* ── text matching ── */
+  var STOP = {};
+  ('a an the and or but if of to in on at by for with from as is are was were be been being am do does did doing have has had ' +
+   'i me my we our you your he she it its they them their what which who whom how when where why can could should would will shall ' +
+   'may might must about into than then there these those so too very just also not no yes any some all each one get got ' +
+   'please tell explain say mean means meaning define definition describe give show course anything something thing things ' +
+   'im ive id dont doesnt isnt arent cant wont whats hows thats theres lets ok okay really someone anyone everyone everything look like practice kind many much whole lot actually basically now went go goes going want wants').split(' ').forEach(function(w){ STOP[w] = 1; });
+  var SYN = { volatile:'volatility', uncertain:'uncertainty', ambiguous:'ambiguity', complex:'complexity', complicated:'complexity',
+    stabilise:'stabilize', standardise:'standardize', quiz:'knowledgecheck', exam:'knowledgecheck', sim:'simulation',
+    faq:'facts', huddle:'update', hot:'rush', urgent:'rush', expedite:'rush', expedited:'rush', reshuffled:'changed', reshuffle:'changed', rearranged:'changed',
+    reprioritized:'changed', shuffled:'changed', job:'task', jobs:'task', try:'test', trying:'test', tried:'test', trial:'test', experiment:'test', experiments:'test',
+    pilot:'test', sop:'procedure', sops:'procedure', unexpectedly:'sudden', unexpected:'sudden', adjust:'change', adjusting:'change', remember:'reminder',
+    controlled:'disciplined', words:'meaning', boss:'leadership', manager:'leadership', management:'leadership', supervisor:'leadership', callout:'called', callouts:'called', broke:'down', broken:'down', unsafe:'safety', hazard:'safety', injury:'hurt' };
+  var NUM = { '1':'one', '2':'two', '3':'three', '4':'four', '5':'five', '6':'six', '7':'seven', '8':'eight', '9':'nine', '10':'ten', '12':'twelve' };
+  var SUF = ['izations','ization','ations','ation','ities','ions','ion','ness','ments','ment','ings','ing','ity','ties','ies','ied','ized','izes','ize',
+    'ised','ises','ise','ous','ers','er','ed','es','ty','is','ly','al','e','s','y'];
+  function stem(w){
+    if(w.length <= 4) return w;
+    for(var i = 0; i < SUF.length; i++){
+      var f = SUF[i];
+      if(w.length - f.length >= 3 && w.slice(-f.length) === f) return w.slice(0, -f.length);
+    }
+    return w;
+  }
+  function words(s){
+    return String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/knowledge check/g, 'knowledgecheck')
+      .replace(/'s\b/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/);
+  }
+  function toks(s){
+    var out = [];
+    words(s).forEach(function(w){ w = NUM[w] || w; w = SYN[w] || w; if(!w || STOP[w] || (w.length < 2 && !/\d/.test(w))) return; out.push(stem(w)); });
+    return out;
+  }
+  function lev(a, b, max){
+    if(Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], i, j;
+    for(j = 0; j <= b.length; j++) prev[j] = j;
+    for(i = 1; i <= a.length; i++){
+      var cur = [i], best = i;
+      for(j = 1; j <= b.length; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+        if(cur[j] < best) best = cur[j];
+      }
+      if(best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* a small BM25 index */
+  function Index(docs){
+    var df = {}, len = 0, self = this;
+    this.docs = docs.map(function(toks){
+      var tf = {}; toks.forEach(function(t){ tf[t] = (tf[t] || 0) + 1; });
+      Object.keys(tf).forEach(function(t){ df[t] = (df[t] || 0) + 1; });
+      len += toks.length;
+      return { tf:tf, n:toks.length };
+    });
+    this.N = docs.length; this.avg = len / Math.max(1, docs.length); this.idf = {}; this.mean = 0;
+    var keys = Object.keys(df);
+    keys.forEach(function(t){ var v = Math.log(1 + (self.N - df[t] + .5) / (df[t] + .5)); self.idf[t] = v; self.mean += v; });
+    this.mean = keys.length ? this.mean / keys.length : 1;
+  }
+  Index.prototype.rank = function(q){
+    var self = this, uniq = [], seen = {};
+    q.forEach(function(t){ if(!seen[t]){ seen[t] = 1; uniq.push(t); } });
+    var total = 0;
+    uniq.forEach(function(t){ total += (t in self.idf) ? self.idf[t] : self.mean; });   /* a word the course never uses still counts against the match */
+    return this.docs.map(function(d, i){
+      var s = 0, hit = 0, n = 0;
+      uniq.forEach(function(t){
+        var f = d.tf[t]; if(!f) return;
+        var idf = self.idf[t];
+        s += idf * f * 2.2 / (f + 1.2 * (.25 + .75 * d.n / self.avg));
+        hit += idf; n++;
+      });
+      return { i:i, score:s, cov: total ? hit / total : 0, n:n, of:uniq.length };
+    }).sort(function(a, b){ return b.score * (.5 + b.cov) - a.score * (.5 + a.cov); });
+  };
+
+  /* pages: id, label, element */
+  var arts = Array.prototype.slice.call(document.querySelectorAll('#main > article.page')), per = {}, PAGES = [], BYID = {};
+  arts.forEach(function(a, i){
+    var k = a.getAttribute('data-sec'); per[k] = (per[k] || 0) + 1;
+    var p = { id:k + '-' + per[k], i:i, el:a, label:(a.getAttribute('aria-label') || k).replace(/\s*\(page \d+ of \d+\)$/, '') };
+    PAGES.push(p); BYID[p.id] = p;
+  });
+  var QIDX = new Index(QA.map(function(x){ return toks(x.q.join(' ') + ' ' + (x.k || '')); }));
+  var BYQ = {}, REQ = {}; QA.forEach(function(x){ BYQ[x.id] = x; if(x.req) REQ[x.id] = toks(x.req.join(' ')); });
+  function allowed(x, q){ var r = REQ[x.id]; return !r || r.some(function(t){ return q.indexOf(t) >= 0; }); }
+
+  /* passages from the course pages, built on first use. Quiz pages, answer options, feedback and hidden copies are skipped. */
+  var PASS = null, PIDX = null, VOCAB = null;
+  var SKIPSEC = { cover:1, quiz:1 };
+  function buildPassages(){
+    PASS = []; var seen = {};
+    function segs(root){
+      var out = [];
+      root.querySelectorAll('h4,.def,.tag,p,li').forEach(function(e){
+        var hid = e.closest('.sr,[aria-hidden="true"]');
+        if((hid && root.contains(hid)) || e.querySelector('p,li')) return;
+        var t = e.textContent.replace(/\s+/g, ' ').trim(); if(t) out.push(t);
+      });
+      return out.reduce(function(a, t){ return !a ? t : a + (/[:.?!]$/.test(a) ? ' ' : '. ') + t; }, '');
+    }
+    PAGES.forEach(function(p){
+      if(SKIPSEC[p.el.getAttribute('data-sec')]) return;
+      p.el.querySelectorAll('.fcard').forEach(function(card){
+        var t = segs(card); if(t && !seen[t]){ seen[t] = 1; PASS.push({ page:p, text:t }); }
+      });
+      p.el.querySelectorAll('p,li,h2,h3,h4,dt,dd,blockquote,figcaption,td').forEach(function(el){
+        var h = el.closest('[aria-hidden="true"]');
+        if(h && h !== p.el) return;
+        if(el.closest('.fcard,button,.opts,.fb,.sr,label,.drill-item,.pick,[data-k],[data-c],[data-pick],.lframe,[data-chat-skip],#printSummary')) return;   /* practice items are questions, not answers */
+        if(el.querySelector('p,li,h2,h3,h4,dt,dd,blockquote')) return;
+        var c = el.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll('sup,button,.sr,.opts'), function(x){ x.parentNode.removeChild(x); });
+        var t = c.textContent.replace(/\s+/g, ' ').trim();
+        if(t.split(' ').length < 5 || seen[t]) return;
+        seen[t] = 1;
+        PASS.push({ page:p, text:t });
+      });
+    });
+    PIDX = new Index(PASS.map(function(x){ return toks(x.text); }));
+    VOCAB = Object.keys(QIDX.idf).concat(Object.keys(PIDX.idf).filter(function(t){ return !(t in QIDX.idf); }));
+  }
+  function fix(q){
+    return q.map(function(t){
+      if(t in QIDX.idf || t in PIDX.idf || t.length < 7 || /\d/.test(t)) return t;   /* only longer words, so real short words are left alone */
+      var max = t.length >= 9 ? 2 : 1, best = null, bd = max + 1;
+      for(var i = 0; i < VOCAB.length; i++){ var d = lev(t, VOCAB[i], max); if(d < bd){ bd = d; best = VOCAB[i]; if(d === 1 && max === 1) break; } }
+      return best || t;
+    });
+  }
+  function curPage(){ var c = window.coursePager.current(); return BYID[c.key + '-' + c.n] || PAGES[c.index] || null; }
+
+  /* the answer: a curated answer, the closest course passages, or an honest "not here" */
+  function answer(raw){
+    if(!PASS) buildPassages();
+    var q = fix(toks(raw)), here = curPage();
+    if(!q.length) return { type:'qa', item:BYQ['help'] };
+    var ri = QIDX.rank(q).filter(function(r){ return allowed(QA[r.i], q); }), top = ri[0], item = QA[top.i];
+    if(here){ /* gentle tie-break toward the page the learner is on */
+      for(var k = 1; k < Math.min(ri.length, 4); k++){
+        var r = ri[k];
+        if(QA[r.i].p === here.id && r.cov >= top.cov && r.score >= top.score * .9){ top = r; item = QA[r.i]; break; }
+      }
+    }
+    var rp = PIDX.rank(q), p0 = rp[0];
+    var sure = top.score >= 1.2 && (top.cov >= .6 || (top.cov >= .5 && top.n >= 2 && top.cov >= p0.cov - .3));
+    if(sure) return { type:'qa', item:item, score:top.score, cov:top.cov };
+    if(p0 && p0.cov >= .6 && p0.score >= 1.5 && (p0.n >= 2 || p0.of === 1)){
+      var list = [PASS[p0.i]];
+      for(var j = 1; j < Math.min(rp.length, 4) && list.length < 2; j++){
+        if(rp[j].cov >= .6 && rp[j].score >= p0.score * .75 && PASS[rp[j].i].page !== PASS[p0.i].page) list.push(PASS[rp[j].i]);
+      }
+      return { type:'passage', list:list, score:p0.score, cov:p0.cov };
+    }
+    /* not sure: offer the closest questions instead of guessing */
+    var maybe = ri.filter(function(r){ return r.cov >= .3 && r.score >= 1 && !/^(hello|thanks|bye)$/.test(QA[r.i].id); }).slice(0, 3).map(function(r){ return QA[r.i].id; });
+    if(maybe.length) return { type:'maybe', ids:maybe, score:top.score, cov:top.cov };
+    return { type:'none' };
+  }
+
+  /* ── rendering (text only, no HTML from data) ── */
+  var PRETTY = { vuca:'VUCA', glp:'GLP', spc:'SPC', entegris:'Entegris', i:'I', 'i’m':'I’m', 'i’ve':'I’ve', 'don’t':'don’t', kolb:'Kolb', 'kolb’s':'Kolb’s',
+    snowden:'Snowden', boone:'Boone', kirkpatrick:'Kirkpatrick' };
+  function chipLabel(x){
+    var s = x.q[0].split(' ').map(function(w){ return PRETTY[w] || w; }).join(' ');
+    return s.charAt(0).toUpperCase() + s.slice(1) + (/[?.!]$/.test(s) ? '' : '?');
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function addText(box, text){
+    var ul = null;
+    text.split('\n').forEach(function(line){
+      line = line.trim(); if(!line) return;
+      if(line.indexOf('- ') === 0){ if(!ul){ ul = el('ul'); box.appendChild(ul); } ul.appendChild(el('li', null, line.slice(2))); }
+      else { ul = null; box.appendChild(el('p', null, line)); }
+    });
+  }
+  function scrollEnd(){ log.scrollTop = log.scrollHeight; }
+  function you(text){
+    var m = el('div', 'ask-msg you'); m.appendChild(el('span', 'sr', 'You asked: ')); m.appendChild(document.createTextNode(text));
+    log.appendChild(m);
+  }
+  function srcRow(box, page, lead){
+    if(!page) return;
+    var r = el('p', 'ask-src');
+    r.appendChild(document.createTextNode((lead || 'From') + ': '));
+    r.appendChild(el('b', null, page.label));
+    var g = el('button', 'ask-go', 'Go to this page'); g.type = 'button'; g.setAttribute('data-go', page.i);
+    g.setAttribute('aria-label', 'Go to this page: ' + page.label);
+    r.appendChild(g); box.appendChild(r);
+  }
+  function chips(box, ids, head){
+    ids = (ids || []).filter(function(id){ return BYQ[id]; });
+    if(!ids.length) return;
+    var w = el('div', 'ask-next'); w.appendChild(el('p', 'ask-next-h', head || 'You could also ask'));
+    var ul = el('ul'); w.appendChild(ul);
+    ids.slice(0, 3).forEach(function(id){
+      var b = el('button', 'ask-chip', chipLabel(BYQ[id])); b.type = 'button'; b.setAttribute('data-q', chipLabel(BYQ[id]));
+      var li = el('li'); li.appendChild(b); ul.appendChild(li);
+    });
+    box.appendChild(w);
+  }
+  function bot(res){
+    var m = el('div', 'ask-msg bot'); m.appendChild(el('span', 'sr', 'Course helper: '));
+    if(res.type === 'qa' && res.item.id === 'this-page'){
+      var hp = curPage(), N = window.COURSE_NARR || {};
+      if(hp && N[hp.id]){ addText(m, 'Here’s the setup for this page, ' + hp.label + '.'); addText(m, N[hp.id]); }
+      else addText(m, 'You’re on ' + (hp ? hp.label : 'the course') + '.');
+      chips(m, ['help', 'model']);
+    } else if(res.type === 'qa'){
+      addText(m, res.item.a);
+      srcRow(m, BYID[res.item.p]);
+      chips(m, res.item.next);
+    } else if(res.type === 'maybe'){
+      addText(m, 'I’m not sure I understood. Did you mean one of these?');
+      chips(m, res.ids, 'Pick a question');
+    } else if(res.type === 'passage'){
+      addText(m, 'I don’t have a written answer for that, but here’s what the course says:');
+      res.list.forEach(function(x){
+        var bq = el('blockquote', 'ask-quote', x.text); m.appendChild(bq); srcRow(m, x.page);
+      });
+    } else {
+      addText(m, 'I couldn’t find that in this course. I can only answer from what the course covers: the four VUCA conditions, the four responses and their tools, the second-shift challenge, and how the course works.');
+      chips(m, ['vuca', 'unc-vs-amb', 'update']);
+    }
+    log.appendChild(m);
+  }
+  function ask(text){
+    text = String(text || '').trim().slice(0, 200);
+    if(!text) return;
+    you(text); bot(answer(text)); scrollEnd();
+  }
+
+  /* ── open, close, navigate ── */
+  var greeted = false, jumping = false;
+  function open(){
+    var N = window.courseNarration; if(N && N.isOn()) N.audio.pause();
+    if(!greeted){
+      greeted = true;
+      var m = el('div', 'ask-msg bot'); m.appendChild(el('span', 'sr', 'Course helper: '));
+      addText(m, 'Hi. I answer questions about this course, using only what the course says. Ask in your own words, or pick a question.');
+      chips(m, ['vuca', 'unc-vs-amb', 'this-page']);
+      log.appendChild(m);
+    }
+    dlg.showModal(); btn.setAttribute('aria-expanded', 'true');
+    scrollEnd(); inp.focus();
+  }
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', open);
+  document.getElementById('askClose').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('close', function(){ btn.setAttribute('aria-expanded', 'false'); if(!jumping) btn.focus(); jumping = false; });
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });   /* backdrop */
+  form.addEventListener('submit', function(e){ e.preventDefault(); var v = inp.value; inp.value = ''; ask(v); inp.focus(); });
+  log.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button') : null; if(!t) return;
+    if(t.hasAttribute('data-q')){ ask(t.getAttribute('data-q')); inp.focus(); }
+    else if(t.hasAttribute('data-go')){ jumping = true; dlg.close(); window.coursePager.go(+t.getAttribute('data-go'), { focus:true }); }
+  });
+  window.courseAsk = { answer:answer, ask:ask, open:open, pages:PAGES, passages:function(){ if(!PASS) buildPassages(); return PASS; }, toks:toks };
+})();
 })();
