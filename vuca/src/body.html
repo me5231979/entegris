@@ -239,7 +239,7 @@
         <span class="mno">Module B</span>
         <h3>Stranded! The rules keep <em>changing</em></h3>
         <p>Rank 12 supplies for surviving on a deserted island. Then four pieces of news arrive; re-rank after each if you want.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Rank, react, re-rank</span><span class="lf-chip"><b>Time</b>8 min</span><span class="lf-chip"><b>Tip</b>Arrow buttons move an item</span></div>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Rank, react, re-rank</span><span class="lf-chip"><b>Time</b>8 min</span><span class="lf-chip"><b>Tip</b>Drag an item, or pick its number</span></div>
       </div>
       
       <div class="isle" id="isle">
@@ -255,6 +255,7 @@
           </div>
           <div>
             <p class="flabel" id="isleListLabel">Your ranking (1 is most useful)</p>
+            <p class="hinttxt" style="margin-top:4px">Drag an item by its handle, or pick its number. Each number is used once, so picking a taken number swaps the two items.</p>
             <ol class="seq" id="isleList" aria-labelledby="isleListLabel"></ol>
             <p class="sr" id="isleLive" aria-live="polite"></p>
           </div>
@@ -679,6 +680,7 @@
       </div>
       <div class="shell" data-seq data-order="q,s,m,r,v,d">
         <p class="flabel" id="seqLbl">Put the test-and-learn steps in order</p>
+        <p class="hinttxt" style="margin-top:4px">Drag a step by its handle, or pick its number.</p>
         <ol class="seq" aria-labelledby="seqLbl">
           <li data-k="r"><span class="st">Run the test.</span></li>
           <li data-k="d"><span class="st">Adjust, or standardize what worked.</span></li>

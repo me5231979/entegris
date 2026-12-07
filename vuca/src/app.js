@@ -173,39 +173,61 @@ $$('[data-pick]').forEach(function(p){
 });
 
 /* ═══════ SEQUENCER (move up / move down) ═══════ */
-var UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
-var DN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+/* Ranked list: drag an item by its handle, or pick its number. Each number is used once:
+   picking a number another item holds swaps the two. */
+var GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
 function makeSeq(ol, live, onMove){
+  var N = $$('li', ol).length, locked = false;
+  function items(){ return $$('li', ol); }
+  function name(li){ return $('.st', li).textContent; }
   function refresh(){
-    var lis = $$('li', ol);
-    lis.forEach(function(li, i){
-      var t = $('.st', li).textContent;
-      var u = $('.mv-up', li), d = $('.mv-dn', li);
-      u.disabled = i === 0; d.disabled = i === lis.length - 1;
-      u.setAttribute('aria-label', 'Move ' + t + ' up. Now ' + (i + 1) + ' of ' + lis.length);
-      d.setAttribute('aria-label', 'Move ' + t + ' down. Now ' + (i + 1) + ' of ' + lis.length);
+    items().forEach(function(li, i){ var s = $('select.rk', li); s.value = String(i + 1); });
+  }
+  function mark(lis){ items().forEach(function(x){ x.classList.remove('just-moved'); }); lis.forEach(function(x){ x.classList.add('just-moved'); }); }
+  function done(msg){ refresh(); if(live) live.textContent = msg; if(onMove) onMove(); }
+  items().forEach(function(li){
+    var g = document.createElement('span'); g.className = 'grip'; g.setAttribute('aria-hidden', 'true'); g.title = 'Drag to reorder'; g.innerHTML = GRIP;
+    var sel = document.createElement('select'); sel.className = 'rk';
+    sel.setAttribute('aria-label', 'Rank for ' + name(li));
+    for(var k = 1; k <= N; k++){ var o = document.createElement('option'); o.value = o.textContent = String(k); sel.appendChild(o); }
+    li.insertBefore(sel, li.firstChild); li.insertBefore(g, li.firstChild);
+    sel.addEventListener('change', function(){
+      var want = +sel.value - 1, all = items(), cur = all.indexOf(li), other = all[want];
+      if(want === cur || !other) return;
+      var tmp = document.createComment('');
+      ol.replaceChild(tmp, li); ol.replaceChild(li, other); ol.replaceChild(other, tmp);
+      mark([li, other]);
+      done(name(li) + ' is now number ' + (want + 1) + '. ' + name(other) + ' moved to number ' + (cur + 1) + '.');
+      sel.focus();
     });
-  }
-  function move(li, dir, btnClass){
-    var sib = dir < 0 ? li.previousElementSibling : li.nextElementSibling;
-    if(!sib) return;
-    if(dir < 0) ol.insertBefore(li, sib); else ol.insertBefore(sib, li);
-    $$('li', ol).forEach(function(x){ x.classList.remove('just-moved'); }); li.classList.add('just-moved');
-    refresh();
-    var b = $(btnClass, li); if(b.disabled) b = $(btnClass === '.mv-up' ? '.mv-dn' : '.mv-up', li); b.focus();
-    var pos = $$('li', ol).indexOf(li) + 1;
-    if(live){ live.textContent = $('.st', li).textContent + ' moved to position ' + pos + ' of ' + $$('li', ol).length + '.'; }
-    if(onMove) onMove();
-  }
-  $$('li', ol).forEach(function(li){
-    var mv = document.createElement('span'); mv.className = 'mv';
-    mv.innerHTML = '<button type="button" class="mv-up">' + UP + '</button><button type="button" class="mv-dn">' + DN + '</button>';
-    li.appendChild(mv);
-    $('.mv-up', li).addEventListener('click', function(){ move(li, -1, '.mv-up'); });
-    $('.mv-dn', li).addEventListener('click', function(){ move(li, 1, '.mv-dn'); });
+    g.addEventListener('pointerdown', function(e){
+      if(locked || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      var start = items().indexOf(li), scroller = li.closest('.page') || document.scrollingElement;
+      li.classList.add('dragging'); ol.classList.add('is-dragging');
+      function move(ev){
+        if(ev.pointerId !== e.pointerId) return; ev.preventDefault();
+        var y = ev.clientY, sr = scroller.getBoundingClientRect ? scroller.getBoundingClientRect() : { top:0, bottom:innerHeight };
+        if(y < sr.top + 70) scroller.scrollTop -= 14; else if(y > sr.bottom - 70) scroller.scrollTop += 14;
+        var before = null;
+        items().some(function(o){ if(o === li) return false; var r = o.getBoundingClientRect(); if(y < r.top + r.height / 2){ before = o; return true; } return false; });
+        if(before !== li.nextElementSibling || (!before && li.nextElementSibling)) ol.insertBefore(li, before);
+        refresh();
+      }
+      function up(){
+        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+        li.classList.remove('dragging'); ol.classList.remove('is-dragging');
+        var end = items().indexOf(li);
+        if(end !== start){ mark([li]); done(name(li) + ' moved to number ' + (end + 1) + ' of ' + N + '.'); }
+      }
+      document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    });
   });
   refresh();
-  return { refresh:refresh };
+  return {
+    refresh: refresh,
+    lock: function(){ locked = true; ol.classList.add('locked'); $$('select.rk', ol).forEach(function(s){ s.disabled = true; }); }
+  };
 }
 $$('[data-seq]').forEach(function(w){
   var ol = $('ol.seq', w), live = $('[data-seq-live]', w), fb = w.querySelector(':scope > .fb');
@@ -243,7 +265,7 @@ $$('[data-seq]').forEach(function(w){
       el.textContent = d > 0 ? 'Up ' + d : d < 0 ? 'Down ' + (-d) : '';
     });
   }
-  makeSeq(ol, live, deltas);
+  var seq = makeSeq(ol, live, deltas);
   function moved(a, b){ return a.filter(function(k, i){ return b[i] !== k; }).length; }
   function paint(){
     var R = ROUNDS[round];
@@ -273,7 +295,7 @@ $$('[data-seq]').forEach(function(w){
       $('#isleText').textContent = 'Turn the page to debrief what happened to your decisions.';
       $('#isleAlert').hidden = true;
       next.disabled = true; next.textContent = 'Game complete';
-      $$('.mv button', ol).forEach(function(b){ b.disabled = true; });
+      seq.lock();
       summarize();
       msg = 'Game complete. Turn the page to debrief.';
     }
