@@ -262,6 +262,7 @@ body.addEventListener('click', function(e){
     if(v.textTracks && v.textTracks[0]) v.textTracks[0].mode = on ? 'showing' : 'hidden';
   }
 });
+function setup(txt){ return '<p class="setup">' + esc(txt) + '</p>'; }
 function transcript(lines){ return '<div class="transcript"><span class="tl">Transcript</span>' + lines.map(function(l){ return '<p><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') + '</div>'; }
 function who(img, name, role){ return '<div class="who"><img src="assets/img/' + img + '.webp" alt="" width="52" height="52"><span><b>' + esc(name) + '</b><small>' + esc(role) + '</small></span></div>'; }
 function btns(list){ return '<div class="btn-row">' + list.map(function(b){ return '<button type="button" class="btn' + (b.cls ? ' ' + b.cls : '') + '" data-act="' + b.act + '"' + (b.auto ? ' data-autofocus' : '') + '>' + esc(b.label) + '</button>'; }).join('') + '</div>'; }
@@ -277,6 +278,7 @@ var VIEWS = {
   dana: function(){
     var c = once('dana', 1); cost(c, c ? 'Talked to Dana.' : '');
     show('<h2>Dana, by the <em>machine</em>.</h2>' + who('dana', 'Dana Whitfield', 'Lead operator, 19 years on line 3') +
+      setup('You ask Dana what she thinks is pushing the slot width up.') +
       video('dana', 'dana', 'Dana speaking about the resin lot') +
       transcript([['Dana', 'It’s the new resin lot. Every time we change lots, this happens.']]) +
       gain(['c5']) + '<div id="fu"></div>' + btns([{act:'ask', label:'Ask: how sure are you?'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
@@ -285,6 +287,7 @@ var VIEWS = {
   luis: function(){
     var c = once('luis', 1); cost(c, c ? 'Talked to Luis.' : '');
     show('<h2>Luis has the <em>part</em>.</h2>' + who('luis', 'Luis Ortega', 'Process technician') +
+      setup('Dana blames the new resin lot, loaded just before ten. You ask Luis if that fits what he sees.') +
       video('luis', 'luis', 'Luis speaking about the chart') +
       transcript([['Luis', 'The chart started climbing before the lot change, though. Around eight thirty.']]) +
       gain(['c6']) + '<div id="fu"></div>' + btns([{act:'ask', label:'Ask: did anyone change settings tonight?'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
@@ -293,6 +296,7 @@ var VIEWS = {
   keisha: function(){
     var c = once('keisha', 1); cost(c, c ? 'Talked to Keisha.' : '');
     show('<h2>Keisha wants an <em>answer</em>.</h2>' + who('keisha', 'Keisha Tran', 'Operator, four months on the line') +
+      setup('Keisha catches you before you can ask her anything.') +
       video('keisha', 'keisha', 'Keisha asking whether to keep running') +
       transcript([['Keisha', 'Do we keep running? I’ve got a bin full of parts and I don’t know if they’re good.']]) +
       gain(['c7']) + '<div id="fu"></div>' + btns([{act:'ask', label:'Ask: what have you measured?'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
@@ -362,9 +366,9 @@ var VIEWS = {
     }});
   },
   argue: function(){
-    show('<h2>The floor gets <em>loud</em>.</h2>' + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
+    show('<h2>The floor gets <em>loud</em>.</h2>' + setup('The alarm goes off again. Nobody has heard from you in a while, and the argument starts without you.') + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
       transcript([['Dana', 'Just bump the pressure back down!'], ['Keisha', 'Somebody needs to call Quality!']]) +
-      '<p>Nobody has heard from you in a while, so they’re filling the gap. A huddle or an update would steady them.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
+      '<p>With no word from you, each of them reaches for their own fix. A huddle or an update would steady them.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
   },
   diagnose: function(){
@@ -650,7 +654,7 @@ $('#startBtn').addEventListener('click', function(){
   var go = function(){ if(intro.open){ intro.close(); begin(); } };
   if(this.getAttribute('data-skip')){ go(); return; }
   if(FAST || RM){ go(); return; }
-  media.innerHTML = '<video playsinline preload="auto" poster="assets/video/intro.jpg" aria-label="Walking up to line 3"><source src="assets/video/intro.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/video/intro.vtt" default></video>';
+  media.innerHTML = '<video playsinline preload="auto" poster="assets/video/intro.jpg" aria-label="Keisha waves you over to line 3"><source src="assets/video/intro.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="assets/video/intro.vtt" default></video>';
   var v = $('video', media);
   this.textContent = 'Skip to the line'; this.setAttribute('data-skip', '1');
   v.addEventListener('ended', go);
