@@ -232,10 +232,36 @@ dlg.addEventListener('close', function(){
 $('#dlgX').addEventListener('click', closeDlg);
 
 function video(name, poster, caption){
-  return '<div class="dmedia"><video controls playsinline preload="metadata" poster="assets/video/' + name + '.jpg" aria-label="' + esc(caption) + '">' +
+  return '<div class="dmedia"><video playsinline preload="metadata" poster="assets/video/' + name + '.jpg" aria-label="' + esc(caption) + '">' +
     '<source src="assets/video/' + name + '.mp4" type="video/mp4">' +
-    '<track kind="captions" srclang="en" label="English" src="assets/video/' + name + '.vtt" default></video></div>';
+    '<track kind="captions" srclang="en" label="English" src="assets/video/' + name + '.vtt" default></video>' +
+    '<div class="vbar"><button type="button" class="vb" data-v="play">Play</button>' +
+    '<button type="button" class="vb" data-v="cc" aria-pressed="true">Captions</button></div></div>';
 }
+// Clip controls sit under the video, so nothing covers the picture while it plays or after it ends.
+function vbtn(v, label){ var b = v.parentNode.querySelector('[data-v="play"]'); if(b) b.textContent = label; }
+['play', 'pause', 'ended'].forEach(function(ev){
+  body.addEventListener(ev, function(e){
+    var v = e.target; if(!v || v.tagName !== 'VIDEO') return;
+    vbtn(v, ev === 'play' ? 'Pause' : ev === 'ended' ? 'Replay' : (v.ended ? 'Replay' : 'Play'));
+  }, true);
+});
+function vtoggle(v){
+  if(v.paused || v.ended){ if(v.ended) v.currentTime = 0; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+  else v.pause();
+}
+body.addEventListener('click', function(e){
+  var t = e.target;
+  if(t.tagName === 'VIDEO'){ vtoggle(t); return; }
+  var b = t.closest && t.closest('.vb'); if(!b) return;
+  var v = b.closest('.dmedia').querySelector('video');
+  if(b.getAttribute('data-v') === 'play') vtoggle(v);
+  else {
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(v.textTracks && v.textTracks[0]) v.textTracks[0].mode = on ? 'showing' : 'hidden';
+  }
+});
 function transcript(lines){ return '<div class="transcript"><span class="tl">Transcript</span>' + lines.map(function(l){ return '<p><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') + '</div>'; }
 function who(img, name, role){ return '<div class="who"><img src="assets/img/' + img + '.webp" alt="" width="52" height="52"><span><b>' + esc(name) + '</b><small>' + esc(role) + '</small></span></div>'; }
 function btns(list){ return '<div class="btn-row">' + list.map(function(b){ return '<button type="button" class="btn' + (b.cls ? ' ' + b.cls : '') + '" data-act="' + b.act + '"' + (b.auto ? ' data-autofocus' : '') + '>' + esc(b.label) + '</button>'; }).join('') + '</div>'; }

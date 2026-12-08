@@ -51,6 +51,10 @@ the worked example: `vuca/sim/`. Treat it as the template for any new sim.
    1280 wide, crf 24, AAC 96k, faststart, with a JPG poster.
 5. Every clip gets captions and a transcript in the dialog, and plays only
    when the learner opens it.
+6. Clips have no native `controls`. `video()` in `sim.js` adds a `.vbar`
+   under the picture with Play/Pause/Replay and a Captions toggle
+   (`aria-pressed`); clicking the video also toggles play. At the end the
+   last frame stays clean and the button reads Replay.
 
 ## Tracking: SCORM and embedding
 

@@ -69,6 +69,9 @@ activity the narration was describing, and a learner asked to hear it
 `main`'s edge by its own height (`fit()` writes `--nar-h`; CSS sets
 `html.paged.nar-on main#main{ bottom:calc(var(--bar-h) + var(--nar-h)) }`).
 Optional detail, such as the transcript, starts collapsed behind a toggle.
+The same goes for video: the browser's own controls left a play/pause
+overlay on the picture that a learner had to click away, so sim clips use
+no `controls` attribute and get a bar under the video instead.
 
 **Every typed answer gets a Save.** A learner typed three reflections and
 did not know whether to submit or just move on. Each group of textareas
