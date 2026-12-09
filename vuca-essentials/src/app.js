@@ -592,13 +592,16 @@ renderProgress();
     if(play){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ state(); }); }
     state(); fit();
   }
+  var cl = document.getElementById('coverListen'), clT = cl && cl.querySelector('.cl-t');
+  function sync(){ if(!cl) return; cl.setAttribute('aria-pressed', on ? 'true' : 'false'); if(clT) clT.textContent = on ? 'Narration on' : 'Listen with narration'; }
+  if(cl){ cl.hidden = false; cl.addEventListener('click', function(){ if(on) stop(); else start(); }); }
   function start(){
-    on = true; btn.setAttribute('aria-pressed', 'true');
+    on = true; btn.setAttribute('aria-pressed', 'true'); sync();
     panel.hidden = false; root.classList.add('nar-on');
     load(true);
   }
   function stop(){
-    on = false; btn.setAttribute('aria-pressed', 'false');
+    on = false; btn.setAttribute('aria-pressed', 'false'); sync();
     a.pause(); panel.hidden = true; root.classList.remove('nar-on'); fit();
   }
   btn.addEventListener('click', function(){ if(on) stop(); else start(); });

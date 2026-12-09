@@ -670,6 +670,7 @@ svg.ic{ width:1.05em; height:1.05em; flex-shrink:0; }
 .cover-pause{ display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; background:rgba(30,28,25,.55); border:1px solid rgba(255,255,255,.55); color:#fff; cursor:pointer;
   font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; }
 .cover-pause:hover{ background:rgba(30,28,25,.85); border-color:#fff; }
+.cover-listen[aria-pressed="true"]{ background:#fff; color:#393630; border-color:#fff; }
 .cp-ic{ width:10px; height:12px; border-left:3px solid #fff; border-right:3px solid #fff; }
 .cover-pause[aria-pressed="true"] .cp-ic{ width:0; height:0; border:0; border-left:10px solid #fff; border-top:6px solid transparent; border-bottom:6px solid transparent; }
 html.paged .cover{ min-height:100%; padding:0; }
@@ -869,6 +870,7 @@ html.sim-open{ overflow:hidden; }
       </ul>
       <div class="cover-cta">
         <a class="btn btn-cover" href="#p/home/1">Begin the course <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="cover-pause cover-listen" id="coverListen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg><span class="cl-t">Listen with narration</span></button>
         <button type="button" class="cover-pause" id="coverPause" aria-pressed="false"><span class="cp-ic" aria-hidden="true"></span><span class="cp-t">Pause motion</span></button>
       </div>
     </div>
@@ -2799,13 +2801,16 @@ renderProgress();
     if(play){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ state(); }); }
     state(); fit();
   }
+  var cl = document.getElementById('coverListen'), clT = cl && cl.querySelector('.cl-t');
+  function sync(){ if(!cl) return; cl.setAttribute('aria-pressed', on ? 'true' : 'false'); if(clT) clT.textContent = on ? 'Narration on' : 'Listen with narration'; }
+  if(cl){ cl.hidden = false; cl.addEventListener('click', function(){ if(on) stop(); else start(); }); }
   function start(){
-    on = true; btn.setAttribute('aria-pressed', 'true');
+    on = true; btn.setAttribute('aria-pressed', 'true'); sync();
     panel.hidden = false; root.classList.add('nar-on');
     load(true);
   }
   function stop(){
-    on = false; btn.setAttribute('aria-pressed', 'false');
+    on = false; btn.setAttribute('aria-pressed', 'false'); sync();
     a.pause(); panel.hidden = true; root.classList.remove('nar-on'); fit();
   }
   btn.addEventListener('click', function(){ if(on) stop(); else start(); });
