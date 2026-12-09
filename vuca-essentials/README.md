@@ -35,9 +35,15 @@ built for Essentials.
 
 ## Optional layers
 
-Listen narration and the "Ask the course" helper are off (no
-`narration/scripts.json` or `chat/qa.json` yet). The build turns each on
-when its file exists.
+Listen narration is on: `narration/scripts.json` holds one script per page
+(18), and `assets/audio/narr/<page id>.mp3` holds the clips, in the same
+ElevenLabs voice (Bella, via Higgsfield) as the full course. `belief-1` and
+`summary-1` reuse the full course's clips because those pages are the same;
+the other 16 were recorded for this course. Clips are trimmed and leveled to
+-16 LUFS with the ffmpeg chain in the skill's `references/narration.md`.
+
+The "Ask the course" helper is off (no `chat/qa.json` yet). The build turns
+it on when that file exists.
 
 ## Privacy
 
@@ -48,7 +54,8 @@ Progress is stored in `localStorage` under `vucaess-page` and
 
 - axe a11y audit, desktop and 320px: 0 serious, 0 critical.
 - Copy gate (`gate.py`): 0 failures (no em or en dashes).
-- Round trip (18 checks): all pages reachable, drills 20/20, picks, flips,
+- Round trip (20 checks): all pages reachable, drills 20/20, picks, flips,
   quiz pass at 4 of 5 with revisit links, save, print summary, progress 5/5,
   sim opens, posts its result and closes with focus returned, console clean,
-  no 404s, no horizontal scroll at 320px.
+  no 404s, no horizontal scroll at 320px, a narration clip loads for every
+  page, and Listen plays the current page's clip.
