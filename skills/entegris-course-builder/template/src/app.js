@@ -4,6 +4,7 @@
 (function(){
 'use strict';
 var PFX = window.COURSE_STORE_PREFIX, TRACKED = window.COURSE_TRACKED;
+var COURSE_NAME = (document.title || 'Entegris course').split(' | ')[0];   // the printed summary and copied feedback use it
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 var store = (function(){ try{ var t = PFX + 't'; localStorage.setItem(t,'1'); localStorage.removeItem(t); return localStorage; }catch(e){ return null; } })();
@@ -419,10 +420,16 @@ $$('[data-seq]').forEach(function(w){
 (function(){
   var sets = $$('fieldset.qz'); if(!sets.length) return;
   var REVISIT = ['02 Name it','02 Name it','02 Name it','05 Respond','05 Respond, Module B','05 Respond, Module C','05 Respond, Module D','05 Respond, Module E','06 The challenge, Step 4','05 Respond, Module F'];
+  /* The quiz sizes itself: a fieldset's data-revisit overrides REVISIT, and #quizForm's data-pass sets the pass mark (default 80%). */
+  var N = sets.length, WORD = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][N] || String(N);
+  var qf = $('#quizForm'), PASS = (qf && parseInt(qf.getAttribute('data-pass'), 10)) || Math.ceil(N * 0.8);
+  var PASSW = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][PASS] || String(PASS);
+  sets.forEach(function(fs, i){ if(fs.hasAttribute('data-revisit')) REVISIT[i] = fs.getAttribute('data-revisit'); });
+  window.COURSE_QUIZ_N = N; window.COURSE_QUIZ_PASS = PASS;
   var hint = $('#quizHint'), out = $('#quizScore');
   $('#quizSubmit').addEventListener('click', function(){
     var missing = sets.filter(function(fs){ return !$('input:checked', fs); });
-    if(missing.length){ hint.textContent = 'Answer all ten first: ' + missing.length + ' left.'; var i = $('input', missing[0]); if(i){ if(window.coursePager && window.coursePager.goToEl) window.coursePager.goToEl(i); i.focus(); } return; }
+    if(missing.length){ hint.textContent = 'Answer all ' + WORD + ' first: ' + missing.length + ' left.'; var i = $('input', missing[0]); if(i){ if(window.coursePager && window.coursePager.goToEl) window.coursePager.goToEl(i); i.focus(); } return; }
     hint.textContent = '';
     var right = 0, miss = [];
     sets.forEach(function(fs, i){
@@ -430,8 +437,8 @@ $$('[data-seq]').forEach(function(w){
       if(ok) right++; else miss.push(i);
       fb.innerHTML = (ok ? '<span class="ok-t">Correct</span>' : '<span class="no-t">Not quite</span>') + esc(fs.getAttribute('data-why').replace(/&rsquo;/g, '’'));
     });
-    var pass = right >= 8;
-    out.innerHTML = '<span class="big">' + right + '/10</span><div><p><b>' + (pass ? 'You met the course objectives.' : 'Close. Eight correct meets the objectives.') + '</b></p>' +
+    var pass = right >= PASS;
+    out.innerHTML = '<span class="big">' + right + '/' + N + '</span><div><p><b>' + (pass ? 'You met the course objectives.' : 'Close. ' + PASSW + ' correct meets the objectives.') + '</b></p>' +
       (miss.length ? '<p>To review: ' + esc(miss.map(function(i){ return 'Q' + (i+1) + ' (' + REVISIT[i] + ')'; }).join('; ')) + '. Feedback is under each question; select Clear and retry to try again.</p>' : '<p>A perfect score. Your action plan is next.</p>') + '</div>';
     window.VUCA_QUIZ = right;
     if(window.coursePager && window.coursePager.goToEl) window.coursePager.goToEl(out);
@@ -439,7 +446,7 @@ $$('[data-seq]').forEach(function(w){
   });
   $('#quizReset').addEventListener('click', function(){
     sets.forEach(function(fs){ $$('input', fs).forEach(function(i){ i.checked = false; }); $('.fb', fs).innerHTML = ''; });
-    out.innerHTML = '<p>Answer all ten questions and select Check my answers. Your score appears here.</p>';
+    out.innerHTML = '<p>Answer all ' + WORD + ' questions and select Check my answers. Your score appears here.</p>';
     hint.textContent = 'Cleared. Start again from question 1.';
     if(window.coursePager && window.coursePager.goToEl) window.coursePager.goToEl(sets[0]);
     $('input', sets[0]).focus();
@@ -448,7 +455,7 @@ $$('[data-seq]').forEach(function(w){
   if(rt){ rt.innerHTML = [1,2,3,4,5].map(function(n){ return '<label><input type="radio" name="l1" value="' + n + '" />' + n + '<span class="sr"> of 5</span></label>'; }).join(''); }
   var cp = $('#fbCopy');
   if(cp) cp.addEventListener('click', function(){
-    var r = $('input[name=l1]:checked'), txt = 'VUCA for Team Leaders feedback\nUsefulness: ' + (r ? r.value + ' of 5' : 'not rated') + '\nComment: ' + ($('#fbText').value.trim() || '(none)') + (window.VUCA_QUIZ != null ? '\nKnowledge check: ' + window.VUCA_QUIZ + '/10' : '');
+    var r = $('input[name=l1]:checked'), txt = COURSE_NAME + ' feedback\nUsefulness: ' + (r ? r.value + ' of 5' : 'not rated') + '\nComment: ' + ($('#fbText').value.trim() || '(none)') + (window.VUCA_QUIZ != null ? '\nKnowledge check: ' + window.VUCA_QUIZ + '/' + N : '');
     var h = $('#fbHint');
     var done = function(){ h.textContent = 'Copied. Paste it into your post-course survey.'; };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ h.textContent = 'Copy blocked by the browser. Select the comment box text and copy it yourself.'; });
@@ -462,20 +469,19 @@ function buildPrint(){
   function h(tag, t, cls){ var e = document.createElement(tag); e.textContent = t; if(cls) e.className = cls; P.appendChild(e); return e; }
   function qa(q, a){ if(!a) return; h('p', q, 'pq'); h('p', a, 'pa'); }
   var logo = document.createElement('img'); logo.src = $('header.nav .logo img').src; logo.alt = 'Entegris'; P.appendChild(logo);
-  h('h1', 'VUCA for Team Leaders: my course summary');
+  h('h1', COURSE_NAME + ': my course summary');
   h('p', 'Printed ' + new Date().toLocaleDateString() + '. Nothing on this page was stored or sent; it was built from this browser tab.');
   h('h2', 'My one-week action plan');
-  var PQ = ['The situation I am facing is','The strongest VUCA condition is','The impact on my team is','My typical reaction is','A more effective response would be','One question I need to ask is','One conversation I need to have is','One action I will take within the next week is'];
-  var any = false;
-  $$('[data-plan]').forEach(function(t, i){ var v = t.value.trim(); if(v){ any = true; qa((i+1) + '. ' + PQ[i] + ':', v); } });
-  if(!any) h('p', 'Not filled in yet. Complete section 08, then print again.');
+  var any = false;   // each plan prompt is read from its own label, so a course can change the plan's questions
+  $$('[data-plan]').forEach(function(t){ var v = t.value.trim(), l = t.closest('label'), sp = l && l.querySelector('span'); if(v){ any = true; qa(sp ? sp.textContent.trim() : 'Plan', v); } });
+  if(!any) h('p', 'Not filled in yet. Complete your action plan, then print again.');
   var msg = $('#msgPreview') ? $('#msgPreview').textContent.trim() : '';
   if(msg){ h('h2', 'My team update (the challenge, step 4)'); h('p', msg, 'pa'); }
   if(window.VUCA_SA){ h('h2', 'My self-assessment'); var N = { v:'Volatility', u:'Uncertainty', c:'Complexity', a:'Ambiguity' }; Object.keys(N).forEach(function(k){ h('p', N[k] + ': ' + window.VUCA_SA[k] + ' of 5'); }); }
   var refl = [['sa-strength','One strength I bring'],['sa-hard','The condition that is hardest for me'],['sa-improve','One behavior to improve'],['open1','A day that went sideways: what changed'],['open2','Root cause'],['open3','How I led through it'],['isle-notes','Island game notes']];
   var rf = refl.filter(function(r){ var t = $('[data-keep="' + r[0] + '"]'); return t && t.value.trim(); });
   if(rf.length){ h('h2', 'My reflections'); rf.forEach(function(r){ qa(r[1] + ':', $('[data-keep="' + r[0] + '"]').value.trim()); }); }
-  if(window.VUCA_QUIZ != null){ h('h2', 'Knowledge check'); h('p', window.VUCA_QUIZ + ' of 10 correct' + (window.VUCA_QUIZ >= 8 ? ' (objectives met).' : '.')); }
+  if(window.VUCA_QUIZ != null){ h('h2', 'Knowledge check'); h('p', window.VUCA_QUIZ + ' of ' + (window.COURSE_QUIZ_N || 10) + ' correct' + (window.VUCA_QUIZ >= (window.COURSE_QUIZ_PASS || 8) ? ' (objectives met).' : '.')); }
   h('h2', 'The model on one line');
   ['Volatile: stabilize. Pause, confirm what changed and what didn’t, name the priority, set a checkpoint.','Uncertain: explore. Facts, assumptions, questions. Say what you know, what you don’t, and what’s next.','Complex: simplify. Outcome, factors, people, ownership.','Ambiguous: test. Small, safe, measured, reviewed, inside safety and quality requirements.','Before any of it, ask: what is making this situation difficult right now?'].forEach(function(l){ h('p', l); });
 }
