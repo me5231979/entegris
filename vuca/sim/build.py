@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build the live simulation "Second shift, line 3" into vuca/sim/index.html.
 
-Inlines CSS, JS, fonts and the white logo; images and video stay in vuca/sim/assets/.
+Inlines CSS, JS, fonts and the white logo; pictures and voice lines stay in vuca/sim/assets/.
+The page only offers a voice line when its mp3 exists in assets/audio/, so the list of
+files there is written into the page as window.SIM_AUDIO.
 Copies the page and its assets to docs/vuca/sim/ for GitHub Pages.
 Run: python3 vuca/sim/build.py (vuca/build.py also runs it).
 """
-import base64, os, re, shutil, sys
+import base64, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +41,9 @@ def build():
     for key, fn in FONTS.items():
         css = css.replace(f'__FONT_{key}__', b64(VUCA, 'assets', 'fonts', fn))
     js = read(SRC, 'sim.js')
+    adir = os.path.join(HERE, 'assets', 'audio')
+    voices = sorted(n[:-4] for n in os.listdir(adir) if n.endswith('.mp3')) if os.path.isdir(adir) else []
+    js = 'window.SIM_AUDIO=' + json.dumps(voices) + ';\n' + js
     left = re.findall(r'__[A-Z_]+__', body + css + js)
     if left:
         sys.exit(f'unresolved placeholders: {sorted(set(left))}')
@@ -65,8 +70,8 @@ def build():
         shutil.rmtree(DOCS)
     os.makedirs(DOCS)
     shutil.copy(os.path.join(HERE, 'index.html'), DOCS)
-    shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(DOCS, 'assets'))
-    print(f'built sim: {len(html) // 1024} KB page, copied to {os.path.relpath(DOCS, os.path.dirname(VUCA))}')
+    shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(DOCS, 'assets'), ignore=shutil.ignore_patterns('.gitkeep'))
+    print(f'built sim: {len(html) // 1024} KB page, {len(voices)} voice lines, copied to {os.path.relpath(DOCS, os.path.dirname(VUCA))}')
     import scorm  # vuca/sim/scorm.py: the SCORM 1.2 package for an LMS
     scorm.build()
 
