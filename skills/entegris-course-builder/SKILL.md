@@ -122,6 +122,12 @@ example.
 - **Cover with a scene picture** (`section.cover.cover-scene` with
   `.cover-floor`): use it when the course has its own imagery, so the cover
   matches the pages. The smoke video cover stays for courses without one.
+  For an animated cover, wrap the picture in `.cf-in` and add
+  `<video id="coverVideo" class="cover-build" data-build muted playsinline>`
+  after the `img`: the clip plays once per visit, then the picture (use the
+  clip's last frame) fades in over it. Make the clip from a start frame and
+  an end frame with a locked camera, so the hand-off does not jump. Pause
+  motion, reduced motion and a failed load all fall back to the picture.
 - **Three-move strip** (`ol.amt`, `ol.amt.amt-side` with `aria-current`):
   shows the course's few key points on the welcome, section heads and
   summary. Build a course around three points a learner must still know in a

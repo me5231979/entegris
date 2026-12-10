@@ -45,8 +45,13 @@ a 15 minute opener there, and the 30 minutes here go to the three moves.
   browser from the scene pictures, four generated clips, narration and
   music. The four clips also stand alone as `stabilize`, `explore`,
   `simplify` and `test` (5 s each, no sound).
-- The cover uses `cover-floor.webp` with a slow push-in. Pause motion stops
-  it, and it does not move under reduced motion.
+- The cover plays a build clip once per visit (`assets/video/cover-build.webm`
+  and `.mp4`, 8 s, no sound): the line assembles itself on the empty floor.
+  When it ends, `cover-floor.webp` (the clip's last frame) takes over with a
+  slow push-in. `cover-floor-start.webp` is the clip's first frame, used as
+  its poster. Pause motion stops the clip and the push-in. Under reduced
+  motion, or if the clip cannot play, the finished picture shows and nothing
+  moves.
 - The film, clips and narration are AI-generated. The line and the people
   in it are fictional, and the film page says so.
 

@@ -546,14 +546,40 @@ window.addEventListener('beforeprint', buildPrint);
   var coverEl = btn.closest('.cover');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var userPaused = reduce.matches;
+  /* A build clip (data-build) plays once per visit to the cover, then the finished picture under it takes over.
+     If the clip cannot play, the finished picture shows straight away. A looping clip (no data-build) just loops. */
+  var build = !!v && v.hasAttribute('data-build'), dead = false, wasOn = false, guard = 0;
+  function finish(){ clearTimeout(guard); coverEl.classList.add('built'); }
+  function fail(){ dead = true; finish(); v.pause(); }
+  if(build){
+    v.addEventListener('ended', finish);
+    v.addEventListener('playing', function(){ clearTimeout(guard); });
+    v.addEventListener('error', fail, true);
+    if(!userPaused) coverEl.classList.add('has-build');
+  }
   function onCover(){ var pg = coverEl.closest('.page'); return !pg || pg.classList.contains('cur'); }
   function sync(){
     btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false'); coverEl.classList.toggle('still', userPaused);
     $('.cp-t', btn).textContent = userPaused ? 'Play motion' : 'Pause motion';
     if(!v) return;
-    if(!userPaused && onCover()){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else { v.pause(); }
+    var on = onCover();
+    if(build){
+      if(dead) return;
+      if(on && !wasOn && !userPaused){ coverEl.classList.remove('built'); try{ v.currentTime = 0; }catch(e){} }
+      wasOn = on;
+      if(coverEl.classList.contains('built')) return;
+    }
+    if(!userPaused && on){
+      var pr = v.play();
+      if(pr && pr.catch) pr.catch(function(e){ if(build && (!e || e.name !== 'AbortError')) fail(); });
+      if(build){ clearTimeout(guard); guard = setTimeout(function(){ if(v.readyState < 3) fail(); }, 8000); }
+    } else { clearTimeout(guard); v.pause(); }
   }
-  btn.addEventListener('click', function(){ userPaused = !userPaused; sync(); });
+  btn.addEventListener('click', function(){
+    userPaused = !userPaused;
+    if(build && !dead && !userPaused) coverEl.classList.add('has-build');
+    sync();
+  });
   document.addEventListener('course:page', sync);
   sync();
 })();

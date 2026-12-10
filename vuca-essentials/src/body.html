@@ -54,7 +54,10 @@
 <!-- ═══════════ COVER (the miniature production line the whole course is set on) ═══════════ -->
 <section class="cover cover-scene" aria-label="Cover">
   <div class="cover-media" aria-hidden="true">
-    <div class="cover-floor"><img src="assets/img/cover-floor.webp" alt="" width="1800" height="1012" /></div>
+    <div class="cover-floor"><div class="cf-in"><img src="assets/img/cover-floor.webp" alt="" width="1920" height="1080" />
+      <video class="cover-build" id="coverVideo" data-build muted playsinline preload="metadata" poster="assets/img/cover-floor-start.webp" tabindex="-1">
+        <source src="assets/video/cover-build.webm" type="video/webm" /><source src="assets/video/cover-build.mp4" type="video/mp4" />
+      </video></div></div>
     <div class="cover-shade"></div>
     <svg class="cover-rings" viewBox="0 0 1000 700" focusable="false">
       <ellipse class="cr1" cx="420" cy="350" rx="300" ry="205" transform="rotate(-18 420 350)" pathLength="1"/>

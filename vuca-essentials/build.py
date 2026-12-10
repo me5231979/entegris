@@ -124,7 +124,7 @@ def build():
 <meta name="theme-color" content="#393630" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="{FAVICON}" />
-<link rel="preload" as="image" href="assets/video/cover-smoke.jpg" />
+<link rel="preload" as="image" href="assets/img/cover-floor-start.webp" />
 <script>document.documentElement.classList.add('paged');</script>
 <style>
 {css}
