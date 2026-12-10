@@ -108,6 +108,16 @@ shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
   `deeplink/compose` on a phone) is not documented by Microsoft and has not
   been tried here with a signed-in account. If a tenant blocks it, the file
   link still works.
+- **Coach clips: on, five of them.** Arif, a fictional team leader, speaks to
+  the camera for 26 to 40 seconds on the welcome page, at the head of Ask,
+  Match and Tell, and on the summary page (`aside.coach`, files
+  `assets/video/coach-<key>.mp4/.jpg/.vtt`). The narrator still reads each
+  page; Arif adds one thing the page does not say. The clips are optional,
+  captioned, have a transcript, and are labelled as AI-generated. Playing one
+  pauses the narration, and turning the page stops it. Made on Runway from
+  one still and a script per clip, about 21 credits each; he stands outside
+  the cleanroom because a mask would hide his mouth. Caption timing is set
+  from the pauses in each clip and has not been checked by ear.
 - **Printed summary: a designed two-page sheet.** `<template id="printTpl">`
   in `src/body.html` holds the layout. Page 1 is a reference card (three
   moves, four response cards with pictures and a floor example, the five-part

@@ -946,6 +946,21 @@ html.sim-open{ overflow:hidden; }
 /* small clips with a voice: a shorter caption line under the picture */
 .film-sm .film-cap{ min-height:2.9em; padding:8px 12px 0; font-size:.92rem; }
 
+/* ═══════════ COACH CARD: an optional short clip from a person, beside the page's own text ═══════════
+   The narrator reads the page; the coach adds one thing the page does not say. Uses the film player. */
+.coach{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:clamp(14px,2.4vw,26px); align-items:start; max-width:960px; margin-top:clamp(18px,3vh,28px); padding:clamp(12px,1.6vw,16px); background:var(--card); border:1px solid var(--bd); border-left:3px solid var(--acc); }
+.coach .film{ border:0; }
+.coach-b{ min-width:0; padding-top:2px; }
+.coach-b .mono{ display:block; }
+.coach-b > p{ margin-top:8px; max-width:56ch; font-size:.96rem; color:var(--tx2); }
+.coach-b > .coach-h{ margin-top:6px; font-family:var(--label); font-weight:700; font-size:1.35rem; line-height:1.15; color:var(--strong); }
+.coach-tx{ margin-top:10px; }
+.coach-tx summary{ cursor:pointer; font-size:.92rem; color:var(--tx); text-decoration:underline; text-underline-offset:3px; }
+.coach-tx p{ margin-top:8px; max-width:60ch; font-size:.93rem; line-height:1.6; color:var(--tx2); }
+.coach-b .hinttxt{ margin-top:10px; font-size:.82rem; color:var(--tx3); }
+.hero .coach{ margin-bottom:clamp(14px,2.4vh,22px); }
+@media (max-width:760px){ .coach{ grid-template-columns:1fr; } }
+
 /* ═══════════ PRINTED SUMMARY SHEET (.ps) ═══════════
    A course that has a <template id="printTpl"> prints this designed sheet instead of the plain list.
    Two pages: the model on page 1, the learner's own plan on page 2. Sizes are in points so A4 and Letter both fit. */

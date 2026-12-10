@@ -141,6 +141,14 @@ example.
   refreshers come from `calendar/cues.json` (`[[days, title, text], ...]`).
   Keep `[data-ics="all"]` as a one-file fallback for other calendars, and say
   on the page that the action goes to the learner's own Outlook.
+- **Coach card** (`aside.coach` holding a `figure.film.film-sm`): an optional
+  30 to 40 second talking-head clip that adds one thing the page does not
+  say, while the narrator keeps reading the pages. Use it at section heads,
+  five at most. Give the person a different voice from the narrator, film
+  them where their mouth is visible (not in a cleanroom mask), label a
+  generated presenter as fictional and AI-generated, and never generate a
+  real person's likeness. Each card needs captions and a transcript. Check
+  it with `tools/example-coach.js`.
 - **Printed summary sheet** (`<template id="printTpl">`, classes `.ps-*`):
   if the template exists the engine clones it and fills `[data-ps]` slots
   (`date`, `plan`, `update`, `results`, `partner`) and `[data-ps-day="N"]`
