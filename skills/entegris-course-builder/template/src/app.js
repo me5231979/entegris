@@ -499,8 +499,61 @@ $$('[data-seq]').forEach(function(w){
 })();
 
 /* ═══════ PRINT SUMMARY ═══════ */
+/* A course with a <template id="printTpl"> prints that designed sheet: the engine clones it once and fills its
+   [data-ps] slots from what the learner typed. A course without one prints the plain list below. */
+function fillSheet(P){
+  function slot(k){ return $('[data-ps="' + k + '"]', P); }
+  function el(tag, cls, t){ var e = document.createElement(tag); if(cls) e.className = cls; if(t != null) e.textContent = t; return e; }
+  function lab(t){ var l = t.closest('label'), sp = l && l.querySelector('span'); return sp ? sp.textContent.trim() : ''; }
+  var today = new Date().toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' });
+  $$('[data-ps="date"]', P).forEach(function(e){ e.textContent = today; });
+  $$('[data-ps-day]', P).forEach(function(e){
+    var d = new Date(); d.setDate(d.getDate() + (+e.getAttribute('data-ps-day')));
+    e.textContent = d.toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short' });
+  });
+  var pm = slot('partner'), wm = window.COURSE_WM;
+  if(pm && wm && !pm.firstChild){ var im = document.createElement('img'); im.src = wm.light; im.alt = wm.name || ''; pm.appendChild(im); }
+  var plan = slot('plan');
+  if(plan){
+    plan.innerHTML = '';
+    $$('[data-plan]').forEach(function(t){
+      var v = t.value.trim(), box = el('div', 'ps-q' + (v ? '' : ' is-blank'));
+      box.appendChild(el('p', 'ps-ql', lab(t) || 'My plan')); box.appendChild(el('p', 'ps-qa', v)); plan.appendChild(box);
+    });
+  }
+  var upd = slot('update'), parts = $$('#msg [data-msg]');
+  if(upd){
+    upd.innerHTML = '';
+    var typed = parts.some(function(t){ return t.value.trim(); }), src = $('#msg');
+    if(typed){
+      var tt = slot('update-title'), tl = slot('update-lead');
+      if(tt) tt.textContent = (src && src.getAttribute('data-print')) || 'My team update';
+      if(tl) tl.textContent = 'The update you wrote in the course. Use the same five parts in your next huddle.';
+    }
+    (parts.length ? parts.map(function(t){ return [lab(t), typed ? t.value.trim() : '']; })
+                  : ['1. What we know', '2. What we do not know yet', '3. The priority right now', '4. What happens next', '5. When the next update is'].map(function(x){ return [x, '']; }))
+      .forEach(function(r){
+        var box = el('div', 'ps-u' + (typed ? '' : ' is-blank'));
+        box.appendChild(el('p', 'ps-ul', r[0])); box.appendChild(el('p', 'ps-ua', r[1])); upd.appendChild(box);
+      });
+  }
+  var res = slot('results');
+  if(res){
+    res.innerHTML = '';
+    var bits = [], sim = window.courseSimResult;
+    if(window.VUCA_QUIZ != null) bits.push([window.VUCA_QUIZ + ' of ' + (window.COURSE_QUIZ_N || 10), 'Knowledge check' + (window.VUCA_QUIZ >= (window.COURSE_QUIZ_PASS || 8) ? ': objectives met' : '')]);
+    if(sim && sim.score != null) bits.push([Number(sim.score) + ' of 100', 'Live shift simulation']);
+    bits.forEach(function(b){ var d = el('div'); d.appendChild(el('b', '', b[0])); d.appendChild(el('span', '', b[1])); res.appendChild(d); });
+    res.hidden = !bits.length;
+  }
+}
 function buildPrint(){
-  var P = $('#printSummary'); P.innerHTML = '';
+  var P = $('#printSummary'), tpl = document.getElementById('printTpl');
+  if(tpl && tpl.content){
+    if(!$('.ps', P)){ P.innerHTML = ''; P.appendChild(tpl.content.cloneNode(true)); }   // cloned once, so its pictures stay loaded
+    fillSheet(P); return;
+  }
+  P.innerHTML = '';
   function h(tag, t, cls){ var e = document.createElement(tag); e.textContent = t; if(cls) e.className = cls; P.appendChild(e); return e; }
   function qa(q, a){ if(!a) return; h('p', q, 'pq'); h('p', a, 'pa'); }
   var logo = document.createElement('img'); logo.src = $('header.nav .logo img').src; logo.alt = 'Entegris'; P.appendChild(logo);
@@ -520,7 +573,20 @@ function buildPrint(){
   h('h2', 'The model on one line');
   ['Volatile: stabilize. Pause, confirm what changed and what didn’t, name the priority, set a checkpoint.','Uncertain: explore. Facts, assumptions, questions. Say what you know, what you don’t, and what’s next.','Complex: simplify. Outcome, factors, people, ownership.','Ambiguous: test. Small, safe, measured, reviewed, inside safety and quality requirements.','Before any of it, ask: what is making this situation difficult right now?','Then tell your team: what we know, what we do not know yet, the priority right now, what happens next, and when the next update is.'].forEach(function(l){ h('p', l); });
 }
-$$('.print-btn').forEach(function(b){ b.addEventListener('click', function(){ buildPrint(); window.print(); }); });
+/* Print after the sheet's pictures have loaded (or 2.5 seconds, whichever comes first). */
+function printNow(){
+  buildPrint();
+  var wait = $$('#printSummary img').filter(function(i){ return !i.complete; }), left = wait.length, done = false;
+  function go(){ if(done) return; done = true; window.print(); }
+  if(!left){ go(); return; }
+  wait.forEach(function(i){ var t = function(){ if(--left <= 0) go(); }; i.addEventListener('load', t); i.addEventListener('error', t); });
+  setTimeout(go, 2500);
+}
+$$('.print-btn').forEach(function(b){ b.addEventListener('click', printNow); });
+/* load the sheet's pictures ahead of time, when the learner reaches a page that has a print button */
+document.addEventListener('course:page', function(){
+  if(document.getElementById('printTpl') && $('.page.cur .print-btn')) buildPrint();
+});
 window.addEventListener('beforeprint', buildPrint);
 
 
@@ -1051,10 +1117,11 @@ renderProgress();
   };
 })();
 
-/* ═══════ CALENDAR FILE: the learner's action, and three short refreshers ═══════
-   Built in this tab and saved to the learner's device as an .ics file. Nothing is sent. */
+/* ═══════ CALENDAR: the learner's action, and three short refreshers ═══════
+   [data-cal] opens Outlook on the web in a new tab with one entry filled in; the learner checks it and saves.
+   [data-ics] builds a calendar file in this tab and saves it to the learner's device, for any other calendar. */
 (function(){
-  var btns = $$('[data-ics]'); if(!btns.length) return;
+  var btns = $$('[data-ics]'), obtns = $$('[data-cal]'); if(!btns.length && !obtns.length) return;
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function ymd(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
   function plus(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
@@ -1080,18 +1147,53 @@ renderProgress();
     [14, 'VUCA refresher 2 of 3 (2 minutes)', 'Picture the island. A plane passes and nobody knows if it will come back. Then someone finds a fruit nobody can identify.\n\nBefore you scroll: name the two conditions and the response for each.\n\n\n\n\nAnswer: the plane is uncertainty, so explore: separate facts, assumptions, and unanswered questions. The fruit is ambiguity, so test: a small, safe test that stays inside safety, quality, and process requirements.'],
     [30, 'VUCA refresher 3 of 3 (2 minutes)', 'Picture the island. One shower curtain has to be shelter, water collector, and cover for the supplies, all at once.\n\nBefore you scroll: which condition is that, and what four things does a team leader identify?\n\n\n\n\nAnswer: complexity. Simplify: the outcome, the factors, the people, and the ownership (who will do what by when).\n\nThink of one situation from the last month. Which condition was strongest, and did your response fit?']
   ];
+  function plan(){ var f = $$('[data-plan]'); return { act: f.length ? f[f.length - 1].value.trim() : '', sit: f.length ? f[0].value.trim() : '', last: f.length ? f[f.length - 1] : null }; }
+  function checkIn(p){ return ['VUCA action: did I do it?', 'My action: ' + (p.act || '(see my printed plan)') + (p.sit ? '\n\nThe situation: ' + p.sit : '') + '\n\nAsk yourself: Did I take it? What happened? What will I do next?\n\nThe course: ' + here]; }
+  function say(st, cls, t){ if(st){ st.className = 'save-st ' + cls; st.textContent = t; } }
+  function need(p, st){ if(p.act) return false; say(st, 'warn', 'Type your one action first, so the calendar entry can carry it.'); if(p.last) p.last.focus(); return true; }
+  function refreshers(){ return CUES.map(function(c){ return ev(c[0], c[1], c[2] + '\n\nPractice again: ' + here); }); }
   btns.forEach(function(b){
     var kind = b.getAttribute('data-ics'), st = document.getElementById(b.getAttribute('aria-describedby') || '') || b.parentNode.nextElementSibling;
     b.addEventListener('click', function(){
+      var p = plan(), c = checkIn(p);
       if(kind === 'action'){
-        var f = $$('[data-plan]'), act = f.length ? f[f.length - 1].value.trim() : '', sit = f.length ? f[0].value.trim() : '';
-        if(!act){ if(st){ st.className = 'save-st warn'; st.textContent = 'Type your one action first, so the calendar entry can carry it.'; } if(f.length) f[f.length - 1].focus(); return; }
-        save('vuca-action-check-in.ics', [ev(7, 'VUCA action: did I do it?', 'My action: ' + act + (sit ? '\n\nThe situation: ' + sit : '') + '\n\nAsk yourself: Did I take it? What happened? What will I do next?\n\nThe course: ' + here)]);
-        if(st){ st.className = 'save-st ok'; st.textContent = 'Calendar file downloaded: an all-day check-in 7 days from today, with your action in it. Open the file to add it to your calendar. It was made in this tab and nothing was sent.'; }
+        if(need(p, st)) return;
+        save('vuca-action-check-in.ics', [ev(7, c[0], c[1])]);
+        say(st, 'ok', 'Calendar file downloaded: an all-day check-in 7 days from today, with your action in it. Open the file to add it to your calendar. It was made in this tab and nothing was sent.');
+      } else if(kind === 'all'){
+        save('vuca-calendar.ics', [ev(7, c[0], c[1])].concat(refreshers()));
+        say(st, 'ok', 'Calendar file downloaded with all four entries: the day 7 check-in and three 2-minute refreshers. Open the file to add them. In Outlook, if only one appears, use Add calendar, then Upload from file.');
       } else {
-        save('vuca-refreshers.ics', CUES.map(function(c){ return ev(c[0], c[1], c[2] + '\n\nPractice again: ' + here); }));
-        if(st){ st.className = 'save-st ok'; st.textContent = 'Calendar file downloaded: three 2-minute refreshers, 2, 14, and 30 days from today. Open the file to add them. In Outlook, if only one appears, use Add calendar, then Upload from file.'; }
+        save('vuca-refreshers.ics', refreshers());
+        say(st, 'ok', 'Calendar file downloaded: three 2-minute refreshers, 2, 14, and 30 days from today. Open the file to add them. In Outlook, if only one appears, use Add calendar, then Upload from file.');
       }
+    });
+  });
+  /* Add to Outlook. Microsoft publishes no reference for this address; this is the form calendar tools use:
+     action/compose on a computer, deeplink/compose on a phone, an all-day entry whose end date is the next day. */
+  function day(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function asHtml(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, '<br>'); }
+  function outlook(days, title, body){
+    var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform || ''));
+    var q = [['path', '/calendar/action/compose'], ['rru', 'addevent'], ['allday', 'true'], ['startdt', day(plus(days))], ['enddt', day(plus(days + 1))], ['subject', title], ['body', asHtml(body)]];
+    return 'https://outlook.office.com/calendar/0/' + (phone ? 'deeplink' : 'action') + '/compose?' + q.map(function(x){ return x[0] + '=' + encodeURIComponent(x[1]); }).join('&');
+  }
+  window.courseCalendar = { outlook: outlook };
+  obtns.forEach(function(b){
+    var kind = b.getAttribute('data-cal'), st = document.getElementById(b.getAttribute('aria-describedby') || '');
+    b.addEventListener('click', function(){
+      var url, what;
+      if(kind === 'action'){
+        var p = plan(); if(need(p, st)) return;
+        var c = checkIn(p); url = outlook(7, c[0], c[1]); what = 'day 7 check-in, with your action in it';
+      } else {
+        var cue = CUES[+kind]; if(!cue) return;
+        url = outlook(cue[0], cue[1], cue[2] + '\n\nPractice again: ' + here); what = 'day ' + cue[0] + ' refresher';
+      }
+      window.open(url, '_blank', 'noopener');
+      b.classList.add('is-sent');
+      var lab = $('.cal-lab', b); if(lab) lab.textContent = 'Open again';
+      say(st, 'ok', 'Outlook opened in a new tab with the ' + what + '. Check it there, then select Save. If Outlook asks you to sign in, use your work account.');
     });
   });
 })();

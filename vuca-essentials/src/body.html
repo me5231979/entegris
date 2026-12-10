@@ -31,7 +31,7 @@
   <div class="pp-h">Your progress</div>
   <p class="prog-sum" id="progSum">0 of 6 sections complete.</p>
   <ol class="prog-list" id="progList"></ol>
-  <p class="prog-fine">Only your marked sections and current page are kept in this browser. What you type stays in this tab and is never sent. Reset it in the footer.</p>
+  <p class="prog-fine">Only your marked sections and current page are kept in this browser. What you type stays in this tab. It leaves only if you choose Add to Outlook for your action. Reset it in the footer.</p>
   <p class="prog-fine" id="progStorageNote" hidden>Your browser is blocking saved progress, so marks reset when you close the tab.</p>
 </div>
 <p class="sr" id="progStatus" role="status" aria-live="polite"></p>
@@ -684,23 +684,20 @@
         <button type="button" class="btn btn-primary print-btn">Print or save my plan (PDF) {{print}}</button>
       </div>
       <p class="save-st" role="status"></p>
-      <p class="hinttxt" id="planHint">Your plan stays in this tab only. Print it or save it as a PDF before you close the tab.</p>
+      <p class="hinttxt" id="planHint">Your plan stays in this tab, unless you add your action to Outlook below. Print it or save it as a PDF before you close the tab.</p>
     </div>
     <div class="cal">
       <p class="flabel">Put it in your calendar</p>
+      <p class="cal-lead">Four short entries keep this course working after today. Each button opens Outlook on the web with the entry filled in. Check it there, then select Save.</p>
       <ol class="tl" aria-label="What happens after the course">
-        <li class="is-key"><b>Today</b>You write one action.</li>
-        <li><b>Day 2</b>Refresher 1. Two minutes.</li>
-        <li class="is-key"><b>Day 7</b>Check-in: did I do it?</li>
-        <li><b>Day 14</b>Refresher 2. Two minutes.</li>
-        <li><b>Day 30</b>Refresher 3. Two minutes.</li>
+        <li class="is-key"><b>Today</b><span>You write one action.</span></li>
+        <li><b>Day 2</b><span>Refresher 1. Two minutes.</span><button type="button" class="btn btn-ghost btn-sm" data-cal="0" aria-describedby="icsSt"><span class="cal-lab">Add to Outlook</span><span class="sr">: refresher 1, day 2</span></button></li>
+        <li class="is-key"><b>Day 7</b><span>Check-in: did I do it?</span><button type="button" class="btn btn-primary btn-sm" data-cal="action" aria-describedby="icsSt"><span class="cal-lab">Add to Outlook</span><span class="sr">: my check-in, day 7</span></button></li>
+        <li><b>Day 14</b><span>Refresher 2. Two minutes.</span><button type="button" class="btn btn-ghost btn-sm" data-cal="1" aria-describedby="icsSt"><span class="cal-lab">Add to Outlook</span><span class="sr">: refresher 2, day 14</span></button></li>
+        <li><b>Day 30</b><span>Refresher 3. Two minutes.</span><button type="button" class="btn btn-ghost btn-sm" data-cal="2" aria-describedby="icsSt"><span class="cal-lab">Add to Outlook</span><span class="sr">: refresher 3, day 30</span></button></li>
       </ol>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary btn-sm" data-ics="action" aria-describedby="icsSt">Add my 7-day check-in</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-ics="refresh" aria-describedby="icsSt">Add three 2-minute refreshers</button>
-      </div>
       <p class="save-st" id="icsSt" role="status"></p>
-      <p class="hinttxt">Each button downloads a calendar file made in this tab. Open the file to add the entries to Outlook or another calendar. Nothing is sent.</p>
+      <p class="hinttxt">Outlook opens in a new tab and may ask you to sign in with your work account. The day 7 entry carries the action you typed into your own calendar. Nothing goes to Entegris or to this course. Using another calendar? <button type="button" class="linkbtn" data-ics="all" aria-describedby="icsSt">Download one file with all four entries.</button></p>
     </div>
     <div class="adult">{{bulb}}<p><b>Why this works.</b> A plan in the form &ldquo;when this happens, I will do that&rdquo; is more likely to happen than a general intention.{{c:10}} Short reviews spread over several weeks last longer in memory than one long review, so the refreshers arrive on days 2, 14, and 30.{{c:8}}</p></div>
     <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="nextstep" aria-pressed="false">{{check}}Mark section 06 done</button></div>
@@ -788,12 +785,105 @@
     <div class="fcenter">
       <img src="data:image/png;base64,__LOGO_WHITE__" alt="Entegris" width="76" height="44" />
       <p class="fprogram">VUCA for Team Leaders: Essentials &middot; Leading in a changing environment</p>
-      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). What you type stays in this tab and is never sent. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
+      <p class="flegal">An internal Entegris team leader course, built from the VUCA for Team Leaders facilitator deck and participant workbook (October 2026). What you type stays in this tab. It leaves only if you choose Add to Outlook for your action. Built to WCAG 2.2 AA: if anything blocks you, tell the Learning and Development team. <!-- [EDIT] add the L&D accessibility contact address --></p>
       <button type="button" class="preset" id="progReset">Reset progress {{reset}}</button>
     </div>
   </div>
 </footer>
 
+<!-- The printed course summary. The engine clones this into #printSummary and fills the [data-ps] slots.
+     It is laid out for print only (see the .ps rules in style.css) and never shows on screen. -->
+<template id="printTpl">
+<div class="ps">
+  <div class="ps-page">
+    <header class="ps-head">
+      <img class="ps-logo" src="data:image/png;base64,__LOGO__" alt="Entegris" />
+      <div class="ps-title"><p class="ps-kicker">My course summary</p><p class="ps-h1">VUCA for Team Leaders: Essentials</p></div>
+      <p class="ps-date">Printed <span data-ps="date"></span></p>
+    </header>
+
+    <p class="ps-h2"><span>Three moves for a difficult shift</span></p>
+    <ol class="ps-3">
+      <li><span class="ps-n">1</span><div><p class="ps-move">Ask</p><p class="ps-say">&ldquo;What is making this situation difficult right now?&rdquo;</p><p class="ps-why">Name the condition before you act. Each one needs a different response.</p></div></li>
+      <li><span class="ps-n">2</span><div><p class="ps-move">Match</p><p class="ps-say">Fit your response to the condition.</p><p class="ps-why">Use the four cards below. Read the left side, then do the right side.</p></div></li>
+      <li><span class="ps-n">3</span><div><p class="ps-move">Tell</p><p class="ps-say">Give your team an update with five parts.</p><p class="ps-why">One minute in a huddle, so everyone hears the same thing.</p></div></li>
+    </ol>
+
+    <p class="ps-h2"><span>Ask, then match</span></p>
+    <div class="ps-4">
+      <article class="ps-card">
+        <img src="assets/img/floor-s.webp" alt="" />
+        <div><p class="ps-if">If things are changing fast</p><p class="ps-cond">Volatility<span class="ps-do">Stabilize</span></p>
+          <ol><li>Say what changed.</li><li>Say what did not change.</li><li>Name one priority for now, and set the next checkpoint.</li></ol>
+          <p class="ps-eg"><b>On the floor:</b> a rush order arrives and the shift plan changes again.</p></div>
+      </article>
+      <article class="ps-card">
+        <img src="assets/img/floor-e.webp" alt="" />
+        <div><p class="ps-if">If information is missing</p><p class="ps-cond">Uncertainty<span class="ps-do">Explore</span></p>
+          <ol><li>Separate the facts from the guesses.</li><li>List the open questions.</li><li>Say what you know, what you do not know, and what is next.</li></ol>
+          <p class="ps-eg"><b>On the floor:</b> a critical part has no delivery time.</p></div>
+      </article>
+      <article class="ps-card">
+        <img src="assets/img/floor-m.webp" alt="" />
+        <div><p class="ps-if">If many parts are connected</p><p class="ps-cond">Complexity<span class="ps-do">Simplify</span></p>
+          <ol><li>Agree on the outcome.</li><li>Name the factors and the people involved.</li><li>Agree who owns each next step.</li></ol>
+          <p class="ps-eg"><b>On the floor:</b> defects are rising and four departments disagree about the cause.</p></div>
+      </article>
+      <article class="ps-card">
+        <img src="assets/img/floor-t.webp" alt="" />
+        <div><p class="ps-if">If there is no clear answer</p><p class="ps-cond">Ambiguity<span class="ps-do">Test</span></p>
+          <ol><li>Try one small, safe step.</li><li>Measure the result.</li><li>Review it, then adjust or make it the standard.</li></ol>
+          <p class="ps-eg"><b>On the floor:</b> a new procedure can be read two ways.</p></div>
+      </article>
+    </div>
+
+    <p class="ps-h2"><span>Tell: the five-part team update</span></p>
+    <ol class="ps-5">
+      <li><span>1</span><b>What we know</b><small>Facts only.</small></li>
+      <li><span>2</span><b>What we do not know yet</b><small>Say it plainly.</small></li>
+      <li><span>3</span><b>The priority right now</b><small>One priority.</small></li>
+      <li><span>4</span><b>What happens next</b><small>Who does what.</small></li>
+      <li><span>5</span><b>When the next update is</b><small>A time, never &ldquo;soon&rdquo;.</small></li>
+    </ol>
+    <p class="ps-quote"><b>How it sounds:</b> &ldquo;Quick huddle. Order 114 moves to the front. What has not changed: safety checks and quality holds. The priority for the next two hours is 114. We meet again at 14:00.&rdquo;</p>
+
+    <div class="ps-protect">
+      <img src="assets/img/floor-protect.webp" alt="" />
+      <p><b>Through all of it, protect safety and quality.</b> Any test stays inside safety, quality, regulatory, and process-control requirements. If a decision is not yours to make, escalate it.</p>
+    </div>
+  </div>
+
+  <div class="ps-page ps-p2">
+    <header class="ps-head ps-head-sm">
+      <img class="ps-logo" src="data:image/png;base64,__LOGO__" alt="" />
+      <div class="ps-title"><p class="ps-kicker">My course summary</p><p class="ps-h1">My plan for the next 30 days</p></div>
+      <p class="ps-date">Printed <span data-ps="date"></span></p>
+    </header>
+
+    <p class="ps-h2"><span>My one-week action plan</span></p>
+    <p class="ps-lead">One real situation, one response, one action. An action written as &ldquo;when this happens, I will do that&rdquo; is more likely to happen.</p>
+    <div class="ps-plan" data-ps="plan"></div>
+
+    <p class="ps-h2"><span data-ps="update-title">My next team update</span></p>
+    <p class="ps-lead" data-ps="update-lead">Fill this in before your next huddle. Keep each part to one sentence.</p>
+    <div class="ps-upd" data-ps="update"></div>
+
+    <p class="ps-h2"><span>What happens next</span></p>
+    <ol class="ps-tl">
+      <li class="is-key"><b>Today</b><time data-ps-day="0"></time><span>I write one action.</span></li>
+      <li><b>Day 2</b><time data-ps-day="2"></time><span>Refresher 1. Two minutes.</span></li>
+      <li class="is-key"><b>Day 7</b><time data-ps-day="7"></time><span>Check-in: did I do it? What happened?</span></li>
+      <li><b>Day 14</b><time data-ps-day="14"></time><span>Refresher 2. Two minutes.</span></li>
+      <li><b>Day 30</b><time data-ps-day="30"></time><span>Refresher 3. Two minutes.</span></li>
+    </ol>
+    <p class="ps-why">Short reviews spread over a month last longer in memory than one long review. The course page adds each entry to your calendar.</p>
+
+    <div class="ps-res" data-ps="results" hidden></div>
+
+    <p class="ps-foot"><span>This page was built in your browser tab. Nothing on it was stored or sent. Entegris &middot; VUCA for Team Leaders: Essentials</span><span data-ps="partner"></span></p>
+  </div>
+</div>
+</template>
 <div id="printSummary" aria-hidden="true"></div>
 
 <section class="nar" id="narPanel" aria-label="Narration" hidden>

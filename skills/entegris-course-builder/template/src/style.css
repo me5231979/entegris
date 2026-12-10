@@ -852,6 +852,12 @@ html.sim-open{ overflow:hidden; }
 .tl li::before{ content:''; position:absolute; top:-8px; left:0; width:14px; height:14px; border-radius:50%; background:var(--card); border:2px solid var(--acc2); }
 .tl li.is-key::before{ background:var(--eg-red); border-color:var(--eg-red); }
 .tl b{ display:block; font-family:var(--label); font-weight:700; letter-spacing:.07em; text-transform:uppercase; font-size:.84rem; color:var(--tx); }
+.tl li > span{ display:block; }
+.tl li .btn{ margin-top:12px; padding:8px 12px; font-size:.76rem; letter-spacing:.06em; }
+.tl li .btn.is-sent{ background:transparent; color:var(--tx); border-color:var(--bdh); }
+.cal-lead{ margin-top:8px; font-size:.96rem; color:var(--tx2); max-width:64ch; }
+.linkbtn{ background:none; border:0; padding:0; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.linkbtn:hover{ color:var(--tx); }
 
 @media (max-width:900px){
   .sec-split,.tell-top{ grid-template-columns:minmax(0,1fr); }
@@ -926,3 +932,93 @@ html.sim-open{ overflow:hidden; }
 @media print{ .wm{ display:none !important; } }
 /* small clips with a voice: a shorter caption line under the picture */
 .film-sm .film-cap{ min-height:2.9em; padding:8px 12px 0; font-size:.92rem; }
+
+/* ═══════════ PRINTED SUMMARY SHEET (.ps) ═══════════
+   A course that has a <template id="printTpl"> prints this designed sheet instead of the plain list.
+   Two pages: the model on page 1, the learner's own plan on page 2. Sizes are in points so A4 and Letter both fit. */
+@media print{
+  @page{ margin:10mm 12mm; }
+  #printSummary .ps{ font-family:var(--sans); font-size:9.4pt; line-height:1.38; color:#393630; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #printSummary .ps *{ box-sizing:border-box; }
+  #printSummary .ps p, #printSummary .ps li, #printSummary .ps ol{ margin:0; padding:0; max-width:none; }
+  #printSummary .ps ol{ list-style:none; }
+  #printSummary .ps img{ display:block; height:auto; width:auto; max-width:none; }
+  #printSummary .ps b{ font-weight:700; }
+  #printSummary .ps-page{ break-inside:avoid; }
+  #printSummary .ps-p2{ break-before:page; }
+
+  #printSummary .ps-head{ display:flex; align-items:center; gap:14pt; padding-bottom:8pt; border-bottom:2.5pt solid #B31A1B; }
+  #printSummary .ps .ps-logo{ height:30pt; }
+  #printSummary .ps-kicker{ font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.1em; font-size:7.6pt; color:#B31A1B; }
+  #printSummary .ps-h1{ font-family:var(--head); font-size:19pt; line-height:1.1; color:#393630; }
+  #printSummary .ps .ps-date{ margin-left:auto; font-size:8pt; color:#72706D; white-space:nowrap; }
+
+  #printSummary .ps-h2{ display:flex; align-items:center; gap:8pt; margin-top:11pt !important; margin-bottom:6pt !important; font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.09em; font-size:9pt; color:#2A6A83; }
+  #printSummary .ps-h2::after{ content:''; flex:1 1 auto; height:1pt; background:#D9D4CF; }
+  #printSummary .ps-lead{ font-size:9pt; color:#55524D; margin-bottom:6pt !important; }
+  #printSummary .ps-why{ font-size:8.2pt; color:#66625D; }
+
+  /* three moves */
+  #printSummary .ps-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:7pt; }
+  #printSummary .ps-3 li{ display:flex; gap:9pt; background:#F5F1EB; border-top:2.5pt solid #B31A1B; padding:8pt 9pt 9pt; }
+  #printSummary .ps-n{ font-family:var(--head); font-size:30pt; line-height:.9; color:#B31A1B; }
+  #printSummary .ps-move{ font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:11pt; color:#393630; }
+  #printSummary .ps-say{ font-weight:700; font-size:9.4pt; margin-top:2pt !important; }
+  #printSummary .ps-3 .ps-why{ margin-top:3pt !important; }
+
+  /* four condition cards */
+  #printSummary .ps-4{ display:grid; grid-template-columns:1fr 1fr; gap:7pt; }
+  #printSummary .ps-card{ display:flex; border:1pt solid #D9D4CF; background:#fff; break-inside:avoid; }
+  #printSummary .ps .ps-card img{ width:84pt; height:auto; min-height:100%; object-fit:cover; flex:0 0 84pt; }
+  #printSummary .ps-card > div{ padding:7pt 9pt 8pt; flex:1 1 auto; min-width:0; }
+  #printSummary .ps-if{ font-size:8.2pt; color:#66625D; }
+  #printSummary .ps-cond{ display:flex; align-items:baseline; gap:8pt; font-family:var(--label); font-weight:700; text-transform:uppercase; letter-spacing:.07em; font-size:9pt; color:#2A6A83; margin-top:1pt !important; }
+  #printSummary .ps-do{ font-family:var(--head); font-weight:400; text-transform:none; letter-spacing:0; font-size:16pt; line-height:1; color:#B31A1B; }
+  #printSummary .ps-do::before{ content:'\2192'; font-family:var(--sans); font-size:11pt; color:#8A847D; margin-right:6pt; }
+  #printSummary .ps-card ol{ counter-reset:s; margin-top:4pt; }
+  #printSummary .ps-card ol li{ counter-increment:s; position:relative; padding-left:13pt; font-size:9pt; margin-top:1.5pt; }
+  #printSummary .ps-card ol li::before{ content:counter(s); position:absolute; left:0; top:0; font-family:var(--label); font-weight:700; color:#B31A1B; }
+  #printSummary .ps-eg{ margin-top:4pt !important; padding-top:4pt !important; border-top:1pt dotted #BFB6AF; font-size:8.2pt; color:#55524D; }
+
+  /* five parts */
+  #printSummary .ps-5{ display:grid; grid-template-columns:repeat(5,1fr); gap:5pt; }
+  #printSummary .ps-5 li{ border:1pt solid #D9D4CF; border-top:2.5pt solid #2A6A83; padding:6pt 7pt 7pt; }
+  #printSummary .ps-5 li > span{ display:block; font-family:var(--head); font-size:17pt; line-height:1; color:#2A6A83; }
+  #printSummary .ps-5 li > b{ display:block; font-size:9pt; line-height:1.25; margin-top:3pt; }
+  #printSummary .ps-5 li > small{ display:block; font-size:8pt; color:#66625D; margin-top:2pt; }
+  #printSummary .ps-quote{ margin-top:6pt !important; padding:6pt 9pt !important; background:#F5F1EB; border-left:2.5pt solid #2A6A83; font-size:9pt; }
+
+  #printSummary .ps-protect{ display:flex; align-items:stretch; margin-top:9pt; background:#393630; color:#fff; break-inside:avoid; }
+  #printSummary .ps .ps-protect img{ width:70pt; height:auto; min-height:100%; object-fit:cover; flex:0 0 70pt; }
+  #printSummary .ps-protect p{ padding:8pt 11pt !important; font-size:9.2pt; align-self:center; }
+
+  /* page 2: the learner's own plan */
+  #printSummary .ps-q{ display:grid; grid-template-columns:150pt 1fr; gap:10pt; margin-top:5pt; break-inside:avoid; }
+  #printSummary .ps-ql{ font-weight:700; font-size:9.2pt; padding-top:5pt !important; }
+  #printSummary .ps-qa{ border:1pt solid #D9D4CF; border-left:2.5pt solid #B31A1B; padding:5pt 8pt !important; min-height:42pt; white-space:pre-wrap; font-size:9.6pt; }
+  #printSummary .ps-q:last-child .ps-qa{ background:#F5F1EB; }
+  #printSummary .is-blank .ps-qa, #printSummary .is-blank .ps-ua{ background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 15pt, #C9C3BC 15pt, #C9C3BC 15.6pt); background-position:0 2pt; }
+
+  #printSummary .ps-u{ display:grid; grid-template-columns:150pt 1fr; gap:10pt; margin-top:3pt; break-inside:avoid; }
+  #printSummary .ps-ul{ font-weight:700; font-size:9pt; padding-top:3pt !important; color:#2A6A83; }
+  #printSummary .ps-ua{ border-bottom:1pt solid #D9D4CF; padding:3pt 6pt !important; min-height:19pt; white-space:pre-wrap; font-size:9.4pt; }
+  #printSummary .is-blank .ps-ua{ border-bottom:0; min-height:32pt; }
+
+  #printSummary .ps-tl{ display:grid; grid-template-columns:repeat(5,1fr); margin-top:12pt; }
+  #printSummary .ps-tl li{ position:relative; border-top:1.5pt solid #BFB6AF; padding:9pt 8pt 0 0; font-size:8.6pt; }
+  #printSummary .ps-tl li::before{ content:''; position:absolute; top:-5.5pt; left:0; width:9pt; height:9pt; border-radius:50%; background:#fff; border:1.5pt solid #2A6A83; }
+  #printSummary .ps-tl li.is-key::before{ background:#B31A1B; border-color:#B31A1B; }
+  #printSummary .ps-tl b{ display:block; font-family:var(--label); text-transform:uppercase; letter-spacing:.08em; font-size:8.6pt; }
+  #printSummary .ps-tl time{ display:block; font-style:normal; font-size:8.2pt; color:#B31A1B; font-weight:700; }
+  #printSummary .ps-tl span{ display:block; margin-top:1pt; }
+  #printSummary .ps-tl + .ps-why{ margin-top:7pt !important; }
+
+  #printSummary .ps-res{ display:flex; gap:7pt; margin-top:11pt; }
+  #printSummary .ps-res > div{ flex:1 1 0; display:flex; align-items:baseline; gap:9pt; background:#F5F1EB; border-top:2.5pt solid #2A6A83; padding:7pt 10pt; }
+  #printSummary .ps-res b{ font-family:var(--head); font-weight:400; font-size:20pt; line-height:1; color:#2A6A83; }
+  #printSummary .ps-res span{ font-size:9pt; }
+  #printSummary .ps-res[hidden]{ display:none; }
+
+  #printSummary .ps-foot{ margin-top:12pt !important; padding-top:6pt !important; border-top:1pt solid #D9D4CF; font-size:7.8pt; color:#72706D; display:flex; justify-content:space-between; align-items:center; gap:12pt; }
+  #printSummary .ps-foot img{ height:16pt !important; width:auto !important; display:block; }
+}

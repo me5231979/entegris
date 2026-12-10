@@ -54,7 +54,8 @@ a plain headline, a sentence that starts "In this activity, you will...", and
 | Builder | `#msg` textareas `[data-msg]`, `#msgCheck li[data-c]`, `#msgPreview` | Live checklist (in words), preview, polite count announcement |
 | Quiz | `fieldset.qz[data-ok][data-why]` radios, `#quizSubmit`, `#quizReset`, `#quizScore` | Needs all answers, per-question feedback, score with what to revisit, focus to score |
 | L1 rating | `#rating` (empty), `#fbText`, `#fbCopy` | Copies a feedback text block for the post-course survey; nothing is sent |
-| Print summary | `.print-btn` | Builds `#printSummary` from the learner's own entries with `textContent`, then prints |
+| Print summary | `.print-btn`, optional `template#printTpl` | Fills the template's `[data-ps]` slots (or builds a plain list) in `#printSummary` from the learner's own entries with `textContent`, waits for its pictures, then prints |
+| Calendar | `[data-cal]`, `[data-ics="all"]`, `#icsSt` | Add to Outlook opens a filled-in entry in a new tab and reports it in the status line; the file link downloads every entry |
 | Narration | `#narBtn` in `.bb-ctl`, `section#narPanel.nar` before the bar | Optional; see `narration.md` |
 | Ask the course | `#askBtn` in `.bb-ctl`, `dialog#askDlg.askdlg` | Optional; see `chat.md` |
 

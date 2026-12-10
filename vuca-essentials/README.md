@@ -98,8 +98,22 @@ shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
   check; the four response clips carry their own voice). With Listen on, any move on an
   activity stops the page clip and the opened item's clip plays. Items carry
   `data-nar`; ids look like `name-f1`, `respond-r2`, `apply-d4`, `tell-p6`.
-- **Calendar files: on.** The action plan page downloads a check-in seven
-  days out, and three refreshers (days 2, 14, 30) from `calendar/cues.json`.
+- **Calendar: on, through Outlook.** The action plan page has four Add to
+  Outlook buttons: a check-in on day 7 that carries the learner's one action,
+  and refreshers on days 2, 14 and 30 from `calendar/cues.json`. Each opens
+  Outlook on the web in a new tab with an all-day entry filled in; the
+  learner selects Save there. One link under them downloads a single
+  `vuca-calendar.ics` with all four entries, for any other calendar.
+  The Outlook link (`outlook.office.com/calendar/0/action/compose`, or
+  `deeplink/compose` on a phone) is not documented by Microsoft and has not
+  been tried here with a signed-in account. If a tenant blocks it, the file
+  link still works.
+- **Printed summary: a designed two-page sheet.** `<template id="printTpl">`
+  in `src/body.html` holds the layout. Page 1 is a reference card (three
+  moves, four response cards with pictures and a floor example, the five-part
+  update, protect safety and quality). Page 2 is the learner's own plan, team
+  update, the 30-day timeline with real dates, and their results. Empty
+  answers print as ruled lines to fill in by hand.
 - **Partner mark: on.** `assets/partner-logo.png` and
   `assets/partner-logo-white.png` put the Redberry logo at the lower right
   of every page.
@@ -114,17 +128,19 @@ embedded). No italic emphasis anywhere.
 ## Privacy
 
 Progress is stored in `localStorage` under `vucaess-page` and
-`vucaess-done-*` only. Typed answers are never stored or sent. Calendar
-files are built in the browser and downloaded.
+`vucaess-done-*` only. Typed answers are never stored. They leave the tab in
+one case: Add to Outlook on day 7 puts the learner's one action into the
+address of their own Outlook calendar, and the page says so. The calendar
+file and the printed summary are built in the browser.
 
 ## Gate run (2026-12-10)
 
 - axe a11y audit at 1440, 320 and reduced motion: 0 serious, 0 critical, no
   horizontal scroll.
 - Copy gate (`gate.py`): 0 failures.
-- Functional run (38 checks): film plays with captions under the picture and
+- Functional run (46 checks): film plays with captions under the picture and
   pauses on page turn, clips play muted, drills, picks, message builder 5 of
-  5, quiz 5 of 5, calendar files valid, print summary, only the two
+  5, quiz 5 of 5, Outlook links and calendar file valid, printed sheet (two pages at A4 and Letter), only the two
   progress keys stored, all pictures load.
 - Narration: all 21 pages load their own clip with Listen on.
 - Partner mark: present on all 21 pages at desktop and phone, over no content.

@@ -134,10 +134,19 @@ example.
   month.
 - **One-at-a-time drills** (`[data-drill][data-step="Event"]`).
 - **Message builder heading** (`#msg[data-print]`) for the printed summary.
-- **Calendar files** (`[data-ics="action"]`, `[data-ics="refresh"]`): a
-  check-in seven days out built from the action plan, and spaced refreshers
-  from `calendar/cues.json` (`[[days, title, text], ...]`). Files download;
-  nothing is sent.
+- **Calendar** (`[data-cal="action"]`, `[data-cal="0"]` and up): one Add to
+  Outlook button per entry. Each opens Outlook on the web with the entry
+  filled in, because a downloaded file alone reads as "nothing happened" on a
+  phone. The check-in is seven days out and carries the learner's action;
+  refreshers come from `calendar/cues.json` (`[[days, title, text], ...]`).
+  Keep `[data-ics="all"]` as a one-file fallback for other calendars, and say
+  on the page that the action goes to the learner's own Outlook.
+- **Printed summary sheet** (`<template id="printTpl">`, classes `.ps-*`):
+  if the template exists the engine clones it and fills `[data-ps]` slots
+  (`date`, `plan`, `update`, `results`, `partner`) and `[data-ps-day="N"]`
+  dates. Page 1 is a reference card with pictures and one floor example per
+  idea; page 2 is the learner's own words. Without a template the engine
+  prints a plain list. Render it to PDF at A4 and Letter before shipping.
 - **Partner mark**: put `assets/partner-logo.png` (for light pages) and
   `assets/partner-logo-white.png` (for dark pages) in the course and set
   `PARTNER` in `build.py`. One small logo then sits at the lower right of
