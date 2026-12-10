@@ -18,15 +18,61 @@ first draft were removed and remain in git history if needed.
 
 ## Live simulation: Second shift, line 3
 
-`sim/` is a 10 minute timed scenario that opens inside the course, in a
+`sim/` is a 10 to 15 minute timed scenario that opens inside the course, in a
 full-screen panel on the Apply page, so the course and the sim are one
-experience. The learner first names the four VUCA conditions on the floor
-(the diagnose step, matching the course's Step 1), then supervises a
-clean molding room where line 3 molds FOUP door
-frames (fictional people and plant, real Entegris product type). The
-learner runs the VUCA moves against a live clock. The people wear
-cleanroom coveralls with the Entegris logo. Media is AI generated with the
-Higgsfield MCP: 10 stills and 8 captioned clips.
+experience. The learner supervises a clean molding room where line 3 molds
+FOUP door frames (fictional people and plant, real Entegris product type)
+and is scored on the course's three moves: Ask, Match, Tell.
+
+- **The cause changes each run.** One of three: an unapproved hold pressure
+  change, a failing heater band on barrel zone 2, or the new resin lot. The
+  chart, the machine's event log, what Luis says and the approved fix all
+  follow the cause. `?cause=pressure|heater|resin` fixes it for testing.
+  "Run it again" picks a cause the learner has not seen and carries
+  `seen`, `best` and `run` in the URL, not in storage.
+- **The learner writes, not picks.** The huddle and the team update are
+  five short typed parts (what we know, what we don't know yet, what comes
+  first, what happens next, when you'll hear from me). Each part is judged
+  after sending against the hint shown while writing, and the result quotes
+  the learner's words. The call to Quality is a typed one-decision ask, up
+  to three notes, and who decides what. The production manager calls at
+  22:30 and needs a typed status. Typed text stays in memory for the debrief
+  and is never stored or sent.
+- **People react.** Six characters with their own colour and portrait:
+  Dana (navy), Luis (teal), Keisha (amber) on the floor; Priya in Quality,
+  Marcus in maintenance and Amara the production manager by phone or radio.
+  Their lines follow the cause and what the learner has done.
+- **Goals and score are live.** A goals panel grouped Ask, Match, Tell and
+  Protect, a running score out of 100, a team tension meter and a shift bar
+  with the promised update time marked.
+- **A measured debrief.** Score ring and rating (Gold 90+, Silver 75+,
+  Bronze 60+), six outcome measures with targets (out-of-spec parts in the
+  bin, minutes until every part was measured, minutes until the team heard
+  from the leader, promised update kept, time back in control, peak
+  tension), bars for the three moves plus Protect, one next step, the
+  learner's own huddle marked up, and the cause.
+- **Look.** A 3D miniature of line 3 on a dark studio floor, matching the
+  Essentials cover: four scene states and six portraits, generated with
+  Runway (nano-banana-3, the scene as the reference for every other
+  picture). Documents (lot tag, work instruction) are drawn in HTML so the
+  text is always sharp. Voice lines are optional mp3 files in
+  `sim/assets/audio/`; the build lists them in `window.SIM_AUDIO` and the
+  page only offers a voice when its file exists.
+- **Voices.** 21 clips (ElevenLabs v4): a 35 second narrated intro over
+  four stills, and lines for Dana, Luis, Keisha, Priya, Marcus and Amara,
+  each in a different voice. The Voices button in the header turns them
+  off, and every line is also on screen as text. Four clips with numbers or
+  times in them were transcribed and matched their scripts; the rest were
+  not, and nobody has listened to any clip by ear.
+- **Built for a first-time learner.** After an independent walkthrough: the
+  clock waits for the first move and runs at 0.1 shift minutes per second;
+  the feed bar always shows the clock and the next deadline; a reminder
+  with a button arrives three minutes before the promised update; the time
+  parser reads the time still ahead of the clock; the main button stays in
+  reach in long dialogs and the learner's notes sit inside them; a weak
+  call to Quality gets a four-row breakdown and keeps the typed text; the
+  debrief names the most costly miss and one thing to do on the next
+  shift; on a phone the scene shows people only.
 
 - Build: `python3 vuca/sim/build.py` (also run by `vuca/build.py`) writes
   `sim/index.html`, copies it to `docs/vuca/sim/`, and packages SCORM.
@@ -113,9 +159,9 @@ the learner asks is stored. The conversation clears on reload.
   follow-up link. Then run the question set:
   `node skills/entegris-course-builder/tools/chat-eval.js http://localhost:8765/index.html vuca/chat/eval.json`
   (exit code 1 if a tuned question gets a wrong confident answer).
-- Accuracy (2026-12-07): on the 126 questions used for tuning, 120 correct
+- Accuracy (2026-12-10): on the 126 questions used for tuning, 120 correct
   answers, 3 with the right question offered, 2 off-topic questions safely
-  declined, 1 miss. On 31 new questions written after tuning: 21 correct, 7
+  declined, 1 miss. On 31 new questions written after tuning: 22 correct, 6
   with the right question offered, 1 off-topic declined, 1 miss, 1 wrong
   ("what time is it" gets the course length). No off-topic question got a
   real answer.
@@ -128,26 +174,29 @@ the learner asks is stored. The conversation clears on reload.
 
 ## Gate record
 
-Run 2026-12-07, Chromium (Playwright), local server.
+Run 2026-12-10, Chromium (Playwright), local server, after the simulation
+rebuild. The published SCORM download still holds the previous simulation;
+the new package is built to `sim/dist/` and is not shipped yet.
 
 | Gate | Result |
 |---|---|
-| Copy and structure (`gate.py`) | 0 failures |
+| Copy and structure (`gate.py`) | 0 failures (course and sim) |
 | axe, 1440x900, 320x640, reduced motion, every page | 0 serious or critical |
-| Cover contrast over video frames | all labels pass; worst 12.9:1 (labels), headline 7.13:1 |
-| Round trip (every module, progress, storage, print, menu, console) | 45 of 45 |
-| Reflow at 320px | no horizontal overflow |
-| Reduced motion | video hidden, poster shown, marquee and rings stopped |
-| Sim copy gate (`gate.py`) | 0 failures |
-| Sim axe, 14 states, 1440 and 320, reduced motion | 0 serious or critical |
-| Sim round trip | strong run A 100, idle C, violation C, stop only B, console clean |
-| Sim inside the course | panel opens, diagnose 4 of 4, score returns to the page, 0 LMS calls, close and back links return focus, no mobile overflow |
-| Sim SCORM mock (1.2 and 2004) | pass 100, five interactions, idle fails, mid-run exit suspends |
-| Sim SCORM, mock LMS (1.2 and 2004) | pass, fail and mid-shift exit all report correctly |
-| Sim captions | every line verified against the audio, then timed |
-| Narration | 33 clips transcribed and checked against the scripts; Listen, page follow, pause, replay, hide text, stop and focus return pass at 1440 and 375; no new storage |
-| Ask the course | 0 axe issues in the panel at 1440, 375 and 320; focus moves in and returns; arrow keys don't turn pages behind it; Go to this page lands on the page with focus; no new storage; console clean; question set as above |
-| Word count (verbosity pass) | course 7,614 to 6,460 (down 15%); sim 3,373 to 3,123 (down 7%) |
+| Round trip (every module, progress, storage, print, menu, console) | 47 of 47 |
+| Sim axe, every state, 1440 and 320, reduced motion | 0 serious or critical |
+| Sim round trip (`example-roundtrip-sim.js`) | 92 of 92: judge and time parser, ideal run for each of the three causes (A, 90 or more), unapproved wrong change (C), idle shift (C), result message |
+| Sim usability (`example-usability-sim.js`) | 36 of 36 |
+| Sim voices | intro plays and closes itself, captions follow the cues, Voices off requests no audio, console clean |
+| Sim inside the course | 27 of 27 across the full course, Essentials and Essentials at phone width: the page opens the sim, the debrief shows, the score returns to the page |
+| Sim SCORM mock on the new package (1.2 and 2004) | pass 98 of 100, idle fails, mid-run exit suspends |
+| Narration | 33 clips transcribed and checked against the scripts (2026-12-07) |
+| Ask the course | 126 tuned questions: 120 correct, 3 offered, 2 declined, 1 miss. 31 new questions: 22 correct, 6 offered, 1 declined, 1 miss, 1 wrong ("what time is it") |
+
+Cover contrast (worst label 12.9:1, headline 7.13:1) and the word count
+were last run on 2026-12-07 and those parts have not changed.
+
+Not tested: real touch and an on-screen keyboard, a screen reader, landscape
+phones, the Pause button and "Run it again" by hand.
 
 Cover video: Motion Sites background (red and black smoke), self-hosted,
 hue-shifted toward Entegris red, looped forward and back, under 1.5 MB.

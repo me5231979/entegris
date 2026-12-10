@@ -9,52 +9,103 @@ the worked example: `vuca/sim/`. Treat it as the template for any new sim.
 - **A real Entegris setting.** Research what the site actually makes and
   dress the scene to match. VUCA uses clean injection molding of FOUP door
   frames (Entegris molds FOUPs and wafer carriers in clean manufacturing
-  plants such as Kulim and Colorado Springs). People wear white hooded
-  cleanroom coveralls, masks, safety glasses and nitrile gloves, with the
-  Entegris logo small on the left chest. Pass the logo file as an image
-  reference so it renders correctly.
+  plants such as Kulim and Colorado Springs).
+- **Scored on the course's own moves.** The moves panel, the goals panel and
+  the debrief all use the course's framework (VUCA: Ask, Match, Tell, plus
+  Protect for safety and quality). The learner should never have to learn a
+  second vocabulary to play.
+- **The cause changes each run.** Write two or three causes that share the
+  same opening. Each cause sets the chart history, the event log, one or
+  two character lines and the approved fix. One cause should make the
+  confident person right, so "check before you act" is the lesson and not
+  "the loud one is always wrong". Accept `?cause=` for tests.
+- **The learner writes the message.** The target behavior (VUCA: the
+  five-part team update) is typed, part by part. Show a hint under every
+  part while writing, offer a "Start it for me" opener, and judge only after
+  sending. Judge each part against its hint with plain word lists and a
+  time parser, quote the learner's words back, and give one reason per
+  part. Typed text stays in memory and is never stored or sent; say so next
+  to every text box.
+- **People who can be told apart and who react.** Give each character a
+  colour, a portrait, a name and a role label everywhere they appear. Their
+  lines depend on the cause and on what the learner has done. Add one or
+  two timed interruptions (a nudge, a manager's call) so the learner has to
+  communicate upward as well.
 - **A clock that only runs while the learner looks at the floor.** Every
   move costs shift time, shown on its button. Dialogs pause the clock.
-- **Hidden state the learner never sees directly**: process drift, team
-  anxiety, parts made, parts caught, parts escaped. The learner reads it
-  through the chart, the people and the toasts.
-- **A diagnose step first.** Before acting, the learner names which
-  condition each clue on the floor shows, using the course's own
-  diagnosis (VUCA: volatility, uncertainty, complexity, ambiguity). It costs
-  no clock time and feeds the Explore score, so the sim tests the course's
-  first move, not only its responses.
-- **Evidence cards** the learner collects (facts, assumptions, questions)
-  and sorts with feedback.
-- **One moves panel** mapped to the course's framework (Stabilize, Explore,
-  Simplify, Test) plus two moves that are always allowed: stop the line and
-  end the shift.
-- **A debrief**: an outcome (A, B or C), five scores out of 20 with one line
-  of feedback each, what a strong run looks like, and the learner's own
-  timeline.
+- **Hidden state the learner reads through the floor**: process drift, team
+  tension, parts made, caught and escaped. Do not reveal a hidden failure
+  in the live score before the learner has found it.
+- **Live goals and score.** A goals panel with a status per goal, a running
+  score, and a shift bar that marks the update time the learner promised.
+- **A measured debrief.** Outcome, score and rating; outcome measures with
+  targets and Met or Not met; bars per move; one next step for the weakest
+  move; the learner's own message marked up; the cause; a replay that picks
+  a cause they have not seen.
+- **Nothing floats over the floor.** Messages from the floor go in a docked
+  feed bar with its own space, not in toasts over the content.
+- **Voices, optional and off by one button.** One short mp3 per spoken line
+  in `sim/assets/audio/`, named by the line's key. The build lists the
+  files it finds, the page plays a voice only when its file exists, a
+  Voices button in the header turns them off, and every line is also on
+  screen as text. Give each character a different voice. A narrated intro
+  over stills sets the scene and the goal in about 35 seconds, with a Skip
+  button; captions change on fixed cue times taken from the recording.
 
-## Media (Higgsfield MCP)
+## What a first-time learner needs
 
-1. Generate one master scene (16:9, `gpt_image_2_6`, high, 2k) with the
-   logo as an `image_references` input. Pick the variant whose logo and
-   attire read best.
-2. Generate state stills (huddle, stopped, resolved), close-ups (tag, work
-   instruction, radio) and 1:1 portraits with the master's job ID plus the
-   logo as references. Keep any text the copy relies on (lot numbers, WI
-   numbers, limits) legible in the image, and then make the copy match what
-   the image actually shows.
-3. Video: `seedance_2_5`, `mode: omni_reference`, `start_image` = the master
-   or a state still, 720p, 6 s (8 s for the intro), `generate_audio: true`.
-   Put the exact line in quotes in the prompt. Masks hide lips, so sync
-   is forgiving.
-4. Verify every spoken line with `video_analysis_create`, then write VTT
-   cues from the verified timings (`tools/sim-captions.py`). Re-encode to
-   1280 wide, crf 24, AAC 96k, faststart, with a JPG poster.
-5. Every clip gets captions and a transcript in the dialog, and plays only
-   when the learner opens it.
-6. Clips have no native `controls`. `video()` in `sim.js` adds a `.vbar`
-   under the picture with Play/Pause/Replay and a Captions toggle
-   (`aria-pressed`); clicking the video also toggles play. At the end the
-   last frame stays clean and the button reads Replay.
+A walkthrough by someone who has never seen the sim found these, and each is
+now a rule:
+
+- **The clock waits for the first move** and runs slowly enough for a slow
+  reader (VUCA: 0.1 shift minutes per real second). Say so on the first
+  screen and in Help.
+- **The next deadline is always on screen**, including on a phone: a chip
+  in the feed bar with the clock and what is due ("Huddle by 22:25",
+  "Update due 22:42", "Update overdue").
+- **Warn before a promise is missed.** Three minutes before the update time
+  the learner promised, post a reminder with a button that opens the update.
+- **Read the time the learner meant.** A message can mention a past time
+  ("the alarm went at 22:14") and a future one. Take the last time still
+  ahead of the clock. Show a live example time in the hint, and when the
+  time is missing say how to write it.
+- **Judge strictly, explain kindly.** An opener alone is not an answer,
+  "not sure" does not name what is unknown, and "keep running" is not a
+  next step. A short good answer must still land.
+- **The main button stays in reach.** Keep the action row sticky at the
+  bottom of a long dialog, and put the learner's notes inside the dialog
+  where they write, not behind it.
+- **A weak attempt gets a usable breakdown.** For the call to Quality, show
+  what landed and what missed against each thing she needs, keep the typed
+  text for the next try, and offer the next move as a button.
+- **The debrief ends on the job.** One next step that matches the most
+  costly miss in this run, then one line the learner can use on their next
+  shift. Explain the rating bands.
+- **Plain words.** No shop jargon the course did not teach ("setpoint",
+  "swing tech", "deviation"). Explain the two chart limits under the chart.
+- **On a phone, show less.** Hide object hotspots on the scene (the moves
+  panel has the same actions), keep people, use 16 px text fields so the
+  page does not zoom, and check there is no sideways scroll.
+
+## Media
+
+1. Generate one master scene as a 3D miniature on a dark studio floor
+   (Runway `generate_image`, `nano-banana-3`, 16:9, 2K). Ask for people who
+   differ in build, height and colour: role-coloured hoods and shoulder
+   panels read at any size. No logos or readable text in the picture.
+2. Generate every other picture with the master as the reference
+   (`referenceImages: [{taskId, tag}]`): scene states (stopped, good ending,
+   hold ending) as edits that keep the camera, and 1:1 portraits of each
+   person. Convert to WebP (1920x1080 scenes, 320 px portraits).
+3. Draw documents the learner must read (tags, work instructions, logs) in
+   HTML, not as pictures.
+4. Voices are optional. One short mp3 per line in `assets/audio/`, a
+   different voice per person. The build lists the files in
+   `window.SIM_AUDIO` and the page offers a voice only when the file is
+   there, always next to the written line.
+5. The intro is a short narrated sequence built from the stills in code
+   (slow moves over the scene, each person with a name label, captions on
+   screen). It is skipped for reduced motion and on a replay.
 
 ## Tracking: SCORM and embedding
 
@@ -106,11 +157,20 @@ versions.
 
 ## Gates
 
-- `tools/sim-a11y-audit.js`: axe across intro, live, every dialog, stopped
-  and debrief, at 1440 and 320 and with reduced motion. 0 serious or
-  critical.
-- `tools/example-roundtrip-sim.js`: strong run (A), idle (C), violation (C),
-  stop only (B), plus the console.
+- `tools/sim-a11y-audit.js <sim url>`: axe across the intro, the line, every
+  dialog, the typed-message results, the timed interruptions and the
+  debrief, at 1440 and 320 and with reduced motion. 0 serious or critical.
+- `tools/example-roundtrip-sim.js <sim url>`: the message judge and time
+  parser, an ideal run for each cause (A, 90 or more), an unapproved wrong
+  change (C), an idle shift with the interruptions (C), the result message
+  to an embedding page, and the console.
+- `tools/example-usability-sim.js <sim url>`: the checks behind "What a
+  first-time learner needs": clock start and speed, the deadline chip, the
+  reminder, the time parser, strict and fair judging, the sticky main
+  button, the Quality breakdown, the debrief's on-the-job line, and the
+  phone layout.
+- A sim that opens inside a course also needs a check that the course page
+  opens it, the debrief shows, and the score comes back to the page.
 - `gate.py` skips `ui-label` headings (panel labels), so the headline checks do not apply to them.
 - Copy: the same rules as the course. Keep dialog copy short: one or two
   sentences of lead, then the choices.

@@ -38,8 +38,8 @@
       <p class="mini-read" id="miniRead" aria-hidden="true"></p>
     </section>
 
-    <details class="goals" id="goalsBox" open>
-      <summary><h2 id="goalsH" class="panel-h">Shift goals <span id="goalsN">0 of 11 done</span></h2></summary>
+    <details class="goals" id="goalsBox">
+      <summary><h2 id="goalsH" class="panel-h">Shift goals <span id="goalsN">0 of 11 on track</span></h2><span class="goals-next" id="goalsNext"></span></summary>
       <div id="goalsList" class="goals-grid"></div>
     </details>
 
@@ -85,6 +85,7 @@
       <p class="hmi-cap">Latch slot width, average of each 2 minute sample (mm)</p>
       <canvas id="chart" width="340" height="210" role="img" aria-label="Trend chart"></canvas>
       <p class="hmi-read" id="readout">Latest average 12.060 mm</p>
+      <p class="hmi-gloss">Over the spec limit, a part is out of spec. Over the control limit, the process has shifted.</p>
       <dl class="hmi-stats">
         <div><dt>Parts since 22:10</dt><dd id="partsN">0</dd></div>
         <div><dt>Held for Quality</dt><dd id="heldN">0</dd></div>
@@ -105,7 +106,7 @@
   </aside>
 </main>
 
-<div id="feed" class="feed" role="status" aria-live="polite"><span class="feed-k">Floor feed</span><span id="feedMsg" class="feed-m">Waiting for the shift to start.</span></div>
+<div id="feed" class="feed" role="status" aria-live="polite"><span class="feed-k">Floor feed</span><span id="feedMsg" class="feed-m">Waiting for the shift to start.</span><span id="feedDue" class="feed-due" aria-hidden="true"></span></div>
 
 <dialog id="dlg" aria-labelledby="dlgH">
   <div class="dlg-in">
@@ -121,7 +122,7 @@
       <p class="intro-cap" id="introCap" aria-live="polite"></p>
     </div>
     <div class="intro-copy">
-      <p class="eyebrow">VUCA for Team Leaders &middot; Live simulation &middot; About 10 minutes</p>
+      <p class="eyebrow">VUCA for Team Leaders &middot; Live simulation &middot; 10 to 15 minutes</p>
       <h2 id="introH">Second shift, line 3. The readings are drifting.</h2>
       <p id="introLead">It is 22:10 and you lead second shift in the clean molding room. The latch slot width on line 3 has been creeping toward its limit. Parts are still in spec, an order ships at 06:00, maintenance is stuck on line 7, and your team disagrees on the cause.</p>
       <h3 class="intro-h3">You are scored on three moves</h3>
@@ -130,8 +131,8 @@
         <li><b>Match:</b> stabilize, explore, simplify or test, to fit what you found.</li>
         <li><b>Tell:</b> give the team five things, in your own words, and keep your word.</li>
       </ul>
-      <p>The cause changes from run to run. Every move costs shift time, and the clock pauses while a window is open.</p>
-      <p class="fine">People, plant and part numbers are fictional. Pictures and voices are AI generated. What you type stays in this window and is never saved or sent.</p>
+      <p>The cause changes from run to run. The clock starts with your first move. Every move costs shift time, and the clock pauses while a window is open.</p>
+      <p class="fine">People, plant and part numbers are fictional. Pictures and voices are AI generated. Voices play when people speak, every line is also on screen as text, and the Voices button at the top turns them off. What you type stays in this window and is never saved or sent.</p>
       <div class="btn-row">
         <button type="button" class="btn" id="startBtn">Start the shift</button>
         <a class="btn btn-ghost course-link" href="../index.html#p/apply/1">Do the text version instead</a>

@@ -5,25 +5,39 @@
 const { chromium } = require('playwright');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BASE = 'http://localhost:8766/';
-async function open(b, harness){ const p = await b.newPage({viewport:{width:1500,height:960}}); const errs=[]; p.on('pageerror', e=>errs.push(e.message));
+async function open(b, harness){ const p = await b.newPage({viewport:{width:1500,height:960}, reducedMotion:'reduce'}); const errs=[]; p.on('pageerror', e=>errs.push(e.message));
   await p.goto(BASE+harness); await sleep(600); const f = p.frame({url:/pkg\/index\.html/}); await f.click('#startBtn'); await sleep(200); return [p,f,errs]; }
-async function close(f){ await f.click('#dlgX'); await sleep(80); }
-async function pick(f,n,i){ await f.check(`#dlgBody input[name="${n}"][value="${i}"]`); }
+async function close(f){ if(await f.evaluate(()=>document.querySelector('#dlg').open)) await f.click('#dlgX'); await sleep(80); }
+const op = (f,k) => f.click('.dock [data-open="'+k+'"]');
+const act = (f,a) => f.click('#dlg [data-act="'+a+'"]');
+// answer a quiz dialog: submit once, read the corrections, fix, submit again
+async function quiz(f,key){
+  await op(f,key);
+  const names = await f.evaluate(()=>[...new Set([...document.querySelectorAll('#dlg input[type=radio]')].map(i=>i.name))]);
+  for (const n of names) await f.check('#dlg input[name="'+n+'"] >> nth=0');
+  await act(f,'go');
+  const rows = await f.evaluate(()=>[...document.querySelectorAll('#dlg .sortrow')].map(r=>({name:r.querySelector('input').name, fb:r.querySelector('.fbk').textContent, labels:[...r.querySelectorAll('label')].map(l=>l.textContent.trim().toLowerCase())})));
+  for (const r of rows){ const m = r.fb.match(/^Not quite: it is (?:an? )?([a-z]+)/); if(m) await f.check('#dlg input[name="'+r.name+'"] >> nth='+r.labels.indexOf(m[1])); }
+  await act(f,'go'); await close(f);
+}
 async function strong(f){
-  await f.click('[data-open="huddle"]'); await pick(f,'h1',1); await pick(f,'h2',2); await pick(f,'h3',0); await f.click('[data-act="go"]'); await sleep(150); await close(f);
-  for (const k of ['dana','luis','keisha']) { await f.click(`.person[data-open="${k}"], .hs[data-open="${k}"]`); await sleep(100); await close(f); }
-  for (const k of ['hmi','tag','wi']) { await f.click(`.hs[data-open="${k}"]`); await sleep(100); await close(f); }
-  await f.click('[data-open="radio"]'); await f.click('[data-act="ok"]'); await sleep(100);
-  await f.click('[data-open="diagnose"]'); for (const [i,k] of [[0,'v'],[1,'u'],[2,'c'],[3,'a']]) await f.check(`#dlgBody input[name="d-${i}"][value="${k}"]`); await f.click('[data-act="go"]'); await sleep(80); await f.click('#dlgX'); await sleep(80);
-    await f.click('[data-open="sort"]'); const ids = await f.evaluate(()=>Object.keys(sim.S.cards));
-  const K={c1:'F',c2:'F',c3:'Q',c4:'F',c5:'A',c6:'F',c7:'Q',c8:'A',c9:'F'};
-  for (const id of ids) await f.check(`#dlgBody input[name="s-${id}"][value="${K[id]}"]`);
-  await f.click('[data-act="go"]'); await sleep(80); await close(f);
-  await f.click('[data-open="call"]'); await pick(f,'q1',1); await f.check('#dlgBody input[name="ev"][value="c2"]'); await f.check('#dlgBody input[name="ev"][value="c6"]'); await pick(f,'q3',2); await f.click('[data-act="go"]'); await sleep(100); await close(f);
-  await f.click('[data-open="revert"]'); await f.click('[data-act="go"]'); await sleep(100);
-  await f.click('[data-open="update"]'); for (const [n,i] of [['u1',1],['u2',0],['u3',2],['u4',0],['u5',1]]) await pick(f,n,i); await f.click('[data-act="go"]'); await sleep(100); await close(f);
-  await f.evaluate(()=>sim.advance(12)); await sleep(100);
-  await f.click('[data-open="end"]'); await f.click('[data-act="go"]'); await sleep(400);
+  for (const k of ['dana','luis','keisha','hmi','tag','wi','radio']) { await op(f,k); await sleep(60); await close(f); }
+  await quiz(f,'diagnose'); await quiz(f,'sort');
+  await op(f,'huddle');
+  const H = ['The slot width average has been climbing and is at the control limit, still in spec.','We do not know the cause yet.','Quality comes first. Nothing out of spec goes in the bin.','Measure every part and hold anything over 12.10. I will call Quality.','You will hear from me at 22:40.'];
+  for (let i=0;i<5;i++) await f.fill('#hb-'+i, H[i]);
+  await act(f,'go'); await sleep(100); await close(f);
+  await op(f,'call'); await f.fill('#ask','Can we make the change in the work instruction and keep running while we measure every part?');
+  for (const id of ['c2','c1','c4']) await f.check('#dlg input[name="ev"][value="'+id+'"]');
+  await f.check('#dlg input[name="own1"][value="q"]'); await f.check('#dlg input[name="own2"][value="me"]');
+  await act(f,'go'); await sleep(100); await act(f,'fix'); await sleep(100); await act(f,'go'); await sleep(100);
+  await f.evaluate(()=>sim.advance(1));
+  await op(f,'update');
+  const U = ['The change is made and the averages are coming down.','We do not know yet if it holds for five averages.','Quality still comes first.','Keep measuring every part until I say stop.','Next update at 22:55.'];
+  for (let i=0;i<5;i++) await f.fill('#ub-'+i, U[i]);
+  await act(f,'go'); await sleep(100); await close(f);
+  await f.evaluate(()=>sim.advance(14)); await sleep(100);
+  await op(f,'end'); await act(f,'go'); await sleep(400);
 }
 (async()=>{ const b = await chromium.launch(); const out={};
   for (const h of ['lms12.html','lms2004.html']) {

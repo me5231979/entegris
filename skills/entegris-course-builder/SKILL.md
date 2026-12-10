@@ -157,7 +157,7 @@ example.
 - `references/chat.md`: the offline course chat helper: answer data, matching, guardrails, UI contract, and the question-set check.
 - `references/simulation.md`: the live simulation pattern, Higgsfield media workflow, SCORM 1.2 and 2004 tracking, and sim gates.
 - `template/`: the working engine, the cover video, and VUCA content as the worked example; `template/examples/` holds VUCA's chat answers, chat question set, and narration scripts.
-- `tools/`: `gate.py`, `a11y-audit.js`, `cover-contrast.js`, `example-roundtrip-vuca.js` (a Playwright round-trip to adapt per course), `chat-eval.js` (scores the chat helper against a question set), and for simulations `sim-a11y-audit.js`, `sim-captions.py` and `example-roundtrip-sim.js`.
+- `tools/`: `gate.py`, `a11y-audit.js`, `cover-contrast.js`, `example-roundtrip-vuca.js` (a Playwright round-trip to adapt per course), `chat-eval.js` (scores the chat helper against a question set), and for simulations `sim-a11y-audit.js`, `sim-captions.py`, `example-roundtrip-sim.js` and `example-usability-sim.js` (the first-time-learner checks).
 
 ## Open items to finalize
 

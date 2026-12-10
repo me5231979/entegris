@@ -5,7 +5,7 @@ var FAST = Q.has('fast');
 var EMBED = Q.has('embed');   // opened inside the course: the course owns navigation and any LMS reporting
 var NOEV = Q.has('noevents'); // tests: no timed interruptions
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var RATE = FAST ? 3 : 0.2;             // shift minutes per real second
+var RATE = FAST ? 3 : 0.1;             // shift minutes per real second: one shift minute takes ten seconds on the line
 var START = 22*60 + 10, END = 23*60;   // 22:10 to 23:00
 var UCL = 12.06, USL = 12.10, NOM = 12.00, LSL = 11.90;
 var AUD = window.SIM_AUDIO || [];      // voice lines that exist, written in by the build
@@ -56,11 +56,11 @@ var SCN = {
     w6:'The chart shows the climb before 21:50. A fact, and it weakens the resin theory.',
     d1:'The average has climbed for two hours, and the climb is speeding up.',
     lead:'The trend was flat until about 20:30, then started to climb. Here is tonight’s event log.',
-    rows:[ROW0, ['20:15', 'Hold pressure setpoint 80 to 86 MPa', 'PT-SWING', 'None'], ROWLOT, ROWCHK],
+    rows:[ROW0, ['20:15', 'Hold pressure setting changed, 80 to 86 MPa', 'TECH-B', 'None'], ROWLOT, ROWCHK],
     mark:{t:20*60 + 15, l:'20:15 hold pressure 80 to 86'},
     alt:'Flat until about 20:30, then climbing.',
-    luis:'The chart started climbing before the lot change, though. Around eight thirty.',
-    luisAsk:'Not me. The swing tech had this machine before I got here. Check the event log.',
+    luis:'The chart started climbing before the lot change, though. Around 20:30.',
+    luisAsk:'Not me. The technician before me had this machine. Check the event log.',
     fix:{btn:'Roll back hold pressure', h:'Roll hold pressure back to 80.', go:'Set hold pressure to 80 MPa (2 min)', done:'Hold pressure is back at 80 MPa.', log:'Rolled hold pressure back to 80 MPa', mark:'Back to 80 MPa', min:2, feed:'Hold pressure is set to 80 MPa.'},
     priya:'Roll hold pressure back to 80, as WI-0412 says. Keep measuring every part until five averages are under the control limit, and hold anything over 12.10. I will correct the WI tonight.',
     strong:'The climb began after the 20:15 pressure change and before the resin change. The event log held the key fact, and the resin tag did not.',
@@ -69,32 +69,32 @@ var SCN = {
   heater: {
     name:'a failing heater band on barrel zone 2',
     c1:'The average started climbing around 20:30 and is now at the upper control limit.',
-    c2:'Barrel zone 2 has run hot since 20:25. It reads 311 °C against a 295 °C setpoint, and the warning was acknowledged with no action.',
+    c2:'Barrel zone 2 has run hot since 20:25. It reads 311 °C against a 295 °C target, and the warning was acknowledged with no action.',
     c3:'Is the hot zone 2 pushing the slot width up?',
     c6:'The climb started before the 21:50 lot change.',
     w6:'The chart shows the climb before 21:50. A fact, and it weakens the resin theory.',
     d1:'The average has climbed for two hours, and the climb is speeding up.',
     lead:'The trend was flat until about 20:30, then started to climb. Here is tonight’s event log.',
-    rows:[ROW0, ['20:25', 'Barrel zone 2 over temperature warning, acknowledged', 'PT-SWING', 'None'], ROWLOT, ROWCHK],
+    rows:[ROW0, ['20:25', 'Barrel zone 2 over temperature warning, acknowledged', 'TECH-B', 'None'], ROWLOT, ROWCHK],
     mark:{t:20*60 + 25, l:'20:25 zone 2 running hot'},
     alt:'Flat until about 20:30, then climbing.',
-    luis:'The chart started climbing before the lot change, though. Around eight thirty.',
-    luisAsk:'No setpoint changes that I know of. But the swing tech cleared a warning before I got here. Check the event log.',
-    fix:{btn:'Put zone 2 on manual output', h:'Put barrel zone 2 on manual output.', go:'Switch zone 2 to manual output (2 min)', done:'Zone 2 is on manual output and back near 295 °C.', log:'Put barrel zone 2 on manual output', mark:'Zone 2 on manual', min:2, feed:'Zone 2 is on manual output and the temperature is coming down.'},
-    priya:'Put zone 2 on manual output under a temporary deviation. I will sign it now, and maintenance replaces the band when they are free. Keep measuring every part until five averages are under the control limit, and hold anything over 12.10.',
+    luis:'The chart started climbing before the lot change, though. Around 20:30.',
+    luisAsk:'No setting changes that I know of. But the technician before me cleared a warning. Check the event log.',
+    fix:{btn:'Put zone 2 on manual control', h:'Put barrel zone 2 on manual control.', go:'Switch zone 2 to manual control (2 min)', done:'Zone 2 is on manual control and back near 295 °C.', log:'Put barrel zone 2 on manual control', mark:'Zone 2 on manual', min:2, feed:'Zone 2 is on manual control and the temperature is coming down.'},
+    priya:'Put zone 2 on manual control as a temporary change. I will sign it now, and maintenance replaces the heater band when they are free. Keep measuring every part until five averages are under the control limit, and hold anything over 12.10.',
     strong:'The climb began before the resin change, and the event log showed zone 2 running hot since 20:25. Marcus guessed right, but it stayed a guess until the log confirmed it.',
     after:'Dana: So it was not the resin. Fair enough.'
   },
   resin: {
     name:'the new resin lot',
     c1:'The average was flat until 21:50, then rose fast. It is now at the upper control limit.',
-    c2:'No setpoint changed tonight and every temperature is on target. The only event before the climb is the 21:50 lot change.',
+    c2:'No setting changed tonight and every temperature is on target. The only event before the climb is the 21:50 lot change.',
     c3:'Does lot 014B run differently from the lot before it?',
     c6:'The climb started right after the 21:50 lot change.',
     w6:'The chart shows it. A fact, and it supports the resin theory.',
     d1:'The average was flat all night, then rose fast in the last twenty minutes.',
     lead:'The trend was flat until 21:50, then rose fast. Here is tonight’s event log.',
-    rows:[ROW0, ROWLOT, ROWCHK, ['22:05', 'Setpoint audit: no changes since shift start', 'System', '']],
+    rows:[ROW0, ROWLOT, ROWCHK, ['22:05', 'Settings check: no changes since shift start', 'System', '']],
     mark:null,
     alt:'Flat until 21:50, then rising fast.',
     luis:'It was flat all night. Then, right after the lot change, it took off.',
@@ -123,7 +123,7 @@ var KIND = {F:'Fact', A:'Assumption', Q:'Question'};
 var COND = {v:'Volatility', u:'Uncertainty', c:'Complexity', a:'Ambiguity'};
 var DIAG = [
   {k:'v', t:C.d1, why:'What is changing quickly? The readings, during the shift. Volatility calls for stabilize.'},
-  {k:'u', t:'Nobody has checked the machine, so the cause is unknown.', why:'What information is missing? The cause. Uncertainty calls for explore.'},
+  {k:'u', t:'When you arrived, nobody could say for certain what was causing the drift.', why:'What information is missing? The cause. Uncertainty calls for explore.'},
   {k:'c', t:'The fix touches the line, maintenance, Quality and the 06:00 order.', why:'What is interconnected? Several functions and a customer commitment. Complexity calls for simplify.'},
   {k:'a', t:'WI-0412 says nothing about in-spec parts trending the wrong way.', why:'What can be read more than one way? The instruction is silent on this case. Ambiguity calls for test.'}
 ];
@@ -195,6 +195,7 @@ function advance(dm){
     S.anxiety = clamp(S.anxiety + a * h, 0, 100);
     S.anxPeak = Math.max(S.anxPeak, S.anxiety);
     if(S.anxiety >= 85 && !S.flags.argue){ S.flags.argue = 1; log('The team started arguing on the floor.', true); feed('Voices are rising at line 3. The team is arguing.', true, {label:'Go to them', fn:function(){ open('argue'); }}); }
+    if(S.promise && !S.update && S.t >= S.promise - 3 && S.t <= S.promise && !S.flags.due){ S.flags.due = 1; feed('Your update to the team is due at ' + hhmm(S.promise) + '.', false, {label:'Give the update', fn:function(){ open('update'); }}); }
     if(S.promise && !S.update && S.t > S.promise + 1 && !S.flags.promise){ S.flags.promise = 1; feed('Keisha: It is past ' + hhmm(S.promise) + '. You said you would be back with us.', true, {label:'Update the team', fn:function(){ open('update'); }}); log('Missed the update time you promised.', true); }
     if(!NOEV && S.t >= 22*60 + 20 && !S.huddle && !S.flags.nudge){ S.flags.nudge = 1; S.anxiety = clamp(S.anxiety + 5, 0, 100); log('Ten minutes in, the team had not heard from you.', true); feed('Keisha: Nobody has told us anything. Do we keep running?', true, {label:'Huddle now', fn:function(){ open('huddle'); }}); }
     if(!NOEV && S.t >= 22*60 + 30 && !S.flags.amara){ S.flags.amara = 1; S.queue.push('amara'); }
@@ -213,7 +214,7 @@ function makePart(){
 function sample(){
   var v = S.mean + gauss() * 0.0025;
   S.samples.push({t:S.t, v:v});
-  if(v > UCL && !S.flags.ucl){ S.flags.ucl = 1; feed('The sample average is over the upper control limit: ' + v.toFixed(3) + ' mm.', true); log('Sample average over the control limit.'); }
+  if(+v.toFixed(3) > UCL && !S.flags.ucl){ S.flags.ucl = 1; feed('The sample average is over the upper control limit: ' + v.toFixed(3) + ' mm.', true); log('Sample average over the control limit.'); }
   if(v > USL - 0.012 && !S.flags.near){ S.flags.near = 1; feed('Average ' + v.toFixed(3) + ' mm. Single parts will start landing over 12.10.', true); }
   if(S.reverted && S.approved){
     S.inControl = v < UCL ? S.inControl + 1 : 0;
@@ -279,7 +280,7 @@ function scores(){
   n.st = !S.huddle ? 'You never huddled the team, so their nerves set the pace.' : S.huddle.good < 5 ? 'Your huddle landed ' + S.huddle.good + ' of 5 parts.' + (S.update ? ' Your update landed ' + S.update.good + ' of 5.' : ' The update you owed never came.') : !S.update ? 'A complete huddle, but the update you owed never came.' : S.update.good < 5 ? 'A complete huddle. Your update landed ' + S.update.good + ' of 5 parts.' : 'A complete huddle and a complete update.';
   if(S.promise) n.st += S.kept ? ' You kept the time you promised.' : ' You did not keep the time you promised.';
   if(S.amara) n.st += S.amara.skipped ? ' The production manager got no status.' : ' Your status to the production manager covered ' + S.amara.good + ' of 3 points.';
-  n.ex = (S.diag ? 'Diagnosis ' + S.diag.right + ' of 4. ' : 'You never named the conditions. ') + found + ' of 9 notes found' + (S.sort ? ', ' + S.sort.right + ' sorted correctly.' : ', never sorted.');
+  n.ex = (S.diag ? 'Diagnosis ' + S.diag.right + ' of 4. ' : 'You never named the conditions. ') + found + ' of 9 notes found' + (S.sort ? '. You sorted ' + S.sort.n + ' of them, ' + S.sort.right + ' correctly' + (S.sort.n < found ? ', and never sorted the ' + (found - S.sort.n) + ' you found later.' : '.') : ', never sorted.');
   n.si = !S.call ? 'You never called Quality, so the decision stayed tangled.' : S.approved ? 'One clear decision and the key fact. Priya could say yes.' : !S.call.c2 && S.call.dec ? 'A clear ask, but without the fact from the event log Priya could not approve a fix.' : 'Your call did not give Priya one clear decision.';
   if(S.call && (S.call.proc !== 'q' || S.call.ppl !== 'me')) n.si += ' The split of who decides what was off.';
   if(S.marcusPush) n.si += ' Pulling maintenance off line 7 was not your call.';
@@ -305,7 +306,7 @@ function goals(){
       {t:'Test: approved change, five averages', s:S.checked && !S.violation ? 'done' : S.reverted ? 'part' : 'open', d:S.reverted && !S.checked && S.approved ? S.inControl + ' of 5' : ''}]},
     {g:'Tell', l:[
       {t:'Give the team all five parts', s:b5 === 5 ? 'done' : (S.huddle || S.update) ? 'part' : 'open', d:(S.huddle || S.update) ? b5 + ' of 5' : ''},
-      {t:'Keep the update time you promise', s:S.kept ? 'done' : S.flags.promise && !S.update ? 'late' : S.update && S.promise ? 'part' : 'open', d:S.kept ? '' : S.promise ? 'by ' + hhmm(S.promise) : ''}]},
+      {t:'Keep the update time you promise', s:S.kept ? 'done' : S.promise && (S.update || S.flags.promise) ? 'late' : 'open', d:S.kept ? '' : S.promise ? (S.update || S.flags.promise ? 'was due ' : 'due ') + hhmm(S.promise) : 'set it in your huddle'}]},
     {g:'Protect', l:[
       {t:'Nothing out of spec in the bin', s:S.escaped && S.found ? 'lost' : 'hold', d:''},
       {t:'No change without approval', s:S.violation ? 'lost' : 'hold', d:''}]}
@@ -323,14 +324,25 @@ function renderGoals(){
   if(html !== lastGoals){
     lastGoals = html; $('#goalsList').innerHTML = html;
     var all = 0, done = 0; g.forEach(function(grp){ grp.l.forEach(function(i){ all++; if(i.s === 'done' || i.s === 'hold') done++; }); });
+    var nx = null; g.forEach(function(grp){ grp.l.forEach(function(i){ if(!nx && (i.s === 'open' || i.s === 'late' || i.s === 'part')) nx = i; }); });
     $('#goalsN').textContent = done + ' of ' + all + ' on track';
+    $('#goalsNext').textContent = nx ? 'Next: ' + nx.t.charAt(0).toLowerCase() + nx.t.slice(1) : 'All goals on track';
   }
 }
 
 // ---------- HUD ----------
-var lastSampleN = -1, lastMood = '', lastScore = null, bumpT = 0;
+var lastSampleN = -1, lastMood = '', lastScore = null, bumpT = 0, lastDue = '';
+// the one deadline that matters right now, shown in the docked feed so it is always on screen
+function nextDue(){
+  if(!S.started && !FAST) return 'The clock starts with your first move';
+  if(!S.huddle) return S.t <= 22*60 + 25 ? 'Huddle by 22:25' : 'Huddle overdue';
+  if(S.promise && !S.update) return S.t <= S.promise + 1 ? 'Update due ' + hhmm(S.promise) : 'Update overdue';
+  return 'Shift ends 23:00';
+}
 function render(){
   $('#clock').textContent = hhmm(S.t);
+  var due = hhmm(S.t) + ' \u00b7 ' + nextDue();
+  if(due !== lastDue){ lastDue = due; var fd = $('#feedDue'); fd.textContent = due; fd.classList.toggle('late', /overdue/.test(due)); fitFeed(); }
   $('#shiftFill').style.width = ((S.t - START) / (END - START) * 100).toFixed(2) + '%';
   var mk = $('#shiftMark');
   if(S.promise && !S.update){ mk.hidden = false; mk.style.left = ((S.promise - START) / (END - START) * 100).toFixed(2) + '%'; } else mk.hidden = true;
@@ -432,7 +444,7 @@ function say(who, text, key){
 }
 function setup(txt){ return '<p class="setup">' + esc(txt) + '</p>'; }
 function pic(name, alt){ return '<div class="dmedia"><img src="assets/img/' + name + '.webp" alt="' + esc(alt || '') + '" width="1600" height="900"></div>'; }
-function btns(list){ return '<div class="btn-row">' + list.map(function(b){ return '<button type="button" class="btn' + (b.cls ? ' ' + b.cls : '') + '" data-act="' + b.act + '"' + (b.auto ? ' data-autofocus' : '') + '>' + esc(b.label) + '</button>'; }).join('') + '</div>'; }
+function btns(list, row){ return '<div class="btn-row' + (row ? ' ' + row : '') + '">' + list.map(function(b){ return '<button type="button" class="btn' + (b.cls ? ' ' + b.cls : '') + '" data-act="' + b.act + '"' + (b.auto ? ' data-autofocus' : '') + '>' + esc(b.label) + '</button>'; }).join('') + '</div>'; }
 function wire(map){ $$('[data-act]', body).forEach(function(b){ b.addEventListener('click', function(){ var fn = map[b.getAttribute('data-act')]; if(fn) fn(b); }); }); }
 function seg(name, legend, opts, prev){
   return '<fieldset class="segset"><legend>' + esc(legend) + '</legend><div class="seg">' + opts.map(function(o){
@@ -440,15 +452,15 @@ function seg(name, legend, opts, prev){
   }).join('') + '</div></fieldset>';
 }
 function picked(name){ var r = body.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
-function back(extra){ return btns((extra || []).concat([{act:'close', label:'Back to the line', auto:!extra}])); }
+function back(extra, top){ return btns((extra || []).map(function(b){ return top ? {act:b.act, label:b.label, cls:b.cls} : b; }).concat([{act:'close', label:'Back to the line', auto:!extra && !top}])); }
 
 // ---------- the five-part message ----------
 var PARTS = [
   {l:'What we know', hint:'Only what people can see or check.', stem:'Here is what we know: '},
   {l:'What we don’t know yet', hint:'Say it plainly. Do not present a guess as a fact.', stem:'What we don’t know yet: '},
-  {l:'What comes first', hint:'If you cannot have everything tonight, what wins?', stem:'Our priority: '},
+  {l:'What comes first', hint:'If the order and quality pull apart tonight, which one wins?', stem:'Our priority: '},
   {l:'What happens next', hint:'One or two actions people can start now.', stem:'Next, '},
-  {l:'When you’ll hear from me', hint:'A clock time, such as 22:40. “Soon” does not count.', stem:'I’ll update you at '}
+  {l:'When you’ll hear from me', hint:'A clock time in numbers. “Soon” does not count.', stem:'I’ll update you at '}
 ];
 var PANIC = /(disaster|catastroph|lose (the|this|our) customer|we.?re (dead|done|screwed|finished)|panic|all (bad|scrap)|everything is (bad|ruined)|we are in trouble)/i;
 var SHRUG = /(no big deal|nothing to worry|don.?t worry|it.?s fine|all fine|just a wobble|ignore it|not a problem|no problem|nothing new)/i;
@@ -458,19 +470,23 @@ var OBS = /(spec|trend|climb|drift|ris(e|en|ing)|rose|creep|average|reading|char
 var DOUBT = /(don.?t know|do not know|not sure|unsure|unknown|unclear|not yet|\byet\b|still|cause|\bwhy\b|whether|\bif\b|might|\bmay\b|could|maybe|possib|theor|question|find out|checking|no idea)/i;
 var PRIO = /(safe|quality|in spec|out of spec|\bspec\b|good parts?|bad parts?|protect|nothing (bad )?(goes|leaves|ships|gets)|no (bad )?parts?)/i;
 var GRAB = /(whatever it takes|no matter what|at all costs?|at any cost|just keep (it |the line |the machine )?running|(order|shipment|schedule|output|numbers?|target) (comes?|is|goes) first|hit the (order|number|target))/i;
-var ACT = /(measur|check|inspect|every part|each part|call|quality|priya|hold|tote|stop|log|maintenance|marcus|sample|sort|keep running|watch|chart|tag|quarantine|record)/i;
+var ACT = /(measur|check|inspect|every part|each part|call|quality|priya|hold|tote|stop|log|maintenance|marcus|sample|sort|watch|chart|tag|quarantine|record)/i;
 var EVERY = /(every|each|all( the)?|100 ?%)\s*(single\s*)?(part|piece|frame|one)|100 ?% ?(inspect|check|measur)/i;
 var NUMW = {five:5, ten:10, fifteen:15, twenty:20, thirty:30};
 function wc(s){ return (s.match(/\S+/g) || []).length; }
 function parseTime(txt, now){
-  var m = txt.match(/\b([01]?\d|2[0-3])\s?[:.h]\s?([0-5]\d)\b/) || txt.match(/\b(2[23])([0-5]\d)\b/);
-  if(m){ var t = (+m[1]) * 60 + (+m[2]); if(t < 12*60) t += 12*60; return t; }
-  m = txt.match(/\b(\d{1,2})\s*(min|minute)/i); if(m) return now + (+m[1]);
-  m = txt.match(/\b(five|ten|fifteen|twenty|thirty)\s*(min|minute)/i); if(m) return now + NUMW[m[1].toLowerCase()];
-  if(/half (an |the )?hour/i.test(txt)) return now + 30;
-  if(/quarter (of an |of the )?hour/i.test(txt)) return now + 15;
-  return null;
+  // every time in the text is a candidate; the answer is the last one still ahead of the clock
+  var c = [], m, re = /\b([01]?\d|2[0-3])\s?[:.h]([0-5]\d)\b|\b(2[23])([0-5]\d)\b/g;
+  while((m = re.exec(txt))){ var t = m[1] !== undefined ? (+m[1]) * 60 + (+m[2]) : (+m[3]) * 60 + (+m[4]); if(t < 12*60) t += 12*60; c.push(t); }
+  m = txt.match(/\b(\d{1,2})\s*(min|minute)/i); if(m) c.push(now + (+m[1]));
+  m = txt.match(/\b(five|ten|fifteen|twenty|thirty)\s*(min|minute)/i); if(m) c.push(now + NUMW[m[1].toLowerCase()]);
+  if(/half (an |the )?hour/i.test(txt)) c.push(now + 30);
+  if(/quarter (of an |of the )?hour/i.test(txt)) c.push(now + 15);
+  if(!c.length) return null;
+  var ahead = c.filter(function(t){ return t > now; });
+  return ahead.length ? ahead[ahead.length - 1] : c[c.length - 1];
 }
+function soonTime(now){ return hhmm(Math.min(END - 5, Math.ceil((now + 12) / 5) * 5)); }
 function core(i, v){ var s = PARTS[i].stem.trim().toLowerCase(); return v.toLowerCase().indexOf(s) === 0 ? v.slice(s.length).trim() : v; }
 // Each part is judged on its own. The rules are the hints the learner saw while writing.
 function judge(texts, now){
@@ -487,39 +503,45 @@ function judge(texts, now){
     if(i === 1){
       if(SURE.test(soft)) return {ok:false, code:'sure', why:'This sounds certain. Nobody has checked the cause yet.'};
       if(!DOUBT.test(soft)) return {ok:false, code:CLAIM.test(soft) ? 'sure' : 'thin', why:CLAIM.test(soft) ? 'This states a cause as a fact. Say it is not known yet.' : 'Say plainly what is not known yet, such as the cause.'};
+      if(n < 3 && !/(cause|why)/i.test(v)) return {ok:false, code:'thin', why:'Say what it is you do not know yet, such as the cause.'};
       return {ok:true, why:'Honest about what is not known.'};
     }
     if(i === 2){
       if(GRAB.test(v)) return {ok:false, code:'grab', why:'This tells people to cut corners to make the number.'};
-      if(!PRIO.test(v)) return {ok:false, code:'thin', why:'Name what wins tonight: safety and quality.'};
+      if(n < 2 || !PRIO.test(v)) return {ok:false, code:'thin', why:'Name what wins tonight. Safety and quality come before the order.'};
       return {ok:true, why:'A clear priority people can use to decide.'};
     }
     if(i === 3){
-      if(n < 2 || !ACT.test(v)) return {ok:false, code:'thin', why:'Give people something to do now: measure, hold, who calls Quality.'};
+      if(n < 3 || !ACT.test(v)) return {ok:false, code:'thin', why:'Give people something to do now: measure, hold, who calls Quality.'};
       return {ok:true, why:'People know what to do next.'};
     }
     var t = parseTime(v, now);
-    if(t === null) return {ok:false, code:'thin', why:'Name a clock time. “Soon” gives people nothing to hold on to.'};
+    if(t === null) return {ok:false, code:'thin', why:'Write the time in numbers, such as ' + soonTime(now) + '. “Soon” gives people nothing to hold on to.'};
     if(t <= now) return {ok:false, code:'thin', why:'That time has already passed.'};
     if(t > END) return {ok:false, code:'thin', why:'That is after the shift ends at 23:00.'};
-    return {ok:true, time:t, why:'A real time: ' + hhmm(t) + '. Now keep it.'};
+    return {ok:true, time:t, why:'A real time: ' + hhmm(t) + '.'};
   });
 }
 function builder(id){
   return '<div class="mb" id="' + id + '">' + PARTS.map(function(p, i){
     return '<div class="mb-row"><label for="' + id + '-' + i + '"><span class="mb-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(p.l) + '</label>' +
-      '<p class="mb-hint" id="' + id + '-h' + i + '">' + esc(p.hint) + '</p>' +
+      '<p class="mb-hint" id="' + id + '-h' + i + '">' + esc(p.hint) + (i === 4 ? ' For example ' + soonTime(S.t) + '.' : '') + '</p>' +
       '<textarea id="' + id + '-' + i + '" rows="2" maxlength="220" aria-describedby="' + id + '-h' + i + '" autocomplete="off" autocapitalize="sentences"></textarea>' +
       '<button type="button" class="mb-stem" data-stem="' + i + '">Start it for me</button></div>';
   }).join('') + '<p class="mb-count" id="' + id + '-n" role="status">0 of 5 written</p></div>';
 }
 function wireBuilder(id){
   var areas = $$('#' + id + ' textarea', body), last = -1;
-  function upd(){ var n = areas.filter(function(a){ return a.value.trim().length > 0; }).length; if(n !== last){ last = n; $('#' + id + '-n').textContent = n + ' of 5 written'; } }
+  function upd(){ var n = areas.filter(function(a, i){ return core(i, a.value.trim()).length > 0; }).length; if(n !== last){ last = n; $('#' + id + '-n').textContent = n + ' of 5 written'; } }
   areas.forEach(function(a){ a.addEventListener('input', upd); });
   $$('#' + id + ' .mb-stem', body).forEach(function(b){ b.addEventListener('click', function(){
     var i = +b.getAttribute('data-stem'), a = areas[i]; if(!a.value.trim()) a.value = PARTS[i].stem; a.focus(); a.setSelectionRange(a.value.length, a.value.length); upd();
   }); });
+}
+function notesBox(){
+  var ids = Object.keys(S.cards);
+  if(!ids.length) return '<p class="recall">You have no notes yet. You can still speak, but you will have little to go on.</p>';
+  return '<details class="mynotes"><summary>Your notes (' + ids.length + ')</summary><ul>' + ids.map(function(id){ return '<li>' + esc(CARDS[id].t) + ' <small>(' + esc(CARDS[id].src) + ')</small></li>'; }).join('') + '</ul></details>';
 }
 function readBuilder(id){ return $$('#' + id + ' textarea', body).map(function(a){ return a.value.replace(/\s+/g, ' ').trim(); }); }
 function partList(res, texts){
@@ -565,14 +587,14 @@ var VIEWS = {
   },
   keisha: function(){
     if(S.seen.keisha){
-      var l = !S.inspect ? 'Still one part an hour, like the WI says. Is that enough tonight?' : 'Measuring every part. ' + S.caught + ' in the hold tote so far.';
+      var l = !S.inspect ? 'Still one part an hour, like the work instruction says. Is that enough tonight?' : 'Measuring every part. ' + S.caught + ' in the hold tote so far.';
       show('<h2>Back with Keisha.</h2>' + say('keisha', l) + back()); wire({close:closeDlg}); return;
     }
     var c = once('keisha', 1); cost(c, 'Talked to Keisha.');
     show('<h2>Keisha wants an answer.</h2>' + setup('Keisha catches you before you can ask her anything.') +
       say('keisha', 'Do we keep running? I have a bin full of parts and I do not know if they are good.', 'keisha-1') +
       gain(['c7']) + '<div id="fu"></div>' + btns([{act:'ask', label:'Ask: what have you measured?'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
-    wire({ask:function(b){ b.remove(); $('#fu').innerHTML = say('keisha', 'One part an hour, like the WI says. The last one read 12.06. That is still in, right?', 'keisha-2'); speak('keisha-2'); }, close:closeDlg});
+    wire({ask:function(b){ b.remove(); $('#fu').innerHTML = say('keisha', 'One part an hour, like the work instruction says. The last one read 12.06. That is still in, right?', 'keisha-2'); speak('keisha-2'); }, close:closeDlg});
   },
   hmi: function(){
     var c = once('hmi', 1); cost(c, c ? 'Read the machine screen and event log.' : '');
@@ -600,21 +622,21 @@ var VIEWS = {
   radio: function(){
     var c = once('radio', 1); cost(c, c ? 'Radioed maintenance.' : '');
     S.radioed = true;
-    var more = CAUSE === 'heater' && S.cards.c2 ? [{act:'tell', label:'Tell him zone 2 reads 311 °C'}] : [];
+    var more = CAUSE === 'heater' && S.cards.c2 && !S.reverted ? [{act:'tell', label:'Tell him zone 2 reads ' + stat().z2}] : [];
     show('<h2>Maintenance on the radio.</h2>' + say('marcus', 'Still on line 7, and it is down hard. Forty-five minutes, maybe more. It is probably the heater bands again.', 'marcus-1') +
       gain(['c8']) + '<div id="fu"></div>' + btns(more.concat([{act:'ok', label:'Thanks. Call me when you are free.', auto:1}, {act:'push', label:'Leave line 7 and come now.', cls:'btn-ghost'}])));
     wire({ok:function(){ log('Asked maintenance to call when free.'); closeDlg(); },
-      tell:function(b){ b.remove(); $('#fu').innerHTML = say('marcus', 'Then it is the band or its relay. I cannot leave line 7. Ask Quality for a deviation and run it on manual until I get there.'); },
+      tell:function(b){ b.remove(); $('#fu').innerHTML = say('marcus', 'Then it is the heater band or its relay. I cannot leave line 7. Ask Quality to approve running zone 2 on manual control until I get there.'); },
       push:function(b){ if(!S.marcusPush){ S.marcusPush = true; log('Told maintenance to drop line 7. Not your call.', true); } b.remove(); $('#fu').innerHTML = '<div class="warnbox">' + say('marcus', 'That is not my call or yours. Line 7 has its own order. Take it to the production manager.', 'marcus-2') + '</div>'; speak('marcus-2'); }});
   },
   huddle: function(){
     if(S.huddle){ show('<h2>You already huddled.</h2><p>The team heard from you at ' + hhmm(S.huddleAt) + '. Use a team update to tell them what changed.</p>' + back([{act:'upd', label:'Give an update', auto:1}])); wire({close:closeDlg, upd:function(){ open('update'); }}); return; }
-    show('<h2>Call a quick huddle.</h2><p><span class="rtag">Tell</span> Rising nerves make people grab at fixes. Give them five things, in your own words. It is ' + hhmm(S.t) + ' now.</p>' +
-      builder('hb') + '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Say it to the team (3 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}]));
+    show('<h2>Call a quick huddle.</h2><p><span class="rtag">Tell</span> Rising nerves make people grab at fixes. Give them five things, in your own words. It is ' + hhmm(S.t) + ' now.</p>' + notesBox() +
+      builder('hb') + '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Say it to the team (3 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}], 'stick'));
     wireBuilder('hb');
     wire({close:closeDlg, go:function(){
       var tx = readBuilder('hb');
-      if(tx.filter(function(x){ return x; }).length < 2){ $('#err').innerHTML = '<p class="err" role="alert">Write at least two of the five parts before you speak.</p>'; return; }
+      if(tx.filter(function(x, i){ return core(i, x); }).length < 2){ $('#err').innerHTML = '<p class="err" role="alert">Write at least two of the five parts before you speak.</p>'; return; }
       var res = judge(tx, S.t), good = res.filter(function(r){ return r.ok; }).length;
       S.huddle = {good:good, res:res, text:tx}; S.huddleAt = S.t;
       if(res[4].ok) S.promise = res[4].time;
@@ -625,7 +647,7 @@ var VIEWS = {
       syncControls();
       var r = reaction(res), head = good === 5 ? 'The team settles.' : good >= 3 ? 'Most of it landed.' : 'The huddle splinters.';
       show('<h2>' + head + '</h2>' + (good === 5 ? say('dana', 'Okay. We measure every part, and Quality makes the call on any change.', 'dana-ok') : say(r[0], r[1])) +
-        partList(res, tx) + (every ? '<p>You said every part gets measured, so Keisha has started.</p>' : '') + (S.promise ? '<p>You owe the team an update by ' + hhmm(S.promise) + '. It is marked on the shift bar.</p>' : '') + back());
+        partList(res, tx) + (every ? '<p>You said every part gets measured, so Keisha has started.</p>' : '') + (S.promise ? '<p>You owe the team an update by ' + hhmm(S.promise) + '. The bar at the bottom of the screen shows it, and you get a reminder three minutes before.</p>' : '') + back(null, true));
       wire({close:closeDlg});
     }});
   },
@@ -633,11 +655,11 @@ var VIEWS = {
     var prev = S.update || S.huddle, miss = prev ? prev.res.map(function(r, i){ return r.ok ? '' : PARTS[i].l.toLowerCase(); }).filter(Boolean) : [];
     show('<h2>Give the team an update.</h2><p><span class="rtag">Tell</span> The same five parts, with what has changed since you last spoke. It is ' + hhmm(S.t) + ' now.' + (S.promise && !S.update ? ' You promised an update by ' + hhmm(S.promise) + '.' : '') + '</p>' +
       (prev ? '<p class="recall">Last time ' + prev.good + ' of 5 landed' + (miss.length ? '. Missed: ' + esc(miss.join(', ')) + '.' : '.') + '</p>' : '') +
-      builder('ub') + '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Give the update (2 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}]));
+      notesBox() + builder('ub') + '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Give the update (2 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}], 'stick'));
     wireBuilder('ub');
     wire({close:closeDlg, go:function(){
       var tx = readBuilder('ub');
-      if(tx.filter(function(x){ return x; }).length < 2){ $('#err').innerHTML = '<p class="err" role="alert">Write at least two of the five parts before you speak.</p>'; return; }
+      if(tx.filter(function(x, i){ return core(i, x); }).length < 2){ $('#err').innerHTML = '<p class="err" role="alert">Write at least two of the five parts before you speak.</p>'; return; }
       var res = judge(tx, S.t), good = res.filter(function(r){ return r.ok; }).length;
       if(S.promise && !S.update && S.t <= S.promise + 1) S.kept = true;
       if(!S.update || good >= S.update.good){ S.update = {good:good, res:res, text:tx}; }
@@ -647,7 +669,7 @@ var VIEWS = {
       syncControls();
       var r = reaction(res);
       show('<h2>' + (good === 5 ? 'They know where they stand.' : 'Some of it landed.') + '</h2>' +
-        (good === 5 ? say('keisha', 'Got it. I know the rule now, and I know when I hear from you next.', 'keisha-ok') : say(r[0], r[1])) + partList(res, tx) + back());
+        (good === 5 ? say('keisha', 'Got it. I know the rule now, and I know when I hear from you next.', 'keisha-ok') : say(r[0], r[1])) + partList(res, tx) + back(null, true));
       wire({close:closeDlg});
     }});
   },
@@ -655,7 +677,7 @@ var VIEWS = {
     cost(0, 'The production manager called for a status.');
     show('<h2>The production manager calls.</h2>' + say('amara', 'I hear line 3 is acting up. Is the 06:00 order safe? I need a status I can pass on.', 'amara-1') +
       '<p><span class="rtag">Tell</span> Give her a short status: what you know, what you do not know yet, and when she hears from you next.</p>' +
-      '<label class="lbl2" for="am">Your status to Amara</label><textarea id="am" rows="3" maxlength="300" autocomplete="off"></textarea>' +
+      notesBox() + '<label class="lbl2" for="am">Your status to Amara</label><textarea id="am" rows="3" maxlength="300" autocomplete="off"></textarea>' +
       '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Send the status (1 min)'}, {act:'skip', label:'I will call you back', cls:'btn-ghost'}]),
       function(){ if(!S.amara){ S.amara = {good:0, skipped:true}; log('Left the production manager without a status.', true); feed('Amara: I will wait. Do not leave me guessing for long.', true); } });
     wire({skip:closeDlg, go:function(){
@@ -669,8 +691,8 @@ var VIEWS = {
       if(over) S.log[S.log.length - 1].neg = true;
       var reply = over ? 'Good. I will tell the customer it ships on time.' : good === 3 ? 'That is what I need. Call me at ' + hhmm(tm) + '.' : !when ? 'And when will you know more?' : !unk ? 'So is it safe or not?' : 'I need something concrete I can pass on.';
       show('<h2>' + (good === 3 ? 'She can work with that.' : over ? 'You promised more than you know.' : 'She needs more.') + '</h2>' + say('amara', reply) +
-        '<ol class="mb-res">' + [['A fact she can pass on', fact, 'Something you can see or have measured.'], ['What is not known yet', unk, over ? 'You said the order is safe before anyone has checked.' : 'She needs to know what is still open.'], ['When she hears next', when, 'A clock time, or a number of minutes.']].map(function(r){
-          return '<li class="' + (r[1] ? 'ok' : 'no') + '"><span class="mb-st">' + (r[1] ? 'Landed' : 'Missed') + '</span><b>' + r[0] + '</b><p>' + r[2] + '</p></li>'; }).join('') + '</ol>' + back());
+        '<ol class="mb-res">' + [['A fact she can pass on', fact, 'Something you can see or have measured.'], ['What is not known yet', unk, over ? 'You said the order is safe before anyone has checked.' : 'She needs to know what is still open.'], ['When she hears next', when, when ? 'You said ' + hhmm(tm) + '.' : 'A clock time in numbers, such as ' + soonTime(S.t) + ', or a number of minutes.']].map(function(r){
+          return '<li class="' + (r[1] ? 'ok' : 'no') + '"><span class="mb-st">' + (r[1] ? 'Landed' : 'Missed') + '</span><b>' + r[0] + '</b><p>' + r[2] + '</p></li>'; }).join('') + '</ol>' + back(null, true));
       wire({close:closeDlg});
     }});
   },
@@ -723,20 +745,22 @@ var VIEWS = {
   },
   call: function(){
     var ids = Object.keys(S.cards);
-    var ev = ids.length ? ids.map(function(id){ return '<label class="choice"><input type="checkbox" name="ev" value="' + id + '"><span>' + esc(CARDS[id].t) + '</span></label>'; }).join('') : '<p>You have no notes yet. You can still call.</p>';
+    var last = S.lastAsk || {text:'', sel:[], proc:'', ppl:''};
+    var ev = ids.length ? ids.map(function(id){ return '<label class="choice"><input type="checkbox" name="ev" value="' + id + '"' + (last.sel.indexOf(id) > -1 ? ' checked' : '') + '><span>' + esc(CARDS[id].t) + '</span></label>'; }).join('') : '<p>You have no notes yet. You can still call.</p>';
     var WHO = [['me', 'Me'], ['q', 'Quality'], ['m', 'Maintenance']];
     show('<h2>Call Quality on x4410.</h2>' + say('priya', 'Quality, Priya. I have four lines tonight, so give me the short version.', 'priya-1') +
       '<p><span class="rtag">Simplify</span> Give her one decision, up to three notes behind it, and who decides what.</p>' +
-      '<label class="lbl2" for="ask">The one decision you need from her</label><p class="mb-hint" id="askH">Ask a question she can answer with yes, no or a choice.</p><textarea id="ask" rows="2" maxlength="240" aria-describedby="askH" autocomplete="off"></textarea>' +
+      '<label class="lbl2" for="ask">The one decision you need from her</label><p class="mb-hint" id="askH">Ask a question she can answer with yes, no or a choice.</p><textarea id="ask" rows="2" maxlength="240" aria-describedby="askH" autocomplete="off">' + esc(last.text) + '</textarea>' +
       '<fieldset><legend>Notes you give her (up to three) <span id="evN" role="status"></span></legend>' + ev + '</fieldset>' +
-      seg('own1', 'Who decides on machine settings and material?', WHO) + seg('own2', 'Who decides on people and the schedule?', WHO) +
-      '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Make the call (4 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}]));
+      seg('own1', 'Who decides on machine settings and material?', WHO, last.proc) + seg('own2', 'Who decides on people and the schedule?', WHO, last.ppl) +
+      '<p class="fine">What you type stays in this window. It is not saved or sent anywhere.</p><div id="err"></div>' + btns([{act:'go', label:'Make the call (4 min)'}, {act:'close', label:'Not yet', cls:'btn-ghost'}], 'stick'));
     var boxes = $$('input[name="ev"]', body);
-    boxes.forEach(function(b){ b.addEventListener('change', function(){
+    var cap = function(){
       var n = boxes.filter(function(x){ return x.checked; }).length;
       boxes.forEach(function(x){ x.disabled = n >= 3 && !x.checked; });
       $('#evN').textContent = n ? '(' + n + ' chosen)' : '';
-    }); });
+    };
+    boxes.forEach(function(b){ b.addEventListener('change', cap); }); cap();
     wire({close:closeDlg, go:function(){
       var v = $('#ask').value.replace(/\s+/g, ' ').trim(), proc = picked('own1'), ppl = picked('own2');
       if(wc(v) < 3 || !proc || !ppl){ $('#err').innerHTML = '<p class="err" role="alert">Write the decision you need, and choose who decides each thing.</p>'; return; }
@@ -746,7 +770,7 @@ var VIEWS = {
       var tell = /(we.?re going to ship|we are going to ship|going to ship|just letting you know|\bfyi\b|heads up|we will ship)/i.test(v);
       var dec = !vague && !tell && /(\?|can (we|i|you)|could (we|i|you)|may (we|i)|do we|should (we|i)|ok to|okay to|approv|permission|sign off|your (call|decision)|decide|decision|which)/i.test(v);
       var opt = /(keep running|stop|roll ?back|pressure|set ?point|zone|heater|temperature|lot|resin|swap|quarantine|pull|measure|hold|deviation|manual)/i.test(v);
-      S.calls++;
+      S.calls++; S.lastAsk = {text:v, sel:sel, proc:proc, ppl:ppl};
       var sc = (dec ? 6 : 0) + (dec && opt ? 2 : 0) + (hasC2 ? 4 : 0) + (sel.length && !assum ? 2 : 0) + (proc === 'q' ? 3 : 0) + (ppl === 'me' ? 3 : 0);
       if(!S.call || sc > S.call.score) S.call = {score:sc, dec:dec, c2:hasC2, assum:assum, n:sel.length, proc:proc, ppl:ppl, text:v};
       var reply, bad = false;
@@ -761,8 +785,16 @@ var VIEWS = {
       if(S.approved && S.line === 'stop') reply += ' You can restart once the change is made.';
       syncControls();
       show('<h2>' + (S.approved ? 'Priya says yes.' : 'Priya needs more.') + '</h2>' + (bad ? '<div class="warnbox">' : '') + say('priya', reply) + (bad ? '</div>' : '') +
-        (S.approved ? '<p>You have Quality’s approval. The change is on your moves panel.</p>' : '') + back(S.approved && !S.reverted ? [{act:'fix', label:C.fix.btn, auto:1}] : null));
-      wire({close:closeDlg, fix:function(){ open('fix'); }});
+        '<ol class="mb-res">' + [
+          ['One decision she can answer', dec, dec ? 'A clear question she could answer.' : tell ? 'You told her what you would do. Ask her to decide.' : 'Ask a question she can answer with yes, no or a choice, such as “Can we…?”'],
+          ['The fact that shows what changed', hasC2, hasC2 ? 'The event log gave her what she needed.' : S.cards.c2 ? 'It is in your notes, from the machine event log. Include it next time.' : 'You do not have it yet. Read the machine screen and its event log, then call back.'],
+          ['Facts, not theories', sel.length > 0 && !assum, !sel.length ? 'You gave her no notes to go on.' : assum ? 'One of your notes was an assumption nobody has checked.' : 'Every note was a fact or an open question.'],
+          ['Who decides what', proc === 'q' && ppl === 'me', 'Settings and material are Quality’s call. People and the schedule are yours.']
+        ].map(function(r){ return '<li class="' + (r[1] ? 'ok' : 'no') + '"><span class="mb-st">' + (r[1] ? 'Landed' : 'Missed') + '</span><b>' + r[0] + '</b><p>' + r[2] + '</p></li>'; }).join('') + '</ol>' +
+        (S.approved ? '<p>You have Quality’s approval. The change is on your moves panel.</p>' : '') +
+        (!S.inspect ? '<p>Measuring every part is still off. Priya expects it on.</p>' : '') +
+        back((S.approved && !S.reverted ? [{act:'fix', label:C.fix.btn}] : []).concat(!S.approved && !S.cards.c2 ? [{act:'hmi', label:'Read the machine screen'}] : []).concat(!S.approved ? [{act:'again', label:'Call again'}] : []).concat(!S.inspect ? [{act:'insp', label:'Start measuring every part (1 min)'}] : []), true));
+      wire({close:closeDlg, fix:function(){ open('fix'); }, hmi:function(){ open('hmi'); }, again:function(){ open('call'); }, insp:function(b){ b.remove(); setInspect(true); }});
     }});
   },
   fix: function(){
@@ -798,13 +830,15 @@ var VIEWS = {
     wire({close:closeDlg, go:function(){ S.line = 'stop'; S.stopAt = S.stopAt || S.t; S.anxiety = clamp(S.anxiety - 10, 0, 100); log('Stopped line 3.'); syncControls(); feed('Dana: Line 3 is stopped. Restarting needs Quality’s OK.'); closeDlg(); }});
   },
   end: function(){
-    show('<h2>End the shift here?</h2><p>It is ' + hhmm(S.t) + '. You will hand off to first shift and go to the debrief.</p>' + btns([{act:'go', label:'End the shift', auto:1}, {act:'close', label:'Keep going', cls:'btn-ghost'}]));
+    show('<h2>End the shift here?</h2><p>It is ' + hhmm(S.t) + '. You will hand off to the next shift and go to the debrief.</p>' + btns([{act:'go', label:'End the shift', auto:1}, {act:'close', label:'Keep going', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){ S.pendingEnd = true; S.pendingWhy = 'chose'; closeDlg(); }});
   },
   help: function(){
-    show('<h2>How this works.</h2><p>You lead second shift. The clock pauses while a window is open, and each move costs the time on its button. The shift ends at 23:00 or when you end it. The cause of the drift is different from run to run.</p>' +
+    show('<h2>How this works.</h2><p>You lead second shift. The clock starts with your first move. On the line, one shift minute takes about ten seconds. The clock pauses while a window is open, and each move costs the time on its button. The shift ends at 23:00 or when you end it. The cause of the drift is different from run to run.</p>' +
       '<ul class="four"><li><b>Ask:</b> talk to people, read the evidence, name what makes tonight hard, and sort facts from assumptions.</li><li><b>Match:</b> stabilize the team, measure every part, give Quality one decision, and change the process only with approval.</li><li><b>Tell:</b> give the team five things in your own words, then keep the update time you promise.</li></ul>' +
-      '<p>Your score and goals update as you go. At this site anyone can stop the line for quality. What you type stays in this window and is never saved or sent.</p>' + back());
+      '<p><b>Score:</b> 100 points. You start with 20 for protecting safety and quality, and you keep them only while nothing out of spec reaches the bin and no rule is bent. Exploring, simplifying, testing and stabilizing are worth 20 each. Gold is 90 or more, Silver 75, Bronze 60.</p>' +
+      '<p><b>Two limits on the chart:</b> a part over the spec limit, 12.10, is out of spec. An average over the control limit, 12.06, means the process has shifted and needs attention before parts go bad.</p>' +
+      '<p>At this site anyone can stop the line for quality. What you type stays in this window and is never saved or sent.</p>' + back());
     wire({close:closeDlg});
   }
 };
@@ -916,7 +950,7 @@ function finish(why){
     if(!S.update) why2.push('the team never got an update');
     if(!S.huddle) why2.push('you never huddled the team');
     head = 'Safe, but not settled.';
-    text = 'No bad parts reached the bin and nobody bent a rule. But ' + (why2.length ? why2.join(', ') : 'the cause is still a guess') + ', so first shift inherits the problem.';
+    text = 'No bad parts reached the bin and nobody bent a rule. But ' + (why2.length ? why2.join(', ') : 'the cause is still a guess') + ', so the next shift inherits the problem.';
     media = pic(S.line === 'stop' ? 'scene-stop' : 'scene', S.line === 'stop' ? 'Line 3 stopped under a red stack light.' : 'The team at line 3, still working the problem.');
   }
   var rating = out === 'C' ? 'On hold' : sc.total >= 90 ? 'Gold' : sc.total >= 75 ? 'Silver' : sc.total >= 60 ? 'Bronze' : 'Keep practicing';
@@ -930,7 +964,7 @@ function finish(why){
     ['Team first heard from you after', S.huddleAt === null ? 'Never' : Math.round(S.huddleAt - START) + ' min', 'Target: 15 min or less', S.huddleAt !== null && S.huddleAt <= 22*60 + 25],
     ['Update you promised', !S.promise ? 'No time given' : S.kept ? 'Kept' : S.update ? 'Late' : 'Missed', S.promise ? 'You said ' + hhmm(S.promise) : 'Target: name a time and keep it', S.kept],
     ['Line 3 back in control', S.checked && !S.violation ? hhmm(S.checkedAt) : 'Not yet', 'Target: five averages under 12.06', S.checked && !S.violation],
-    ['Team at its most tense', peak, 'Target: no arguing', S.anxPeak < 85]
+    ['Team mood at its worst', peak, 'Target: never reaches Arguing', S.anxPeak < 85]
   ];
   var tiles = '<ul class="kpis">' + kp.map(function(k){ return '<li class="' + (k[3] ? 'ok' : 'no') + '"><span class="k-l">' + k[0] + '</span><b>' + esc(k[1]) + '</b><span class="k-t">' + esc(k[2]) + '</span><span class="k-s">' + (k[3] ? 'Met' : 'Not met') + '</span></li>'; }).join('') + '</ul>';
   var bar = function(name, v, max, note){ return '<li><span class="bh"><span>' + name + '</span><span>' + v + ' / ' + max + '</span></span><span class="bar" aria-hidden="true"><i style="width:' + (v / max * 100) + '%"></i></span><p>' + esc(note) + '</p></li>'; };
@@ -939,14 +973,23 @@ function finish(why){
     '<div><h4>2. Match the response</h4><ul class="bars">' + bar('Simplify', sc.si, 20, sc.notes.si) + bar('Test', sc.te, 20, sc.notes.te) + '</ul></div>' +
     '<div><h4>3. Tell the team</h4><ul class="bars">' + bar('Stabilize', sc.st, 20, sc.notes.st) + '</ul></div>' +
     '<div><h4>Protect</h4><ul class="bars">' + bar('Safety and quality', sc.nn, 20, sc.notes.nn) + '</ul></div></div>';
-  var weak = [[sc.ex / 20, 'Ask first. Before you act, say out loud: what is making this situation difficult right now? Then separate what you know from what you assume.'], [(sc.si + sc.te) / 40, 'Match the response. Take one decision to the person who owns it, with the fact behind it, and test a small step before a big one.'], [sc.st / 20, 'Tell the team. Use all five parts: what we know, what we do not know yet, what comes first, what happens next, and a clock time for the next update.']].sort(function(a, b){ return a[0] - b[0]; })[0][1];
+  // the next rep names the most costly specific miss, not just the weakest score
+  var hm = S.huddle ? S.huddle.res.map(function(r, i){ return r.ok ? '' : PARTS[i].l.toLowerCase(); }).filter(Boolean) : [];
+  var weak = S.violation ? 'Change the process only with approval. When you are sure of the fix, that is the moment to slow down: take the fact to the person who owns the decision first.' :
+    S.escaped ? 'Measure every part as soon as a trend moves toward the limit. It costs one minute and it is the only way to know what is in the bin.' :
+    !S.huddle ? 'Tell the team early. Within 15 minutes, give them five things: what we know, what we do not know yet, what comes first, what happens next, and a clock time for the next update.' :
+    hm.length ? 'Give all five parts. Your huddle missed: ' + hm.join(', ') + '. Before you speak, check each of the five has a sentence.' :
+    S.promise && !S.kept ? 'Keep the time you promise. Set it, watch it, and speak before it passes, even if all you can say is what is still not known.' :
+    !S.approved ? 'Take one decision to the person who owns it, with the fact behind it. Find what changed first, then ask a question Quality can answer with yes or no.' :
+    !S.checked ? 'After a change, check that it worked. Wait for the data before you call it fixed.' :
+    [[sc.ex / 20, 'Ask first. Before you act, say out loud: what is making this situation difficult right now? Then separate what you know from what you assume.'], [(sc.si + sc.te) / 40, 'Match the response. Take one decision to the person who owns it, with the fact behind it, and test a small step before a big one.'], [sc.st / 20, 'Tell the team sooner. The earlier they hear the five parts, the less they guess.']].sort(function(a, b){ return a[0] - b[0]; })[0][1];
   var said = S.huddle ? '<h3>What you told the team</h3><p>Your huddle at ' + hhmm(S.huddleAt) + ', part by part.</p>' + partList(S.huddle.res, S.huddle.text) : '';
   var tl = S.log.map(function(e){ return '<li' + (e.neg ? ' class="neg-row"' : '') + '><b>' + hhmm(e.t) + '</b>' + (e.neg ? '<span class="neg">' + esc(e.txt) + '</span>' : esc(e.txt)) + '</li>'; }).join('');
   $('#dbBody').innerHTML = '<p class="eyebrow">Debrief &middot; Second shift, line 3 &middot; Run ' + RUN + '</p><h2 id="dbH" tabindex="-1">' + head + '</h2>' +
-    '<div class="db-top"><div>' + media + '<p>' + esc(text) + '</p></div><div class="db-score">' + ring + '<p class="rating r-' + out + '">' + (out === 'C' ? 'Result' : 'Rating') + ': <b>' + rating + '</b></p><p class="best">Best so far: ' + best + ' of 100</p></div></div>' +
+    '<div class="db-top"><div>' + media + '<p>' + esc(text) + '</p></div><div class="db-score">' + ring + '<p class="rating r-' + out + '">' + (out === 'C' ? 'Result' : 'Rating') + ': <b>' + rating + '</b></p><p class="best">Best so far: ' + best + ' of 100</p><p class="bands">Gold 90 or more, Silver 75, Bronze 60. A quality hold overrides the score.</p></div></div>' +
     '<h3>What you achieved</h3>' + tiles +
     '<h3>How you led, against the three moves</h3>' + kpts +
-    '<div class="next"><h3>Your next rep</h3><p>' + esc(weak) + '</p></div>' +
+    '<div class="next"><h3>Your next rep</h3><p>' + esc(weak) + '</p><p><b>On your next shift:</b> when something starts to drift, ask what is making it hard, then give your team the five parts within 15 minutes.</p></div>' +
     said +
     '<h3>What was really going on</h3><p>Tonight the cause was ' + esc(C.name) + '. ' + esc(C.strong) + ' A strong shift names the conditions, huddles early with all five parts, measures every part, takes one decision and the key fact to Quality, changes the process only with approval, and keeps the update time it promised.</p>' +
     '<details class="log"><summary>Your shift, minute by minute</summary><ol class="tline">' + tl + '</ol></details>' +
@@ -961,8 +1004,8 @@ function finish(why){
 }
 
 // ---------- wiring ----------
-$$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ opener = b; open(b.getAttribute('data-open')); }); });
-$('#inspectBtn').addEventListener('click', function(){ opener = this; if(!S.ended) setInspect(!S.inspect); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ opener = b; S.started = true; open(b.getAttribute('data-open')); }); });
+$('#inspectBtn').addEventListener('click', function(){ opener = this; S.started = true; if(!S.ended) setInspect(!S.inspect); });
 $('#helpBtn').addEventListener('click', function(){ opener = this; open('help'); });
 $('#pauseBtn').addEventListener('click', function(){ S.paused = !S.paused; this.setAttribute('aria-pressed', S.paused ? 'true' : 'false'); this.textContent = S.paused ? 'Resume' : 'Pause'; feed(S.paused ? 'Paused.' : 'Clock running.'); });
 var sb = $('#soundBtn');
@@ -980,10 +1023,11 @@ var SHOTS = [
   {img:'f-keisha', kb:'kb-face', cap:'Keisha is new, and she wants to know if she should keep running.', who:'keisha'},
   {img:'scene', kb:'kb-out', cap:'You lead this shift. Ask what makes it hard, match your response, and tell the team. An order ships at 06:00.'}
 ];
+var CUES = [0, 7.5, 14, 17.9, 21.5, 25.5]; // seconds into intro.mp3 where each caption's sentence starts
 function playIntro(done){
   var media = $('.intro-media', intro), cap = $('#introCap'), i = -1, timer = 0, over = false;
   var total = SHOTS.reduce(function(a, s){ return a + s.cap.length; }, 0);
-  var hasA = AUD.indexOf('intro') > -1, dur = 27;
+  var hasA = S.sound && AUD.indexOf('intro') > -1, dur = hasA ? 34.6 : 30;
   function end(){ if(over) return; over = true; clearTimeout(timer); hush(); done(); }
   function next(){
     if(over) return; i++;
@@ -991,12 +1035,13 @@ function playIntro(done){
     var s = SHOTS[i];
     media.innerHTML = '<img class="shot ' + s.kb + '" src="assets/img/' + s.img + '.webp" alt="">' + (s.who ? '<span class="shot-name c-' + P[s.who].c + '"><b>' + esc(P[s.who].n) + '</b>' + esc(P[s.who].r) + '</span>' : '');
     cap.textContent = s.cap;
-    timer = setTimeout(next, Math.max(2200, s.cap.length / total * dur * 1000));
+    // with the narration, each picture changes on the sentence it belongs to
+    var hold = hasA ? ((i + 1 < SHOTS.length ? CUES[i + 1] : dur) - CUES[i]) * 1000 : Math.max(3600, s.cap.length / total * dur * 1000);
+    timer = setTimeout(next, hold);
   }
   intro.classList.add('playing');
   if(hasA){
     player.src = 'assets/audio/intro.mp3';
-    player.onloadedmetadata = function(){ if(isFinite(player.duration) && player.duration > 5) dur = player.duration + 0.6; };
     var p = player.play(); if(p && p.catch) p.catch(function(){});
   }
   next();
@@ -1007,13 +1052,13 @@ $('#startBtn').addEventListener('click', function(){
   var go = function(){ if(intro.open){ intro.close(); begin(); } };
   if(this.getAttribute('data-skip')){ if(stopIntro) stopIntro(); else go(); return; }
   if(FAST || RM || RUN > 1){ go(); return; }
-  this.textContent = 'Skip to the line'; this.setAttribute('data-skip', '1');
+  this.textContent = 'Skip the intro'; this.setAttribute('data-skip', '1');
   stopIntro = playIntro(go);
 });
 function begin(){
   LMS.start();
   S.live = true; log('You arrive at line 3. Keisha waved you over.');
-  feed('Keisha waved you over to line 3. Start by asking: what is making this hard right now?');
+  feed('Keisha waved you over to line 3. The clock starts with your first move. Start by asking: what is making this hard right now?');
   $('#scene').focus();
 }
 if(RUN > 1){
@@ -1024,15 +1069,14 @@ if(BEST !== null){ $('#bestN').textContent = 'best ' + BEST; }
 
 var lastTs = null;
 function loop(ts){
-  if(lastTs !== null && S.live && !S.paused && !S.modal && !S.ended && !document.hidden){
+  if(lastTs !== null && S.live && (S.started || FAST) && !S.paused && !S.modal && !S.ended && !document.hidden){
     advance(Math.min(0.25, (ts - lastTs) / 1000) * RATE); render();
     if(S.queue.length && !S.modal && !S.ended){ opener = null; open(S.queue.shift()); }
   }
   lastTs = ts; requestAnimationFrame(loop);
 }
-if(window.matchMedia && matchMedia('(max-width:640px)').matches) $('#goalsBox').removeAttribute('open');
 sizeChart(); syncControls(); renderNotes(); render(); fitFeed();
 intro.showModal(); $('#startBtn').focus({preventScroll:true}); $('.intro-in', intro).scrollTop = 0;
 requestAnimationFrame(loop);
-window.sim = {S:S, cause:CAUSE, open:open, advance:function(m){ advance(m); render(); }, finish:finish, scores:scores, judge:judge, parseTime:parseTime};
+window.sim = {S:S, cause:CAUSE, open:open, advance:function(m){ S.started = true; advance(m); render(); }, finish:finish, scores:scores, judge:judge, parseTime:parseTime};
 })();

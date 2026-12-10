@@ -388,3 +388,22 @@ dialog.full{max-width:min(1180px,calc(100vw - 24px))}
   .intro-copy .btn-row{position:sticky;bottom:0;background:var(--panel);padding:12px 0 14px;margin-top:8px;border-top:1px solid var(--bd)}
 }
 @media (max-width:560px){.tscroll .table{min-width:0;font-size:13px}.tscroll .table th,.tscroll .table td{padding:6px 5px}}
+
+/* usability pass: the deadline is always on screen, labels are visible, long forms keep their main button in reach */
+.goals-next{display:block;margin:6px 0 0 14px;font:400 14px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx2)}
+.goals[open] .goals-next{display:none}
+.feed-due{flex:none;margin-left:auto;font:700 13px/1.2 var(--label);letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums;border:2px solid var(--charcoal);padding:5px 8px}
+.feed-due.late{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:640px){.feed-k{display:none}.feed-due{order:-1;margin-left:0}.feed-m{flex-basis:100%}}
+textarea{font-size:16px}
+.btn-row.stick{position:sticky;bottom:0;background:var(--panel);padding:12px 0;margin:14px 0 -12px;border-top:1px solid var(--bd);z-index:2}
+.mynotes{background:var(--lift);border:1px solid var(--bd);padding:8px 12px;margin:0 0 12px}
+.mynotes summary{cursor:pointer;font-weight:600;min-height:24px}
+.mynotes ul{margin:8px 0 2px;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.mynotes small{color:var(--tx3)}
+.hmi-gloss{margin:-2px 0 8px;font-size:12.5px;line-height:1.35;color:#4F4B45}
+.bands{margin:8px 0 0;color:var(--tx3);font-size:12.5px;max-width:30ch;text-align:center}
+@media (min-width:861px){.hs .lbl{opacity:1;font-size:12px;padding:4px 7px}}
+@media (max-width:640px){.hs:not(.hs-p){display:none}}
+.btn-row.stick{bottom:-24px;padding:12px 0 24px;margin-bottom:-24px;flex-wrap:nowrap}
+.btn-row.stick .btn{flex:0 1 auto}

@@ -28,7 +28,7 @@ the three points a learner should still know in a month:
 | 01 Ask | ~4 min | Flip the four condition cards, then sort 6 shop-floor situations (target 5 of 6) |
 | 02 Match | ~4 min | Four responses with a 5 second clip each, then diagnose 4 events one at a time |
 | 03 Tell | ~5 min | The five-part update, two word choices, then write an update for a rush order |
-| 04 The live shift | ~10 min | Run the 10 minute simulation (or the text version) |
+| 04 The live shift | ~12 min | Run the simulation, 10 to 15 minutes (or the text version) |
 | 05 Knowledge check | ~2 min | 5 questions, 4 correct to pass |
 | 06 Action plan | ~3 min | Ask, Match, Tell prompts, Save my plan, calendar check-in and refreshers |
 
@@ -62,6 +62,12 @@ page opens `../vuca/sim/index.html?embed=1` in the same full-screen panel the
 full course uses, so any fix to the sim reaches both courses. The sim must
 stay published at `docs/vuca/sim/` for this course to work. No SCORM package
 is built for Essentials.
+
+The sim takes 10 to 15 minutes: the cause changes each run, the learner
+types a five-part huddle, and the people speak (voices are optional and
+every line is also on screen). Details are in `vuca/README.md`. The live
+shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
+"How this course works" page all say 10 to 15 minutes or about 12.
 
 ## Optional layers
 
@@ -100,6 +106,8 @@ files are built in the browser and downloaded.
   progress keys stored, all pictures load.
 - Narration: all 21 pages load their own clip with Listen on.
 - Partner mark: present on all 21 pages at desktop and phone, over no content.
-- Simulation opens from the live shift page with no errors.
+- Simulation: at desktop and phone widths the live shift page opens the
+  rebuilt sim, the debrief shows, and the score comes back to the page, with
+  no console errors.
 - Not checked by ear: nobody has listened to the film narration or the page
   clips end to end.
