@@ -45,7 +45,8 @@ a 15 minute opener there, and the 30 minutes here go to the three moves.
 - `assets/video/overview.mp4` is the overview film (99 s, captions in
   `overview.vtt`, transcript on the film page). It was composed in the
   browser from the scene pictures, four generated clips, narration and
-  music. The four clips also stand alone on the Match page as `stabilize`,
+  music. Its voice lines are cut at the pauses and each phrase is placed on
+  its picture cue, so a re-record keeps the picture in sync. The four clips also stand alone on the Match page as `stabilize`,
   `explore`, `simplify` and `test`: about 12 s each, with a voice that reads
   the response and its three steps, captions (`.vtt`) under the picture and
   a Captions button. The motion runs for the first 7 s and the last frame
@@ -78,9 +79,14 @@ shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
 ## Optional layers
 
 - **Narration: on.** `narration/scripts.json` holds one script per page (21)
-  and `assets/audio/narr/<page id>.mp3` holds the clips, in the same
-  ElevenLabs voice (Bella, via Higgsfield) as the full course. Clips are
-  trimmed and leveled to -16 LUFS with the ffmpeg chain in the skill's
+  and `assets/audio/narr/<page id>.mp3` holds the clips. Every voice in this
+  course (page clips, sub clips, the four response clips and the overview
+  film) is ElevenLabs direct: model `eleven_v4`, voice Bella
+  `hpp4J3VqNfWAUOO0d1Us`. The first page clips and the film voice were made
+  through Higgsfield's "Bella" preset, which is audibly a different voice;
+  they were re-recorded on 2026-12-10 so the course has one narrator. The
+  full course still uses the Higgsfield route. Clips are trimmed and leveled
+  to -16 LUFS with the ffmpeg chain in the skill's
   `references/narration.md`.
 - **Sub narration: on.** 33 more clips, one for each of the four condition
   cards and the feedback for every drill answer and pick (not the knowledge

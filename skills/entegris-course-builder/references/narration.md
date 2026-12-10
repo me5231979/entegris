@@ -29,8 +29,16 @@ The reference build is `vuca/` (33 clips, about 13 minutes).
   the voice id from `list_voices` (Bella:
   `eba85120-4ed5-5202-a6f6-696e2c6fe2b6`). Set `use_unlim` explicitly.
   About 1.2 credits a clip; at most 8 jobs at once.
-- Confirm the voice is the one asked for: compare median pitch with the
-  provider's own preview of that voice.
+- One course, one route. Record every clip of a course (pages, sub clips,
+  video voice tracks) with the same provider, model and voice id. A voice
+  with the same name on two providers is a different voice to the ear:
+  Higgsfield's "Bella" preset and ElevenLabs direct Bella
+  (`eleven_v4`, `hpp4J3VqNfWAUOO0d1Us`) do not match, and a learner noticed
+  when one page was re-recorded on the other route. If one clip has to be
+  redone on a new route, redo them all.
+- Median pitch does not tell two similar voices apart (both Bellas sit at
+  about 200 to 225 Hz). Only a listen does, so ask the course owner to play
+  two pages back to back.
 
 ## Encoding
 
