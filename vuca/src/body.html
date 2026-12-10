@@ -54,13 +54,13 @@
 
 <main id="main"><span id="top"></span>
 
-<!-- ═══════════ COVER (cinematic, after the Motion Sites "Cinematic Landing Page" layout) ═══════════ -->
-<section class="cover" aria-label="Cover">
+<!-- ═══════════ COVER (the miniature production line the simulation is set on; same cover as the Essentials course) ═══════════ -->
+<section class="cover cover-scene" aria-label="Cover">
   <div class="cover-media" aria-hidden="true">
-    <video class="cover-video" id="coverVideo" muted loop playsinline preload="auto" poster="assets/video/cover-smoke.jpg" tabindex="-1">
-      <source src="assets/video/cover-smoke.webm" type="video/webm" />
-      <source src="assets/video/cover-smoke.mp4" type="video/mp4" />
-    </video>
+    <div class="cover-floor"><div class="cf-in"><img src="assets/img/cover-floor.webp" alt="" width="1920" height="1080" />
+      <video class="cover-build" id="coverVideo" data-build muted playsinline preload="metadata" poster="assets/img/cover-floor-start.webp" tabindex="-1">
+        <source src="assets/video/cover-build.webm" type="video/webm" /><source src="assets/video/cover-build.mp4" type="video/mp4" />
+      </video></div></div>
     <div class="cover-shade"></div>
     <svg class="cover-rings" viewBox="0 0 1000 700" focusable="false">
       <ellipse class="cr1" cx="420" cy="350" rx="300" ry="205" transform="rotate(-18 420 350)" pathLength="1"/>

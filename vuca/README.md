@@ -198,5 +198,11 @@ were last run on 2026-12-07 and those parts have not changed.
 Not tested: real touch and an on-screen keyboard, a screen reader, landscape
 phones, the Pause button and "Run it again" by hand.
 
-Cover video: Motion Sites background (red and black smoke), self-hosted,
-hue-shifted toward Entegris red, looped forward and back, under 1.5 MB.
+Cover: the same animated cover as the Essentials course (added 2026-12-10).
+An 8 second clip builds the miniature of line 3, then the finished picture
+holds with a slow push-in. Files: `assets/img/cover-floor*.webp` and
+`assets/video/cover-build.*`. Pause motion stops it, reduced motion shows
+the finished picture only, and a blocked clip falls back to the picture.
+Checked: 13 cover behaviours at desktop and phone, and text contrast over
+the picture (worst 15.2:1). The earlier smoke video files remain in
+`assets/video/` but the page no longer uses them.

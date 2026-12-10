@@ -106,7 +106,7 @@ def build():
 <meta name="theme-color" content="#393630" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="{FAVICON}" />
-<link rel="preload" as="image" href="assets/video/cover-smoke.jpg" />
+<link rel="preload" as="image" href="assets/img/cover-floor-start.webp" />
 <script>document.documentElement.classList.add('paged');</script>
 <style>
 {css}
@@ -132,6 +132,11 @@ def build():
     vids = os.path.join(HERE, 'assets', 'video')
     for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
         shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
+    imgs = os.path.join(HERE, 'assets', 'img')   # pictures the page links to (the cover)
+    if os.path.isdir(imgs):
+        os.makedirs(os.path.join(DOCS, 'assets', 'img'), exist_ok=True)
+        for fn in os.listdir(imgs):
+            shutil.copyfile(os.path.join(imgs, fn), os.path.join(DOCS, 'assets', 'img', fn))
     narr_src = os.path.join(HERE, 'assets', 'audio', 'narr')
     os.makedirs(os.path.join(DOCS, 'assets', 'audio', 'narr'), exist_ok=True)
     for fn in os.listdir(narr_src):
