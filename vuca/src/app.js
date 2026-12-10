@@ -143,6 +143,32 @@ $$('[data-drill]').forEach(function(d, di){
     });
   });
   score();
+  /* data-step="Event": show one item at a time. Next unlocks once the item is answered, so the learner commits before the reveal. */
+  if(d.hasAttribute('data-step') && items.length > 1){
+    var word = d.getAttribute('data-step') || 'Item', cur = 0;
+    var nav = document.createElement('div'); nav.className = 'drill-nav';
+    nav.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-prev>Back</button><span class="drill-pos"></span><button type="button" class="btn btn-primary btn-sm" data-next>Next</button>';
+    d.appendChild(nav);
+    var prev = $('[data-prev]', nav), nxt = $('[data-next]', nav), pos = $('.drill-pos', nav);
+    function gate(){
+      var last = cur === items.length - 1, done = !!items[cur].getAttribute('data-chosen');
+      prev.disabled = cur === 0; nxt.hidden = last; nxt.disabled = !done;
+      nxt.textContent = 'Next ' + word.toLowerCase();
+      pos.textContent = word + ' ' + (cur + 1) + ' of ' + items.length + (last && done ? '. That was the last one.' : '');
+    }
+    function show(i, focus){
+      cur = i;
+      items.forEach(function(it, k){ it.hidden = k !== i; });
+      $$('video', d).forEach(function(v){ v.pause(); });
+      gate();
+      if(focus){ var q = $('.drill-q', items[i]); q.setAttribute('tabindex', '-1'); q.focus(); }
+    }
+    prev.addEventListener('click', function(){ if(cur > 0) show(cur - 1, true); });
+    nxt.addEventListener('click', function(){ if(cur < items.length - 1) show(cur + 1, true); });
+    d.addEventListener('drill:change', gate);
+    d.classList.add('is-stepped');
+    show(0, false);
+  }
 });
 /* Facts, Assumptions, Questions columns mirror the learner's own sort */
 var faq = $('#faqCols');
@@ -248,10 +274,10 @@ $$('[data-seq]').forEach(function(w){
   var ITEMS = ['Battery-powered fan','Rubber duck','Umbrella','Marshmallows','Duct tape','Yoga mat','Stainless steel bowl','Shower curtain','Compact mirror','Inflatable flamingo','Magnifying glass','Aluminum foil'];
   var ROUNDS = [
     { r:'Round 1 of 5 · your first ranking', t:'Emergency landing', alert:null },
-    { r:'Round 2 of 5 · change 1', t:'Storm clouds', alert:'You&rsquo;ve just spotted dark storm clouds approaching. Heavy rain is expected within the next few hours, and the weather may stay cloudy for several days. Reconsider your ranking.' },
-    { r:'Round 3 of 5 · change 2', t:'Planes overhead', alert:'One of your group spots a small aircraft in the distance. A few minutes later another plane flies overhead, but neither seems to notice you. Rescuers may be searching the area, but you don&rsquo;t know when they&rsquo;ll be back. Which items just became more valuable? Which became less important?' },
-    { r:'Round 4 of 5 · change 3', t:'An unknown fruit', alert:'Someone finds an unfamiliar fruit growing on the island. It might be edible. Nobody can identify it.' },
-    { r:'Round 5 of 5 · change 4', t:'Too many jobs, too few things', alert:'You realize your limited supplies must serve competing purposes at once: shelter, drinking water, signaling, and warmth. Every item you assign to one job is taken from another.' }
+    { r:'Round 2 of 5 · change 1', t:'Storm clouds', film:'storm', alert:'You&rsquo;ve just spotted dark storm clouds approaching. Heavy rain is expected within the next few hours, and the weather may stay cloudy for several days. Reconsider your ranking.' },
+    { r:'Round 3 of 5 · change 2', t:'Planes overhead', film:'plane', alert:'One of your group spots a small aircraft in the distance. A few minutes later another plane flies overhead, but neither seems to notice you. Rescuers may be searching the area, but you don&rsquo;t know when they&rsquo;ll be back. Which items just became more valuable? Which became less important?' },
+    { r:'Round 4 of 5 · change 3', t:'An unknown fruit', film:'fruit', alert:'Someone finds an unfamiliar fruit growing on the island. It might be edible. Nobody can identify it.' },
+    { r:'Round 5 of 5 · change 4', t:'Too many jobs, too few things', film:'rig', alert:'You realize your limited supplies must serve competing purposes at once: shelter, drinking water, signaling, and warmth. Every item you assign to one job is taken from another.' }
   ];
   var ol = $('#isleList'), live = $('#isleLive'), next = $('#isleNext'), log = $('#isleLog');
   ol.innerHTML = ITEMS.map(function(n){ return '<li data-k="' + esc(n) + '"><span class="st">' + esc(n) + '</span><span class="delta" aria-hidden="true"></span></li>'; }).join('');
@@ -275,6 +301,7 @@ $$('[data-seq]').forEach(function(w){
     var al = $('#isleAlert');
     if(R.alert){ al.hidden = false; $('#isleAlertText').innerHTML = R.alert; $('#isleText').textContent = 'New information just arrived. Re-rank if it changes your thinking, then lock in.'; }
     $$('.steps-dots span', root).forEach(function(s, i){ s.classList.toggle('on', i <= round); });
+    if(R.film && window.courseFilm) window.courseFilm.show($('#isleFilm'), R.film);
   }
   next.addEventListener('click', function(){
     if(round >= ROUNDS.length){ return; }
@@ -895,6 +922,94 @@ renderProgress();
   });
   window.courseAsk = { answer:answer, ask:ask, open:open, pages:PAGES, passages:function(){ if(!PASS) buildPassages(); return PASS; }, toks:toks };
 })();
+/* ═══════ FILMS: short clips with their controls under the picture ═══════
+   A manual Play has sound. A clip the course starts itself (the island game) stays muted
+   until the learner turns sound on, or has already turned narration on. */
+(function(){
+  var films = $$('.film'); if(!films.length) return;
+  var sound = null;
+  var CAPS = window.COURSE_FILMS || {};
+  function wire(f){
+    var v = $('video', f), play = $('.film-play', f), snd = $('.film-sound', f);
+    if(!v || !play) return;
+    var pt = $('span', play), st = snd && $('span', snd);
+    function sync(){
+      pt.textContent = v.ended ? 'Replay' : v.paused ? 'Play' : 'Pause';
+      if(st) st.textContent = v.muted ? 'Sound is off' : 'Sound is on';
+    }
+    function go(auto){
+      $$('.film video').forEach(function(o){ if(o !== v) o.pause(); });
+      var N = window.courseNarration, narr = !!(N && N.isOn());
+      v.muted = auto ? !(sound === true || (sound === null && narr)) : sound === false;
+      if(!v.muted && narr) N.audio.pause();
+      if(v.ended) v.currentTime = 0;
+      var p = v.play(); if(p && p.catch) p.catch(function(){ sync(); });
+    }
+    play.addEventListener('click', function(){ if(v.paused || v.ended) go(false); else v.pause(); });
+    v.addEventListener('click', function(){ play.click(); });
+    if(snd) snd.addEventListener('click', function(){ sound = v.muted; v.muted = !sound; sync(); });
+    ['play','pause','ended','volumechange','emptied'].forEach(function(e){ v.addEventListener(e, sync); });
+    f.filmGo = go; sync();
+  }
+  films.forEach(wire);
+  window.addEventListener('hashchange', function(){ $$('.film video').forEach(function(v){ v.pause(); }); });
+  window.courseFilm = {
+    /* swap a film to another clip and start it (used by the island game when news arrives) */
+    show: function(f, key){
+      if(!f || !f.filmGo) return;
+      var v = $('video', f), base = f.getAttribute('data-base') || 'assets/video/isle-';
+      v.pause(); v.src = base + key + '.mp4';
+      var cap = $('figcaption', f); if(cap && CAPS[key]) cap.textContent = CAPS[key];
+      f.classList.add('has-clip');
+      f.filmGo(true);
+    }
+  };
+})();
+
+/* ═══════ CALENDAR FILE: the learner's action, and three short refreshers ═══════
+   Built in this tab and saved to the learner's device as an .ics file. Nothing is sent. */
+(function(){
+  var btns = $$('[data-ics]'); if(!btns.length) return;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function plus(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
+  function txt(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(line){ var out = []; while(line.length > 73){ out.push(line.slice(0, 73)); line = ' ' + line.slice(73); } out.push(line); return out.join('\r\n'); }
+  function stamp(){ var d = new Date(); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z'; }
+  function ev(days, title, body){
+    var a = plus(days), b = plus(days + 1);
+    return ['BEGIN:VEVENT', 'UID:' + Date.now().toString(36) + '-' + days + '-' + Math.random().toString(36).slice(2, 8) + '@vuca-course', 'DTSTAMP:' + stamp(),
+      'DTSTART;VALUE=DATE:' + ymd(a), 'DTEND;VALUE=DATE:' + ymd(b), 'SUMMARY:' + txt(title), 'DESCRIPTION:' + txt(body), 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(title), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT'].map(fold).join('\r\n');
+  }
+  function save(name, events){
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Entegris//VUCA for Team Leaders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(events, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+    var url = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  var here = location.href.split('#')[0];
+  var CUES = [
+    [2,  'VUCA refresher 1 of 3 (2 minutes)', 'Picture the island. Dark storm clouds roll in and the plan that looked right five minutes ago has to change.\n\nBefore you scroll: which VUCA condition is that, and what does a team leader do first?\n\n\n\n\nAnswer: volatility. Stabilize: pause, confirm what changed and what did not, name the immediate priority, and set the next checkpoint.'],
+    [14, 'VUCA refresher 2 of 3 (2 minutes)', 'Picture the island. A plane passes and nobody knows if it will come back. Then someone finds a fruit nobody can identify.\n\nBefore you scroll: name the two conditions and the response for each.\n\n\n\n\nAnswer: the plane is uncertainty, so explore: separate facts, assumptions, and unanswered questions. The fruit is ambiguity, so test: a small, safe test that stays inside safety, quality, and process requirements.'],
+    [30, 'VUCA refresher 3 of 3 (2 minutes)', 'Picture the island. One shower curtain has to be shelter, water collector, and cover for the supplies, all at once.\n\nBefore you scroll: which condition is that, and what four things does a team leader identify?\n\n\n\n\nAnswer: complexity. Simplify: the outcome, the factors, the people, and the ownership (who will do what by when).\n\nThink of one situation from the last month. Which condition was strongest, and did your response fit?']
+  ];
+  btns.forEach(function(b){
+    var kind = b.getAttribute('data-ics'), st = document.getElementById(b.getAttribute('aria-describedby') || '') || b.parentNode.nextElementSibling;
+    b.addEventListener('click', function(){
+      if(kind === 'action'){
+        var f = $$('[data-plan]'), act = f.length ? f[f.length - 1].value.trim() : '', sit = f.length ? f[0].value.trim() : '';
+        if(!act){ if(st){ st.className = 'save-st warn'; st.textContent = 'Type your one action first, so the calendar entry can carry it.'; } if(f.length) f[f.length - 1].focus(); return; }
+        save('vuca-action-check-in.ics', [ev(7, 'VUCA action: did I do it?', 'My action: ' + act + (sit ? '\n\nThe situation: ' + sit : '') + '\n\nAsk yourself: Did I take it? What happened? What will I do next?\n\nThe course: ' + here)]);
+        if(st){ st.className = 'save-st ok'; st.textContent = 'Calendar file downloaded: an all-day check-in 7 days from today, with your action in it. Open the file to add it to your calendar. It was made in this tab and nothing was sent.'; }
+      } else {
+        save('vuca-refreshers.ics', CUES.map(function(c){ return ev(c[0], c[1], c[2] + '\n\nPractice again: ' + here); }));
+        if(st){ st.className = 'save-st ok'; st.textContent = 'Calendar file downloaded: three 2-minute refreshers, 2, 14, and 30 days from today. Open the file to add them. In Outlook, if only one appears, use Add calendar, then Upload from file.'; }
+      }
+    });
+  });
+})();
+
 /* Save my answers: confirms the learner's answers are in their course summary.
    The summary reads the fields live from this tab, so nothing is written to storage or sent. */
 (function(){
