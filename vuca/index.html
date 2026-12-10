@@ -3400,6 +3400,11 @@ renderProgress();
   }
   films.forEach(wire);
   window.addEventListener('hashchange', function(){ $$('.film video').forEach(function(v){ v.pause(); }); });
+  /* Next and Back change the address with replaceState, which fires no hashchange: stop any
+     video left behind on a page the learner has turned away from. */
+  document.addEventListener('course:page', function(){
+    $$('.film video').forEach(function(v){ var pg = v.closest('.page'); if(pg && !pg.classList.contains('cur')) v.pause(); });
+  });
   window.courseFilm = {
     /* swap a film to another clip and start it (used by the island game when news arrives) */
     show: function(f, key){
