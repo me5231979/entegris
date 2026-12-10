@@ -26,7 +26,7 @@ the three points a learner should still know in a month:
 
 | Part | Time | What the learner does |
 |---|---|---|
-| Welcome and film | ~3 min | Watch the 99 second overview film (Ask. Match. Tell.) |
+| Welcome and film | ~3 min | Watch the 99 second overview video (Ask. Match. Tell.) |
 | 01 Ask | ~4 min | Flip the four condition cards, then sort 6 shop-floor situations (target 5 of 6) |
 | 02 Match | ~4 min | Four responses with a short voiced clip each, then diagnose 4 events one at a time |
 | 03 Tell | ~5 min | The five-part update, two word choices, then write an update for a rush order |
@@ -42,6 +42,9 @@ a 15 minute opener there, and the 30 minutes here go to the three moves.
 - One visual world: a miniature of the production line on a dark studio
   ground (`assets/img/floor-*.webp`). The same line is on the cover, the
   condition cards, the response clips, the Tell page and the summary.
+- Learner pages and narration call it a video, never a film (the client finds
+  "film" too big a word). Internal ids keep the old name (`#film`, `film-1`,
+  `.film`).
 - `assets/video/overview.mp4` is the overview film (99 s, captions in
   `overview.vtt`, transcript on the film page). It was composed in the
   browser from the scene pictures, four generated clips, narration and

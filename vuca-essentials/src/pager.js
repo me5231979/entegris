@@ -11,7 +11,7 @@ try{
   var PLAN = [
     { sel:'section.cover',  key:'cover',       label:'Cover',              mode:'whole' },
     { sel:'section.hero',   key:'home',        label:'Welcome',            mode:'whole' },
-    { sel:'#film',          key:'film',        label:'The 99-second film', mode:'whole' },
+    { sel:'#film',          key:'film',        label:'The 99-second video', mode:'whole' },
     { sel:'#start',         key:'belief',      label:'The belief',         mode:'whole', extras:['.topics'] },
     { sel:'#why',           key:'why',         label:'Why this matters',   mode:'whole' },
     { sel:'#how',           key:'how',         label:'How it works',       mode:'whole' },
