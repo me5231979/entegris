@@ -122,6 +122,14 @@ course.
 picture. Change the camera, crop to the detail that matters, or use a
 different kind of graphic on some pages.
 
+**Sound stops when the page turns.** Next and Back change the address with
+`replaceState`, which fires no `hashchange`, so pause media on the pager's
+`course:page` event. Test it by pressing the real Next and Back buttons
+while a video plays; a test that changes the URL does not catch this.
+
+**One video, one place.** Do not embed the same video on two pages. A
+learner reads the second player as a mistake. Link back to it.
+
 **Check every change on a phone.** Every rule above came from a phone
 screenshot. Look at 375px and 320px before calling a change done.
 

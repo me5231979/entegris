@@ -45,6 +45,8 @@ a 15 minute opener there, and the 30 minutes here go to the three moves.
 - Learner pages and narration call it a video, never a film (the client finds
   "film" too big a word). Internal ids keep the old name (`#film`, `film-1`,
   `.film`).
+- The overview video plays on its own page only. The summary page links
+  back to it; it used to embed a second player, which read as a mistake.
 - `assets/video/overview.mp4` is the overview film (99 s, captions in
   `overview.vtt`, transcript on the film page). It was composed in the
   browser from the scene pictures, four generated clips, narration and
