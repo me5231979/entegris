@@ -12,6 +12,12 @@ var mem = {};
 function sget(k){ if(store){ try{ return store.getItem(PFX + k); }catch(e){} } return mem[k] || null; }
 function sset(k, v){ if(store){ try{ if(v === null) store.removeItem(PFX + k); else store.setItem(PFX + k, v); return; }catch(e){} } if(v === null) delete mem[k]; else mem[k] = v; }
 function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+/* sub narration: tell the narration which card or feedback the learner just opened (data-nar on it or an ancestor).
+   With no clip for it, or with el missing, the narration just stops talking over the learner. */
+function narSub(el){
+  var n = el && el.closest ? el.closest('[data-nar]') : null;
+  document.dispatchEvent(new CustomEvent('course:sub', { detail:{ id: n ? n.getAttribute('data-nar') : '', label: n ? (n.getAttribute('data-nar-label') || '') : '' } }));
+}
 function say(msg){ var s = $('#progStatus'); if(!s) return; s.textContent = ''; setTimeout(function(){ s.textContent = msg; }, 30); }
 if(!store){ var sn = $('#progStorageNote'); if(sn) sn.hidden = false; }
 
@@ -105,7 +111,7 @@ document.addEventListener('keydown', function(e){
 
 /* ═══════ FLIP CARDS ═══════ */
 $$('.flip-btn').forEach(function(b){
-  b.addEventListener('click', function(){ var f = !b.classList.contains('flipped'); b.classList.toggle('flipped', f); b.setAttribute('aria-expanded', f ? 'true' : 'false'); });
+  b.addEventListener('click', function(){ var f = !b.classList.contains('flipped'); b.classList.toggle('flipped', f); b.setAttribute('aria-expanded', f ? 'true' : 'false'); narSub(f ? b : null); });
 });
 
 /* ═══════ DRILLS (classify) ═══════ */
@@ -137,6 +143,7 @@ $$('[data-drill]').forEach(function(d, di){
           var rb = box.querySelector('[data-v="' + ans + '"]'); if(rb) rb.classList.add('is-right');
         }
         score();
+        narSub(it);
         d.dispatchEvent(new CustomEvent('drill:change', { bubbles:true }));
       });
       box.appendChild(b);
@@ -195,6 +202,7 @@ $$('[data-pick]').forEach(function(p){
       if(open) fb.innerHTML = esc(t);
       else if(b.getAttribute('data-ok')) fb.innerHTML = '<span class="ok-t">Best choice</span>' + esc(t);
       else fb.innerHTML = '<span class="no-t">Not the best choice</span>' + esc(t) + ' Try another option.';
+      narSub(b);
     });
   });
 });
@@ -625,7 +633,7 @@ renderProgress();
   var body = document.getElementById('narBody'), label = document.getElementById('narLabel'), prog = document.getElementById('narProg'),
       bPlay = document.getElementById('narPlay'), bReplay = document.getElementById('narReplay'),
       bText = document.getElementById('narText'), bStop = document.getElementById('narStop');
-  var root = document.documentElement, a = new Audio(), on = false, curId = '';
+  var root = document.documentElement, a = new Audio(), on = false, curId = '', mode = 'page';
   a.preload = 'auto';
   btn.hidden = false;
   function pageId(){ var c = window.coursePager.current(); return c.key + '-' + c.n; }
@@ -637,7 +645,7 @@ renderProgress();
   }
   function load(play){
     var id = pageId(), c = window.coursePager.current();
-    curId = id;
+    curId = id; mode = 'page';
     label.textContent = 'Narration · ' + (c.label || '');
     if(!N[id]){ body.textContent = 'No narration for this page.'; a.removeAttribute('src'); try{ a.load(); }catch(e){} state(); fit(); return; }
     body.textContent = N[id];
@@ -674,6 +682,27 @@ renderProgress();
   a.addEventListener('timeupdate', function(){ if(a.duration) prog.style.width = Math.min(100, a.currentTime / a.duration * 100) + '%'; });
   a.addEventListener('error', function(){ if(a.getAttribute('src')){ label.textContent += ' (audio unavailable, text below)'; if(body.hidden) bText.click(); } state(); });
   document.addEventListener('course:page', function(){ if(on && pageId() !== curId){ a.pause(); load(true); } });
+  /* sub narration: when the learner opens a card or gets feedback, the page clip stops and that item's own clip plays.
+     Any other move on an activity (a click, typing, a drag) stops the voice so it never talks over the learner. */
+  function playSub(id, lab){
+    if(!on) return;
+    a.pause();
+    if(!id || !N[id]) return;
+    mode = 'sub';
+    label.textContent = 'Narration · ' + (lab || 'Feedback');
+    body.textContent = N[id]; body.scrollTop = 0; prog.style.width = '0';
+    a.src = 'assets/audio/narr/' + id + '.mp3';
+    var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ state(); });
+    state(); fit();
+  }
+  document.addEventListener('course:sub', function(e){ playSub(e.detail && e.detail.id, e.detail && e.detail.label); });
+  var mainEl = document.getElementById('main');
+  function touched(e){
+    if(!on || a.paused) return;
+    var t = e.target; if(!t || !t.closest || !mainEl || !mainEl.contains(t) || t.closest('.cover')) return;
+    if(t.closest('button, input, select, textarea, summary, video, [draggable="true"], [role="button"]')) a.pause();
+  }
+  ['click','input','dragstart'].forEach(function(ev){ document.addEventListener(ev, touched, true); });
   window.addEventListener('resize', fit);
   var so = document.getElementById('simOpen');
   if(so) so.addEventListener('click', function(){ a.pause(); });
@@ -974,7 +1003,7 @@ renderProgress();
       if(v.ended) v.currentTime = 0;
       var p = v.play(); if(p && p.catch) p.catch(function(){ sync(); });
     }
-    play.addEventListener('click', function(){ if(v.paused || v.ended) go(false); else v.pause(); });
+    play.addEventListener('click', function(){ if(v.paused || v.ended){ go(false); if(silent) narSub(f); } else v.pause(); });
     v.addEventListener('click', function(){ play.click(); });
     if(snd) snd.addEventListener('click', function(){ sound = v.muted; v.muted = !sound; sync(); });
     ['play','pause','ended','volumechange','emptied'].forEach(function(e){ v.addEventListener(e, sync); });

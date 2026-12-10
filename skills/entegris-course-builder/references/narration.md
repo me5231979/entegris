@@ -52,6 +52,17 @@ Use `-nostdin` inside shell loops, or ffmpeg eats the loop's input.
 - Nothing autoplays. Audio starts only from the learner's Listen click.
 - While on, each `course:page` event loads and plays that page's clip.
   Opening a simulation or video pauses it.
+- **Sub narration.** The voice never talks over the learner. Any move on an
+  activity inside `main` (a click on a button, typing, a drag) pauses the
+  page clip. When that move opens something with its own content (a flip
+  card, a clip card, the feedback for an answer), that item's clip plays
+  instead, and the strip shows its label and transcript. Mark the item with
+  `data-nar="<id>"` (and `data-nar-label` for a name; feedback defaults to
+  "Feedback"), add `{id, text}` to `scripts.json` and the clip at
+  `assets/audio/narr/<id>.mp3`. The activity code calls `narSub(el)`, which
+  sends `course:sub`; with no clip for that item the voice just stops.
+  Closing a card stops its clip. Turning the page plays the next page clip.
+  Do not give sub clips to a scored quiz that shows all its feedback at once.
 - Stop returns focus to the Listen button.
 - On a load error, append "(audio unavailable, text below)" to the label and
   open the transcript.

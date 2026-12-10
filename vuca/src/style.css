@@ -924,3 +924,5 @@ html.sim-open{ overflow:hidden; }
 .wm-cover{ height:auto; margin-top:clamp(10px,1.8vh,18px); padding:0; }
 @media (max-width:640px){ .wm{ height:38px; margin-top:-38px; padding-bottom:12px; } .wm img{ width:78px; } .wm-cover{ height:auto; margin-top:10px; padding:0; } }
 @media print{ .wm{ display:none !important; } }
+/* small clips with a voice: a shorter caption line under the picture */
+.film-sm .film-cap{ min-height:2.9em; padding:8px 12px 0; font-size:.92rem; }

@@ -13,6 +13,8 @@ the three points a learner should still know in a month:
 
 - Live (GitHub Pages): `https://me5231979.github.io/entegris/vuca-essentials/`
 - Full course (about 75 minutes): `../vuca/`
+  (the learner-facing pages and narration never mention or link to it; the
+  client presents this as the only course)
 - Build: `python3 vuca-essentials/build.py` writes `vuca-essentials/index.html`
   and copies it, with `assets/video`, `assets/img` and `assets/audio/narr`,
   to `docs/vuca-essentials/`.
@@ -26,7 +28,7 @@ the three points a learner should still know in a month:
 |---|---|---|
 | Welcome and film | ~3 min | Watch the 99 second overview film (Ask. Match. Tell.) |
 | 01 Ask | ~4 min | Flip the four condition cards, then sort 6 shop-floor situations (target 5 of 6) |
-| 02 Match | ~4 min | Four responses with a 5 second clip each, then diagnose 4 events one at a time |
+| 02 Match | ~4 min | Four responses with a short voiced clip each, then diagnose 4 events one at a time |
 | 03 Tell | ~5 min | The five-part update, two word choices, then write an update for a rush order |
 | 04 The live shift | ~12 min | Run the simulation, 10 to 15 minutes (or the text version) |
 | 05 Knowledge check | ~2 min | 5 questions, 4 correct to pass |
@@ -43,8 +45,12 @@ a 15 minute opener there, and the 30 minutes here go to the three moves.
 - `assets/video/overview.mp4` is the overview film (99 s, captions in
   `overview.vtt`, transcript on the film page). It was composed in the
   browser from the scene pictures, four generated clips, narration and
-  music. The four clips also stand alone as `stabilize`, `explore`,
-  `simplify` and `test` (5 s each, no sound).
+  music. The four clips also stand alone on the Match page as `stabilize`,
+  `explore`, `simplify` and `test`: about 12 s each, with a voice that reads
+  the response and its three steps, captions (`.vtt`) under the picture and
+  a Captions button. The motion runs for the first 7 s and the last frame
+  holds while the voice finishes. Caption timing was set from the pauses in
+  the audio and has not been checked by ear.
 - The cover plays a build clip once per visit (`assets/video/cover-build.webm`
   and `.mp4`, 8 s, no sound): the line assembles itself on the empty floor.
   When it ends, `cover-floor.webp` (the clip's last frame) takes over with a
@@ -76,6 +82,11 @@ shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
   ElevenLabs voice (Bella, via Higgsfield) as the full course. Clips are
   trimmed and leveled to -16 LUFS with the ffmpeg chain in the skill's
   `references/narration.md`.
+- **Sub narration: on.** 33 more clips, one for each of the four condition
+  cards and the feedback for every drill answer and pick (not the knowledge
+  check; the four response clips carry their own voice). With Listen on, any move on an
+  activity stops the page clip and the opened item's clip plays. Items carry
+  `data-nar`; ids look like `name-f1`, `respond-r2`, `apply-d4`, `tell-p6`.
 - **Calendar files: on.** The action plan page downloads a check-in seven
   days out, and three refreshers (days 2, 14, 30) from `calendar/cues.json`.
 - **Partner mark: on.** `assets/partner-logo.png` and
@@ -109,5 +120,12 @@ files are built in the browser and downloaded.
 - Simulation: at desktop and phone widths the live shift page opens the
   rebuilt sim, the debrief shows, and the score comes back to the page, with
   no console errors.
+- Sub narration (34 checks, desktop and phone): Listen off plays nothing;
+  a flip stops the page clip and plays the card's clip; a second card
+  replaces it; closing stops it; drill answers and picks play their
+  feedback; typing and quiz answers stop the voice; the response clips play
+  with their own voice and captions; every `data-nar` item has a script and
+  a clip; no page or script mentions or links to another course.
+- Sources: 11, each cited on a page. Kirkpatrick and Bloom entries removed.
 - Not checked by ear: nobody has listened to the film narration or the page
   clips end to end.

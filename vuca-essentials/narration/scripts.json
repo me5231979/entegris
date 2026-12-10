@@ -21,7 +21,7 @@
  },
  {
   "id": "how-1",
-  "text": "Here is how the next thirty minutes go. Three short sections teach the three moves. In Ask, you learn the four conditions. In Match, you learn the response that fits each one. In Tell, you learn the five-part team update, and you write one. Then you lead a second shift, live, where the readings keep moving and your team disagrees. You finish with five short questions and one action for this week. If you want more depth later, the full course is linked on this page."
+  "text": "Here is how the next thirty minutes go. Three short sections teach the three moves. In Ask, you learn the four conditions. In Match, you learn the response that fits each one. In Tell, you learn the five-part team update, and you write one. Then you lead a second shift, live, where the readings keep moving and your team disagrees. You finish with five short questions and one action for this week."
  },
  {
   "id": "name-1",
@@ -81,6 +81,204 @@
  },
  {
   "id": "end-1",
-  "text": "That's the course. When it's volatile, stabilize. When it's uncertain, explore. When it's complex, simplify. When it's ambiguous, test and learn. Your one action is in your plan. Download your summary if you'd like a copy, and when you want to go deeper, the full course is linked right here. Thanks for spending this time with me."
+  "text": "That's the course. When it's volatile, stabilize. When it's uncertain, explore. When it's complex, simplify. When it's ambiguous, test and learn. Your one action is in your plan. Download your summary if you'd like a copy. Thanks for spending this time with me."
+ },
+ {
+  "id": "name-f1",
+  "text": "Volatility. Change happens quickly and is hard to predict. On the floor: a machine suddenly stops, a large rush order is added, or several people are absent. In the picture, a rush order arrives and the light turns red.",
+  "sub": true,
+  "label": "Volatility"
+ },
+ {
+  "id": "name-f2",
+  "text": "Uncertainty. Important information is missing. On the floor: no date for a replacement part, the cause of a defect is still under investigation, or staffing for the next shift is not confirmed. In the picture, fog hides what is on the pallet.",
+  "sub": true,
+  "label": "Uncertainty"
+ },
+ {
+  "id": "name-f3",
+  "text": "Complexity. People, systems, and priorities are connected. On the floor: a delay affects scheduling, quality, and shipping, a process crosses several departments, or a problem has several causes. In the picture, everyone pulls on the same knot of lines.",
+  "sub": true,
+  "label": "Complexity"
+ },
+ {
+  "id": "name-f4",
+  "text": "Ambiguity. It can be read in more than one way. On the floor: a new procedure can be read two ways, it is not clear who decides, or the team has never used this process. In the picture, two arrows point in different directions.",
+  "sub": true,
+  "label": "Ambiguity"
+ },
+ {
+  "id": "name-d1",
+  "text": "Sudden, unplanned change is the main feature of volatility.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "name-d2",
+  "text": "The outcome depends on information nobody has yet: when the part will arrive.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "name-d3",
+  "text": "One delay affects many connected functions and commitments.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "name-d4",
+  "text": "There are two reasonable readings of who owns the task, and neither is clearly right.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "name-d5",
+  "text": "An investigation is in progress. What is missing is information.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "name-d6",
+  "text": "The instructions exist, but people can read them in more than one way, so there is no clear answer.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-d1",
+  "text": "The speed of change is the difficulty. Stabilize: what changed, what did not, the priority, the checkpoint.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-d2",
+  "text": "The difficulty is missing information, and silence will make it worse. Explore, and share what you know.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-d3",
+  "text": "Many connected factors and functions. Simplify: outcome, factors, people, ownership.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-d4",
+  "text": "There is no standard yet and no clear answer. Run a small, safe test and learn from it.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-p1",
+  "text": "This lets the problem continue. There is no question, no measure, and no review point.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-p2",
+  "text": "This is small, controlled, and inside quality requirements. It has a measure and a review point, and the procedure owner agreed to it.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "respond-p3",
+  "text": "To skip a required check is not a test. A test always stays inside the standards.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p1",
+  "text": "This adds emotion and urgency to a situation that already has plenty of both. Expect rushing and mistakes.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p2",
+  "text": "It says what changed and what did not, sets one priority, and gives a checkpoint. That is the calm, direction, and short-term focus the team needs.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p3",
+  "text": "Complaining about the decision spreads frustration and gives no direction. The team still does not know what to do next.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p4",
+  "text": "This one creates panic. It raises anxiety and gives nobody a next step or a time.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p5",
+  "text": "This one makes the risk sound smaller than it is. The readings are a real risk, and you lose trust when the truth becomes clear.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "tell-p6",
+  "text": "Balanced: it names the risk, protects quality, gives a next step, and sets a time for the next update.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d1",
+  "text": "What is changing quickly? The readings, during the shift.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d2",
+  "text": "What information is missing? The cause, until someone can inspect.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d3",
+  "text": "What is connected? Production, maintenance, quality, and a customer commitment.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d4",
+  "text": "What can be read in more than one way? The instruction says nothing about this exact case.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d5",
+  "text": "The same facts, and two readings of what they mean. It also carries uncertainty, because the cause is unknown.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-d6",
+  "text": "Pressure is building fast: time is short and emotions are rising.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-p1",
+  "text": "A strong first move. Anxiety is rising and the readings are moving, so a calm huddle that protects safety and quality gives you time to explore everything else.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-p2",
+  "text": "Reasonable, if the team is not left waiting while you collect facts. Combine it with a short stabilizing message.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-p3",
+  "text": "Coordination will matter, but organizing four functions takes time that the moving readings may not give you. Stabilize first, then simplify.",
+  "sub": true,
+  "label": "Feedback"
+ },
+ {
+  "id": "apply-p4",
+  "text": "The gap in the instruction is real and should be escalated tonight. In the moment, though, the team needs direction before a test.",
+  "sub": true,
+  "label": "Feedback"
  }
 ]

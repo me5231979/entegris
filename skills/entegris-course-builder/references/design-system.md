@@ -101,6 +101,27 @@ directly under the thing they explain (`.hinttxt`), not in a help page.
 Feedback names the state ("Correct", "Not quite", "Saved", "Missing") so it
 never depends on color.
 
+**A Play button must give something to see and hear.** Four 5 second clips
+labelled "no sound" drew "why play and why no sound, it provides no value".
+A clip either has a voice (with captions and a "with voice" note) or it is
+a picture with no Play button. The same goes for narration: with Listen on,
+the page voice stops the moment the learner works on an activity, and the
+card or feedback they opened is read instead (`references/narration.md`).
+
+**Cite only what the learner sees.** The Sources page lists a source only
+when a page states the fact or idea it supports and carries its marker.
+Design-method sources (evaluation levels, objective taxonomies) stay out
+of the course. The build fails nothing here, so check it: every source id
+has at least one `{{c:N}}` outside the Sources page.
+
+**One course at a time.** A short version never mentions or links to a
+longer one unless the client asks for that. Learners are told this is the
+course.
+
+**Vary the pictures.** One scene repeated on many pages reads as the same
+picture. Change the camera, crop to the detail that matters, or use a
+different kind of graphic on some pages.
+
 **Check every change on a phone.** Every rule above came from a phone
 screenshot. Look at 375px and 320px before calling a change done.
 
