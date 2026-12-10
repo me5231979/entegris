@@ -1,6 +1,6 @@
 ---
 name: entegris-course-builder
-description: Build and maintain Entegris interactive web courses in the house design taken from the finished VUCA for Team Leaders course (serif headline with one italic word, condensed caps labels, book-mode pages with a fixed nav and bottom bar, cinematic Motion Sites cover) set in the Entegris brand (charcoal, red, teal). Use whenever the user asks to create, convert, restyle, or edit an Entegris course, training, learning module, onboarding, or workshop as a web page, wants a course to look like the VUCA course, or turns a facilitator deck or participant workbook into a self-paced course, even if they do not say "skill" or "template". Covers source extraction, learning design, copy rules, the design system and its components, optional narration, chat helper and simulation, the build, and the WCAG 2.2 AA and copy gates. Version 0.2.
+description: Build and maintain Entegris interactive web courses in the house design taken from the finished VUCA for Team Leaders course (condensed headlines and caps labels matched to entegris.com, no italic emphasis, book-mode pages with a fixed nav and bottom bar, cinematic cover) set in the Entegris brand (charcoal, red, teal). Use whenever the user asks to create, convert, restyle, or edit an Entegris course, training, learning module, onboarding, or workshop as a web page, wants a course to look like the VUCA course, or turns a facilitator deck or participant workbook into a self-paced course, even if they do not say "skill" or "template". Covers source extraction, learning design, copy rules, the design system and its components, optional narration, chat helper and simulation, the build, and the WCAG 2.2 AA and copy gates. Version 0.3.
 ---
 
 # Entegris course builder (0.2)
@@ -17,8 +17,9 @@ change.
 
 Four things are non-negotiable:
 
-1. **The house design.** Libre Caslon headlines with exactly one italic
-   word, Antonio caps labels, Inter body, in the Entegris palette only, on
+1. **The house design.** Roboto Condensed headlines and caps labels with
+   Open Sans body (the open match for entegris.com's Trade Gothic and Open
+   Sans), no italic emphasis, in the Entegris palette only, on
    the book-mode screen with its fixed nav and bottom bar. See
    `references/design-system.md` (start here), `references/look.md` and
    `brand/ENTEGRIS-BRAND.md`.
@@ -80,9 +81,9 @@ Four things are non-negotiable:
 Charcoal `#393630`, white, Entegris red `#B31A1B`, teal `#2A6A83`, warm
 neutrals. Sections alternate scopes (`th-light`, `th-warm`, `th-dark`,
 `th-teal`) and components read only scope variables (`--tx`, `--strong`,
-`--eyebrow`, `--focus`, `--btn-bg`), never raw hex. Headlines: Libre Caslon
-Display, one Libre Caslon Text italic word in `--strong`, ending in a period.
-Labels: Antonio 700 caps. Body: Inter. Square corners, red ticks, Entegris
+`--eyebrow`, `--focus`, `--btn-bg`), never raw hex. Headlines: Roboto
+Condensed, plain, ending in a period; emphasis by weight or `--strong`,
+never italics. Labels: Roboto Condensed 700 caps. Body: Open Sans. Square corners, red ticks, Entegris
 ring outlines as the only motif. State is never shown by color alone.
 
 The screen has three fixed layers: a white nav with a teal top rule, one
@@ -104,6 +105,38 @@ scroll layout. Progress is `localStorage` only (`<prefix>page`,
 footer. Nothing typed is stored or sent. API: `window.coursePager`
 (`go`, `goToKey`, `goToEl`, `current`, `count`) and a `course:page` event.
 
+## Added with VUCA Essentials (the 30-minute course)
+
+These are in the shared engine (`template/src/app.js`, `style.css`) and switch
+on from markup or files. `vuca-essentials/` in the course repo is the worked
+example.
+
+- **Film player** (`figure.film`): the course's own controls sit under the
+  picture (Play, progress, clock, Captions), captions print in a line under
+  the picture, and a transcript sits in `details.film-tx`. Add `data-silent`
+  for short looping clips that never pause narration. Native video controls
+  are not used, because they cover the picture.
+- **Scene pictures** (`figure.scene`, `.fcard.has-img`, `.recap.has-img`):
+  one visual world for the whole course. Put files in `assets/img/`; the
+  build copies them.
+- **Cover with a scene picture** (`section.cover.cover-scene` with
+  `.cover-floor`): use it when the course has its own imagery, so the cover
+  matches the pages. The smoke video cover stays for courses without one.
+- **Three-move strip** (`ol.amt`, `ol.amt.amt-side` with `aria-current`):
+  shows the course's few key points on the welcome, section heads and
+  summary. Build a course around three points a learner must still know in a
+  month.
+- **One-at-a-time drills** (`[data-drill][data-step="Event"]`).
+- **Message builder heading** (`#msg[data-print]`) for the printed summary.
+- **Calendar files** (`[data-ics="action"]`, `[data-ics="refresh"]`): a
+  check-in seven days out built from the action plan, and spaced refreshers
+  from `calendar/cues.json` (`[[days, title, text], ...]`). Files download;
+  nothing is sent.
+- **Partner mark**: put `assets/partner-logo.png` (for light pages) and
+  `assets/partner-logo-white.png` (for dark pages) in the course and set
+  `PARTNER` in `build.py`. One small logo then sits at the lower right of
+  every page, inside the page's bottom margin, so it never covers content.
+
 ## Reference files
 
 - `references/design-system.md`: start here for the look. The screen layout, layout rules learned from learners, component catalog, optional layers, breakpoints, and how to start a course from the design.
@@ -122,7 +155,7 @@ footer. Nothing typed is stored or sent. API: `window.coursePager`
 
 ## Open items to finalize
 
-- Confirm the Libre Caslon, Antonio and Inter type choice with Entegris brand owners (Trade Gothic is the site face but cannot be redistributed).
+- Ask Entegris for a Trade Gothic web licence if they want the exact site face; until then courses use Roboto Condensed and Open Sans.
 - Add the L&D accessibility contact address to the footer `[EDIT]` comment.
 - Decide the course SCORM wrapper (completion = quiz passed at 8 of 10, or all sections done) before the first LMS release. The simulation already packages and tracks itself (`references/simulation.md`).
 - Decide whether to keep a library of approved Motion Sites cover videos per course family.

@@ -5,8 +5,8 @@
 | # | Section | Element | Pager key | Notes |
 |---|---|---|---|---|
 | | Cover | `section.cover` | `cover` | Motion Sites cover; the only `h1` |
-| | Welcome | `section.hero.th-light` | `home` | h2 with italic word, five Bloom objectives (`ul.outcomes`), length line, Start and Skip to quiz, how-to-move list |
-| | Belief | `#start.manifesto.th-warm` + `.topics` marquee | `belief` | One creed sentence with an italic word, cited |
+| | Welcome | `section.hero.th-light` | `home` | plain h2, five Bloom objectives (`ul.outcomes`), length line, Start and Skip to quiz, how-to-move list |
+| | Belief | `#start.manifesto.th-warm` + `.topics` marquee | `belief` | One creed sentence, cited |
 | | Why this matters at Entegris | `#why.th-teal` | `why` | Company facts (cited to entegris.com) and the link to related Entegris courses (GLP for leader courses) |
 | | How it works | `#how` | `how` | Four Kolb stops with minutes; adult-learning callout |
 | 01 to 08 | Teaching sections | `section#<key>` with `.wrap` children | `<key>` | Each split into pages at `data-pg` markers; each ends with `.mark-done` and a `.bridge` |
@@ -35,7 +35,7 @@ A new page starts at any direct child of `.wrap` carrying `data-pg="Label"`.
 ## Module head
 
 `.module > .module-head` with `.mno` ("Module B · Objective 2"), an `h3` with
-one italic word, a sentence that starts "In this activity, you will...", and
+a plain headline, a sentence that starts "In this activity, you will...", and
 `.lframe` chips (You'll do, Target, Time). Optional `.idea` callout
 ("The idea") and `.evidence` (quoted source).
 

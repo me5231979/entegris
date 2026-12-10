@@ -13,11 +13,12 @@ SRC = os.path.join(HERE, 'src')
 VUCA = os.path.dirname(HERE)
 DOCS = os.path.join(os.path.dirname(VUCA), 'docs', 'vuca', 'sim')
 FONTS = {
-    'CASLON_DISPLAY': 'libre-caslon-display-latin-400-normal.woff2',
-    'CASLON_ITALIC': 'libre-caslon-text-latin-400-italic.woff2',
-    'INTER_400': 'inter-latin-400-normal.woff2',
-    'INTER_600': 'inter-latin-600-normal.woff2',
-    'ANTONIO': 'antonio-latin-700-normal.woff2',
+    'OS_400': 'open-sans-latin-400-normal.woff2',
+    'OS_600': 'open-sans-latin-600-normal.woff2',
+    'OS_700': 'open-sans-latin-700-normal.woff2',
+    'RC_300': 'roboto-condensed-latin-300-normal.woff2',
+    'RC_400': 'roboto-condensed-latin-400-normal.woff2',
+    'RC_700': 'roboto-condensed-latin-700-normal.woff2',
 }
 TITLE = 'Second shift, line 3 | Live simulation | VUCA for Team Leaders'
 DESC = 'A live VUCA simulation for Entegris team leaders: lead a night shift through a drifting process.'

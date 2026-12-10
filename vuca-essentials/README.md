@@ -1,61 +1,100 @@
 # VUCA for Team Leaders: Essentials (web course)
 
-A 30 minute version of the VUCA course for Entegris team leaders. It keeps
-the live simulation and cuts the rest down to the core model: the four
-conditions, the four responses, the live shift, a short knowledge check and
-one action for this week.
+A 30 minute web version of the VUCA course for Entegris team leaders, built
+from the facilitator deck and participant workbook. It is organized around
+the three points a learner should still know in a month:
+
+1. **Ask:** "What is making this situation difficult right now?"
+2. **Match:** stabilize volatility, explore uncertainty, simplify complexity,
+   test ambiguity. Always protect safety and quality, and escalate what is
+   not yours to decide.
+3. **Tell:** what we know, what we do not know yet, the priority right now,
+   what happens next, and when the next update is.
 
 - Live (GitHub Pages): `https://me5231979.github.io/entegris/vuca-essentials/`
 - Full course (about 75 minutes): `../vuca/`
 - Build: `python3 vuca-essentials/build.py` writes `vuca-essentials/index.html`
-  and copies it to `docs/vuca-essentials/`.
+  and copies it, with `assets/video`, `assets/img` and `assets/audio/narr`,
+  to `docs/vuca-essentials/`.
 - Source: `src/body.html` (content), `src/style.css`, `src/pager.js`
   (book mode), `src/app.js` (shared engine, identical to the full course and
   the skill template).
 
-## Timing (about 30 minutes)
+## Timing (about 30 minutes, 21 pages)
 
 | Part | Time | What the learner does |
 |---|---|---|
-| 01 Name it | ~5 min | Flip the four condition cards, then sort 8 shop-floor situations (target 7 of 8) |
-| 02 Respond | ~6 min | Learn stabilize, explore, simplify, test; pick the words; diagnose 6 situations |
-| 03 The live shift | ~12 min | Run the 10 minute simulation (or the text version) |
-| 04 Knowledge check | ~3 min | 5 questions, 4 correct to pass |
-| 05 Action plan | ~3 min | Three short prompts, Save my plan, print the summary |
+| Welcome and film | ~3 min | Watch the 99 second overview film (Ask. Match. Tell.) |
+| 01 Ask | ~4 min | Flip the four condition cards, then sort 6 shop-floor situations (target 5 of 6) |
+| 02 Match | ~4 min | Four responses with a 5 second clip each, then diagnose 4 events one at a time |
+| 03 Tell | ~5 min | The five-part update, two word choices, then write an update for a rush order |
+| 04 The live shift | ~10 min | Run the 10 minute simulation (or the text version) |
+| 05 Knowledge check | ~2 min | 5 questions, 4 correct to pass |
+| 06 Action plan | ~3 min | Ask, Match, Tell prompts, Save my plan, calendar check-in and refreshers |
 
-Welcome, why it matters and sources add a minute or two of reading.
+The island activity from the classroom session is not in this version: it is
+a 15 minute opener there, and the 30 minutes here go to the three moves.
+
+## Pictures, film and motion
+
+- One visual world: a miniature of the production line on a dark studio
+  ground (`assets/img/floor-*.webp`). The same line is on the cover, the
+  condition cards, the response clips, the Tell page and the summary.
+- `assets/video/overview.mp4` is the overview film (99 s, captions in
+  `overview.vtt`, transcript on the film page). It was composed in the
+  browser from the scene pictures, four generated clips, narration and
+  music. The four clips also stand alone as `stabilize`, `explore`,
+  `simplify` and `test` (5 s each, no sound).
+- The cover uses `cover-floor.webp` with a slow push-in. Pause motion stops
+  it, and it does not move under reduced motion.
+- The film, clips and narration are AI-generated. The line and the people
+  in it are fictional, and the film page says so.
 
 ## The simulation
 
-The Essentials course does not carry its own copy of the sim. The Apply page
-opens `../vuca/sim/index.html?embed=1` in the same full-screen panel the full
-course uses, so any fix to the sim reaches both courses. The sim must stay
-published at `docs/vuca/sim/` for this course to work. No SCORM package is
-built for Essentials.
+The Essentials course does not carry its own copy of the sim. The live shift
+page opens `../vuca/sim/index.html?embed=1` in the same full-screen panel the
+full course uses, so any fix to the sim reaches both courses. The sim must
+stay published at `docs/vuca/sim/` for this course to work. No SCORM package
+is built for Essentials.
 
 ## Optional layers
 
-Listen narration is on: `narration/scripts.json` holds one script per page
-(18), and `assets/audio/narr/<page id>.mp3` holds the clips, in the same
-ElevenLabs voice (Bella, via Higgsfield) as the full course. `belief-1` and
-`summary-1` reuse the full course's clips because those pages are the same;
-the other 16 were recorded for this course. Clips are trimmed and leveled to
--16 LUFS with the ffmpeg chain in the skill's `references/narration.md`.
+- **Narration: on.** `narration/scripts.json` holds one script per page (21)
+  and `assets/audio/narr/<page id>.mp3` holds the clips, in the same
+  ElevenLabs voice (Bella, via Higgsfield) as the full course. Clips are
+  trimmed and leveled to -16 LUFS with the ffmpeg chain in the skill's
+  `references/narration.md`.
+- **Calendar files: on.** The action plan page downloads a check-in seven
+  days out, and three refreshers (days 2, 14, 30) from `calendar/cues.json`.
+- **Partner mark: on.** `assets/partner-logo.png` and
+  `assets/partner-logo-white.png` put the Redberry logo at the lower right
+  of every page.
+- **"Ask the course" helper: off** (no `chat/qa.json`).
 
-The "Ask the course" helper is off (no `chat/qa.json` yet). The build turns
-it on when that file exists.
+## Type
+
+Roboto Condensed for headlines and labels, Open Sans for body, matched to
+entegris.com (Trade Gothic and Open Sans; Trade Gothic is licensed and is not
+embedded). No italic emphasis anywhere.
 
 ## Privacy
 
 Progress is stored in `localStorage` under `vucaess-page` and
-`vucaess-done-*` only. Typed answers are never stored or sent.
+`vucaess-done-*` only. Typed answers are never stored or sent. Calendar
+files are built in the browser and downloaded.
 
-## Gate run (2026-12-09)
+## Gate run (2026-12-10)
 
-- axe a11y audit, desktop and 320px: 0 serious, 0 critical.
-- Copy gate (`gate.py`): 0 failures (no em or en dashes).
-- Round trip (20 checks): all pages reachable, drills 20/20, picks, flips,
-  quiz pass at 4 of 5 with revisit links, save, print summary, progress 5/5,
-  sim opens, posts its result and closes with focus returned, console clean,
-  no 404s, no horizontal scroll at 320px, a narration clip loads for every
-  page, and Listen plays the current page's clip.
+- axe a11y audit at 1440, 320 and reduced motion: 0 serious, 0 critical, no
+  horizontal scroll.
+- Copy gate (`gate.py`): 0 failures.
+- Functional run (38 checks): film plays with captions under the picture and
+  pauses on page turn, clips play muted, drills, picks, message builder 5 of
+  5, quiz 5 of 5, calendar files valid, print summary, only the two
+  progress keys stored, all pictures load.
+- Narration: all 21 pages load their own clip with Listen on.
+- Partner mark: present on all 21 pages at desktop and phone, over no content.
+- Simulation opens from the live shift page with no errors.
+- Not checked by ear: nobody has listened to the film narration or the page
+  clips end to end.

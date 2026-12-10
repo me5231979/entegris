@@ -39,18 +39,18 @@ TRACKED = [
     ['resources', '09', 'Sources and glossary'],
 ]
 STORE_PREFIX = 'vuca-'
+PARTNER = 'Redberry'   # alt text for the partner logo on the cover; the mark shows only if the two logo files exist
 TITLE = 'VUCA for Team Leaders | Entegris'
 DESC = ('An Entegris web course for team leaders: diagnose volatility, uncertainty, complexity, '
         'and ambiguity, then choose the response that fits.')
 
 FONTS = {
-    'CASLON_DISPLAY': 'libre-caslon-display-latin-400-normal.woff2',
-    'CASLON_TEXT': 'libre-caslon-text-latin-400-normal.woff2',
-    'CASLON_ITALIC': 'libre-caslon-text-latin-400-italic.woff2',
-    'INTER_400': 'inter-latin-400-normal.woff2',
-    'INTER_500': 'inter-latin-500-normal.woff2',
-    'INTER_600': 'inter-latin-600-normal.woff2',
-    'ANTONIO': 'antonio-latin-700-normal.woff2',
+    'OS_400': 'open-sans-latin-400-normal.woff2',
+    'OS_600': 'open-sans-latin-600-normal.woff2',
+    'OS_700': 'open-sans-latin-700-normal.woff2',
+    'RC_300': 'roboto-condensed-latin-300-normal.woff2',
+    'RC_400': 'roboto-condensed-latin-400-normal.woff2',
+    'RC_700': 'roboto-condensed-latin-700-normal.woff2',
 }
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -92,6 +92,10 @@ def build():
         if bad or (x.get('p') and x['p'] not in narr):
             sys.exit('chat/qa.json: bad link in %s: %s %s' % (x['id'], bad, x.get('p')))
     config += 'window.COURSE_QA=%s;' % json.dumps(qa, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    # partner mark (optional): assets/partner-logo.png (for light pages) and partner-logo-white.png (for dark pages)
+    wm_l, wm_d = os.path.join(HERE, 'assets', 'partner-logo.png'), os.path.join(HERE, 'assets', 'partner-logo-white.png')
+    if os.path.isfile(wm_l) and os.path.isfile(wm_d):
+        config += 'window.COURSE_WM=%s;' % json.dumps({'name': PARTNER, 'light': 'data:image/png;base64,' + b64(wm_l), 'dark': 'data:image/png;base64,' + b64(wm_d)})
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>

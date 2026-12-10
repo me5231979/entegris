@@ -10,13 +10,14 @@
       </a>
       <div class="bar-r">
         <nav class="links" aria-label="Primary">
-          <a href="#name">Name it</a>
-          <a href="#respond">Respond</a>
+          <a href="#name">Ask</a>
+          <a href="#respond">Match</a>
+          <a href="#tell">Tell</a>
           <a href="#apply">Live shift</a>
           <a href="#nextstep">Action plan</a>
           <a class="nav-cta" href="#quiz">Knowledge check</a>
         </nav>
-        <button type="button" class="prog-btn" id="progBtn" aria-expanded="false" aria-controls="progPanel"><span class="pw">Progress</span> <b id="progCount">0/5</b></button>
+        <button type="button" class="prog-btn" id="progBtn" aria-expanded="false" aria-controls="progPanel"><span class="pw">Progress</span> <b id="progCount">0/6</b></button>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
           <span class="b b1" aria-hidden="true"></span><span class="b b2" aria-hidden="true"></span><span class="b b3" aria-hidden="true"></span>
         </button>
@@ -28,7 +29,7 @@
 
 <div class="prog-panel" id="progPanel" role="region" aria-label="Your progress" hidden>
   <div class="pp-h">Your progress</div>
-  <p class="prog-sum" id="progSum">0 of 5 sections complete.</p>
+  <p class="prog-sum" id="progSum">0 of 6 sections complete.</p>
   <ol class="prog-list" id="progList"></ol>
   <p class="prog-fine">Only your marked sections and current page are kept in this browser. What you type stays in this tab and is never sent. Reset it in the footer.</p>
   <p class="prog-fine" id="progStorageNote" hidden>Your browser is blocking saved progress, so marks reset when you close the tab.</p>
@@ -36,25 +37,24 @@
 <p class="sr" id="progStatus" role="status" aria-live="polite"></p>
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Course sections">
-  <a class="mlink" href="#name" data-prog="name"><span class="mono">01</span>The four conditions<span class="mdone">Done</span></a>
-  <a class="mlink" href="#respond" data-prog="respond"><span class="mono">02</span>Four responses<span class="mdone">Done</span></a>
-  <a class="mlink" href="#apply" data-prog="apply"><span class="mono">03</span>The live shift<span class="mdone">Done</span></a>
-  <a class="mlink" href="#quiz" data-prog="quiz"><span class="mono">04</span>Knowledge check<span class="mdone">Done</span></a>
+  <a class="mlink" href="#film"><span class="mono" aria-hidden="true">&middot;</span>The 99-second film</a>
+  <a class="mlink" href="#name" data-prog="name"><span class="mono">01</span>Ask: the four conditions<span class="mdone">Done</span></a>
+  <a class="mlink" href="#respond" data-prog="respond"><span class="mono">02</span>Match: four responses<span class="mdone">Done</span></a>
+  <a class="mlink" href="#tell" data-prog="tell"><span class="mono">03</span>Tell: the team update<span class="mdone">Done</span></a>
+  <a class="mlink" href="#apply" data-prog="apply"><span class="mono">04</span>The live shift<span class="mdone">Done</span></a>
+  <a class="mlink" href="#quiz" data-prog="quiz"><span class="mono">05</span>Knowledge check<span class="mdone">Done</span></a>
   <a class="mlink" href="#summary"><span class="mono" aria-hidden="true">&middot;</span>What you know</a>
-  <a class="mlink" href="#nextstep" data-prog="nextstep"><span class="mono">05</span>Your action plan<span class="mdone">Done</span></a>
+  <a class="mlink" href="#nextstep" data-prog="nextstep"><span class="mono">06</span>Your action plan<span class="mdone">Done</span></a>
   <a class="mlink" href="#resources"><span class="mono" aria-hidden="true">&middot;</span>Sources and glossary</a>
-  <div class="mprog" id="mprogLine">0 of 5 sections complete</div>
+  <div class="mprog" id="mprogLine">0 of 6 sections complete</div>
 </nav>
 
 <main id="main"><span id="top"></span>
 
-<!-- ═══════════ COVER (cinematic, after the Motion Sites "Cinematic Landing Page" layout) ═══════════ -->
-<section class="cover" aria-label="Cover">
+<!-- ═══════════ COVER (the miniature production line the whole course is set on) ═══════════ -->
+<section class="cover cover-scene" aria-label="Cover">
   <div class="cover-media" aria-hidden="true">
-    <video class="cover-video" id="coverVideo" muted loop playsinline preload="auto" poster="assets/video/cover-smoke.jpg" tabindex="-1">
-      <source src="assets/video/cover-smoke.webm" type="video/webm" />
-      <source src="assets/video/cover-smoke.mp4" type="video/mp4" />
-    </video>
+    <div class="cover-floor"><img src="assets/img/cover-floor.webp" alt="" width="1800" height="1012" /></div>
     <div class="cover-shade"></div>
     <svg class="cover-rings" viewBox="0 0 1000 700" focusable="false">
       <ellipse class="cr1" cx="420" cy="350" rx="300" ry="205" transform="rotate(-18 420 350)" pathLength="1"/>
@@ -67,7 +67,7 @@
   </div>
   <div class="cover-body">
     <p class="mono cover-course">VUCA for Team Leaders &middot; Essentials</p>
-    <h1 class="cover-title"><span class="sr">Lead when the plan changes.</span><span class="ct" aria-hidden="true" data-split>Lead when the plan <em>changes</em>.</span></h1>
+    <h1 class="cover-title"><span class="sr">Lead when the plan changes.</span><span class="ct" aria-hidden="true" data-split>Lead when the plan changes.</span></h1>
     <div class="cover-foot">
       <ul class="cover-vuca" aria-label="The four conditions this course covers">
         <li><b aria-hidden="true">V</b><span>Volatility</span></li>
@@ -87,22 +87,31 @@
 <!-- ═══════════ WELCOME AND OBJECTIVES ═══════════ -->
 <section class="hero th-light" aria-label="Welcome">
   <div class="wrap">
+   <div class="hero-split">
+    <div>
     <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Welcome &middot; What you will be able to do</span></span>
-    <h2>Diagnose first, then <em>respond</em>.</h2>
+    <h2>Three moves for a difficult shift.</h2>
     <p class="hello">Welcome.</p>
-    <p class="lead">A machine goes down. A rush order lands. Two people call out. Your team looks to you.{{c:1}} This is the 30-minute version: the core ideas, then a live shift to practice them. <b>By the end, you will be able to:</b></p>
+    <p class="lead">A machine stops. A rush order arrives. Two people are absent. Your team looks to you.{{c:1}} This 30-minute course gives you three moves for that moment: <b>ask</b> what is making it difficult, <b>match</b> your response, and <b>tell</b> your team. <b>By the end, you will be able to:</b></p>
     <ul class="outcomes" aria-label="Course objectives">
-      <li><b>Define</b> volatility, uncertainty, complexity, and ambiguity, and sort shop-floor examples into the right condition (at least 7 of 8 correct).</li>
-      <li><b>Diagnose</b> what is making a situation hard, then <b>choose</b> the matching response: stabilize, explore, simplify, or test.</li>
-      <li><b>Apply</b> all four responses while leading a drifting second shift in a live simulation, or in its text version.</li>
+      <li><b>Name</b> the four VUCA conditions and sort shop-floor examples (at least 5 of 6 correct).</li>
+      <li><b>Match</b> each condition to its response: stabilize, explore, simplify, or test.</li>
+      <li><b>Give</b> your team an update with five parts.</li>
+      <li><b>Apply</b> all three moves while you lead a second shift in a live simulation, or in its text version.</li>
       <li><b>Commit</b> to one leadership action for the next seven days.</li>
     </ul>
     <p class="meta-line"><b>About 30 minutes</b> &middot; self-paced &middot; nothing reported</p>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="#start">Start the course {{arrow}}</a>
+      <a class="btn btn-primary" href="#film">Watch the 99-second film {{arrow}}</a>
       <a class="btn btn-ghost" href="#quiz">Skip to the knowledge check</a>
     </div>
+    </div>
+    <a class="hero-film" href="#film">
+      <img src="assets/video/overview-poster.jpg" alt="" width="1280" height="720" />
+      <span class="hf-cap"><span class="hf-play" aria-hidden="true"></span><span><b>Watch first</b>The whole course in one 99-second film</span></span>
+    </a>
+   </div>
     <ol class="hw-mini" aria-label="How to move through this course">
       <li>Turn pages with the arrows, arrow keys, or a swipe</li>
       <li>Only the knowledge check is scored</li>
@@ -112,11 +121,45 @@
   </div>
 </section>
 
-<div class="topics th-light" role="img" aria-label="Topics: volatility, uncertainty, complexity, ambiguity, stabilize, explore, simplify, test and learn, safety and quality first">
-  <div class="wrap"><p class="tlabel mono">Each condition has its own response. Diagnose first.</p></div>
+<!-- ═══════════ THE FILM ═══════════ -->
+<section id="film" class="th-dark filmsec" aria-label="The course in 99 seconds">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Watch first &middot; 99 seconds</span></span>
+      <h2>The whole course in one film.</h2>
+      <p>Ask. Match. Tell. Watch the three moves once, on line 3. You practice each one in the sections that follow.</p>
+    </div>
+    <figure class="film film-main" data-dur="99">
+      <video preload="none" playsinline poster="assets/video/overview-poster.jpg" aria-label="Overview film: Ask, Match, Tell. 99 seconds, with captions and a transcript.">
+        <source src="assets/video/overview.mp4" type="video/mp4" />
+        <track kind="captions" srclang="en" label="English" src="assets/video/overview.vtt" />
+      </video>
+      <p class="film-cap" aria-hidden="true"></p>
+      <div class="film-bar">
+        <button type="button" class="film-play"><span>Play</span><span class="sr"> the overview film</span></button>
+        <span class="film-prog" aria-hidden="true"><span></span></span>
+        <span class="film-time" aria-hidden="true">0:00 / 1:39</span>
+        <button type="button" class="film-cc" aria-pressed="true">Captions</button>
+      </div>
+      <details class="film-tx">
+        <summary>Read the transcript</summary>
+        <p>It is a normal shift on line three. Then the plan changes. When work gets difficult, team leaders make three moves. Ask. Match. Tell.</p>
+        <p>First, ask one question. What is making this situation difficult right now? Is it the speed of change? Missing information? Too many connected parts? Or no single clear answer?</p>
+        <p>Then match your response to the answer. If things are changing fast, that is volatility. Stabilize. Say what changed, what did not, and the one priority for now. If information is missing, that is uncertainty. Explore. Separate the facts from the guesses, and list the open questions. If many parts are connected, that is complexity. Simplify. Agree on the outcome, and on who owns each step. If there is no clear answer, that is ambiguity. Test. Try one small, safe step, and measure the result.</p>
+        <p>Last, tell your team five things. What we know. What we do not know yet. The priority right now. What happens next. And when they will hear from you again.</p>
+        <p>Through all of it, protect safety and quality. If a decision is not yours to make, escalate it. Create enough clarity for your team to move responsibly. Ask. Match. Tell.</p>
+      </details>
+    </figure>
+    <p class="hinttxt">The film uses AI-generated animation and narration. The line and the people in it are fictional.</p>
+    <div class="adult">{{bulb}}<p><b>Why a film first?</b> People learn more from words and pictures together than from words alone, and a short overview makes the details easier to place.{{c:13}}</p></div>
+  </div>
+</section>
+
+<div class="topics th-light" role="img" aria-label="Topics: ask, match, tell, volatility, uncertainty, complexity, ambiguity, stabilize, explore, simplify, test, safety and quality first">
+  <div class="wrap"><p class="tlabel mono">Each condition has its own response. Ask first.</p></div>
   <div class="marquee" aria-hidden="true"><div class="track">
-    <div class="set"><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test and learn</span><span class="it">Safety and quality first</span></div>
-    <div class="set"><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test and learn</span><span class="it">Safety and quality first</span></div>
+    <div class="set"><span class="it">Ask</span><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Match</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test</span><span class="it">Tell</span><span class="it">Safety and quality first</span></div>
+    <div class="set"><span class="it">Ask</span><span class="it">Volatility</span><span class="it">Uncertainty</span><span class="it">Complexity</span><span class="it">Ambiguity</span><span class="it">Match</span><span class="it">Stabilize</span><span class="it">Explore</span><span class="it">Simplify</span><span class="it">Test</span><span class="it">Tell</span><span class="it">Safety and quality first</span></div>
   </div></div>
 </div>
 
@@ -124,7 +167,7 @@
 <section id="start" class="manifesto th-warm" aria-label="The belief">
   <div class="wrap">
     <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">The belief</span></span>
-    <p class="creed">Team leaders can&rsquo;t eliminate every unexpected change, unanswered question, or unclear situation. They can shape how the team <em>responds</em>.</p>
+    <p class="creed">Team leaders can&rsquo;t eliminate every unexpected change, unanswered question, or unclear situation. They can shape how the team responds.</p>
     <p class="creed-src">Leading in a VUCA environment means helping the team move forward thoughtfully, safely, and together, even when you don&rsquo;t have every answer.{{c:1}}</p>
   </div>
 </section>
@@ -132,10 +175,16 @@
 <!-- ═══════════ WHY THIS MATTERS AT ENTEGRIS ═══════════ -->
 <section id="why" class="th-teal" aria-label="Why this matters at Entegris">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Why this matters at Entegris</span></span>
-      <h2>Steady leaders protect what we <em>make</em>.</h2>
-      <p>Entegris names Manufacturing Excellence as a core competency of &ldquo;the Science of Innovation&rdquo;: ultraclean manufacturing and &ldquo;leading-edge quality control with integrated SPC.&rdquo;{{c:3}} Team leaders keep that precision steady when the plan moves.</p>
+    <div class="sec-split">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Why this matters at Entegris</span></span>
+        <h2>Steady leaders protect what we make.</h2>
+        <p>Entegris names Manufacturing Excellence as a core competency of &ldquo;the Science of Innovation&rdquo;: ultraclean manufacturing and &ldquo;leading-edge quality control with integrated SPC.&rdquo;{{c:3}} Team leaders keep that precision steady when the plan changes.</p>
+      </div>
+      <figure class="scene">
+        <img src="assets/img/floor-base.webp" alt="A miniature model of line 3 on a normal shift: a molding machine, an inspection table, a chart screen, and four team members in cleanroom suits. The status light is green." width="1200" height="776" />
+        <figcaption><b>Line 3</b>A normal shift. This course uses this line for every example.</figcaption>
+      </figure>
     </div>
     <div class="why-grid" role="list">
       <div class="fact" role="listitem"><b>1966</b><span>Founded; 60 years in business in September 2026{{c:3}}</span></div>
@@ -155,181 +204,330 @@
   <div class="wrap">
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">How this course works</span></span>
-      <h2>Learn it fast, then lead it <em>live</em>.</h2>
-      <p>Two short sections give you the model. Then you run a second shift where the readings keep drifting and your team disagrees, and you leave with one action for this week.</p>
+      <h2>Three moves, then a live shift.</h2>
+      <p>Three short sections teach the moves. Then you lead a second shift where the readings keep moving and your team disagrees. You leave with one action for this week.</p>
     </div>
+    <ol class="amt" aria-label="The three moves">
+      <li><span class="amt-n" aria-hidden="true">1</span><span class="amt-w">Ask</span><span class="amt-d">What is making this situation difficult right now?</span></li>
+      <li><span class="amt-n" aria-hidden="true">2</span><span class="amt-w">Match</span><span class="amt-d">Choose the response that fits the answer.</span></li>
+      <li><span class="amt-n" aria-hidden="true">3</span><span class="amt-w">Tell</span><span class="amt-d">Give your team an update with five parts.</span></li>
+    </ol>
     <div class="hw-list">
-      <div class="hw-step"><span class="hw-no" aria-hidden="true">01</span><div><h3>Name it</h3><p>Learn the four VUCA conditions and sort real shop-floor situations.</p><span class="kolb">Making sense of it</span></div><span class="chip">~5 min</span></div>
-      <div class="hw-step"><span class="hw-no" aria-hidden="true">02</span><div><h3>Respond</h3><p>Match each condition to its response: stabilize, explore, simplify, or test.</p><span class="kolb">Making sense of it</span></div><span class="chip">~6 min</span></div>
-      <div class="hw-step"><span class="hw-no" aria-hidden="true">03</span><div><h3>Lead the live shift</h3><p>Run line 3 on second shift as the clock ticks, then read your scored debrief.</p><span class="kolb">Active experimentation</span></div><span class="chip">~12 min</span></div>
-      <div class="hw-step"><span class="hw-no" aria-hidden="true">04</span><div><h3>Check and commit</h3><p>Answer five questions, then plan one action for the next seven days.</p><span class="kolb">Applying it at work</span></div><span class="chip">~6 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">01</span><div><h3>Ask</h3><p>Learn the four conditions and sort six shop-floor situations.</p><span class="kolb">Learn the move</span></div><span class="chip">~4 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">02</span><div><h3>Match</h3><p>Watch each response in a 5-second clip, then choose the response for four events.</p><span class="kolb">Learn the move</span></div><span class="chip">~4 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">03</span><div><h3>Tell</h3><p>Learn the five-part team update, then write one.</p><span class="kolb">Learn the move</span></div><span class="chip">~5 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">04</span><div><h3>Lead the live shift</h3><p>Run line 3 on second shift while the clock runs, then read your scored debrief.</p><span class="kolb">Practice</span></div><span class="chip">~10 min</span></div>
+      <div class="hw-step"><span class="hw-no" aria-hidden="true">05</span><div><h3>Check and commit</h3><p>Answer five questions, plan one action, and add it to your calendar.</p><span class="kolb">Use it at work</span></div><span class="chip">~5 min</span></div>
     </div>
-    <p class="hw-meta">About 30 minutes, in one sitting or several. Your place is saved in this browser.</p>
-    <div class="adult">{{bulb}}<p><b>Want more depth?</b> The full <a href="../vuca/">VUCA for Team Leaders</a> course (about 75 minutes) adds the island game, a self-assessment, four floor scenarios, and a practice tool for each response. Adults learn best when the idea meets a real problem right away, so this version gets you to the live shift quickly.{{c:6}}</p></div>
-    <p class="acr-line">Diagnose first, <b>then respond.</b></p>
+    <p class="hw-meta">About 30 minutes with the film, in one sitting or several. Your place is saved in this browser.</p>
+    <div class="adult">{{bulb}}<p><b>Want more depth?</b> The full <a href="../vuca/">VUCA for Team Leaders</a> course (about 75 minutes) adds the island game, a self-assessment, four floor scenarios, and a practice tool for each response. Adults learn best when an idea meets a real problem right away, so this version takes you to the live shift quickly.{{c:6}}</p></div>
+    <p class="acr-line">Ask. Match. <b>Tell.</b></p>
   </div>
 </section>
 
-<!-- ═══════════ 01 NAME IT ═══════════ -->
-<section id="name" class="th-warm" aria-label="Name it: the four VUCA conditions">
+<!-- ═══════════ 01 ASK ═══════════ -->
+<section id="name" class="th-warm" aria-label="Ask: the four VUCA conditions">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="you-are">Section 01 of 05.</span>
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Name it / 01</span></span>
-      <h2>Four conditions, one <em>acronym</em>.</h2>
-      <p>VUCA stands for volatility, uncertainty, complexity, and ambiguity: four kinds of situations that leave a team unsure.{{c:1}} Each one calls for a different response, so the name matters.{{c:5}}</p>
+    <div class="sec-split">
+      <div class="sec-head">
+        <span class="you-are">Section 01 of 06.</span>
+        <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Move 1 / Ask &middot; Objective 1</span></span>
+        <h2>Ask one question first.</h2>
+        <p class="bigq">What is making this situation difficult right now?</p>
+        <p>The answer is one of four conditions: volatility, uncertainty, complexity, or ambiguity. Together they are called VUCA.{{c:1}} Each one needs a different response, so the name matters.{{c:5}}</p>
+      </div>
+      <ol class="amt amt-side" aria-label="The three moves. You are on move 1.">
+        <li aria-current="step"><span class="amt-n" aria-hidden="true">1</span><span class="amt-w">Ask</span><span class="amt-d">What is making this situation difficult right now?</span></li>
+        <li><span class="amt-n" aria-hidden="true">2</span><span class="amt-w">Match</span></li>
+        <li><span class="amt-n" aria-hidden="true">3</span><span class="amt-w">Tell</span></li>
+      </ol>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
-        <h3>The four <em>conditions</em></h3>
-        <p>Each card gives a definition and what it looks like on the floor.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll learn</b>What each letter means</span><span class="lf-chip"><b>You&rsquo;ll do</b>Flip four cards</span><span class="lf-chip"><b>Time</b>2 min</span></div>
+        <h3>The four conditions</h3>
+        <p>Each card shows one condition on line 3. Flip the card for the definition and floor examples.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll learn</b>The four answers to the question</span><span class="lf-chip"><b>You&rsquo;ll do</b>Flip four cards</span><span class="lf-chip"><b>Time</b>2 min</span></div>
       </div>
       <div class="flip-grid" data-flip>
-        <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
-          <span class="face front"><span class="abbr" aria-hidden="true">V</span><h4>Volatility</h4><span class="def">Rapid change.</span><span class="hint">{{flip}}Flip for examples</span></span>
-          <span class="face back"><span class="tag">Change happens quickly and is hard to predict</span><p><b>On the floor:</b></p><ul><li>A machine suddenly stops</li><li>A large rush order is added</li><li>Several people call out</li></ul></span>
+        <div class="fcard has-img"><button type="button" class="flip-btn" aria-expanded="false">
+          <img class="fc-img" src="assets/img/floor-v.webp" alt="" width="1200" height="776" loading="lazy" />
+          <span class="face front"><span class="abbr" aria-hidden="true">V</span><h4>Volatility</h4><span class="def">Is it the speed of change?</span><span class="hint">{{flip}}Flip for examples</span></span>
+          <span class="face back"><span class="tag">Change happens quickly and is hard to predict</span><p><b>On the floor:</b></p><ul><li>A machine suddenly stops</li><li>A large rush order is added</li><li>Several people are absent</li></ul><p><b>In the picture:</b> a rush order arrives and the light turns red.</p></span>
         </button></div>
-        <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
-          <span class="face front"><span class="abbr" aria-hidden="true">U</span><h4>Uncertainty</h4><span class="def">Unclear about the outcome.</span><span class="hint">{{flip}}Flip for examples</span></span>
-          <span class="face back"><span class="tag">Important information is missing</span><p><b>On the floor:</b></p><ul><li>No date for a replacement part</li><li>A defect&rsquo;s cause is still under investigation</li><li>Next shift&rsquo;s staffing is unclear</li></ul></span>
+        <div class="fcard has-img"><button type="button" class="flip-btn" aria-expanded="false">
+          <img class="fc-img" src="assets/img/floor-u.webp" alt="" width="1200" height="776" loading="lazy" />
+          <span class="face front"><span class="abbr" aria-hidden="true">U</span><h4>Uncertainty</h4><span class="def">Is it missing information?</span><span class="hint">{{flip}}Flip for examples</span></span>
+          <span class="face back"><span class="tag">Important information is missing</span><p><b>On the floor:</b></p><ul><li>No date for a replacement part</li><li>The cause of a defect is still under investigation</li><li>Staffing for the next shift is not confirmed</li></ul><p><b>In the picture:</b> fog hides what is on the pallet.</p></span>
         </button></div>
-        <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
-          <span class="face front"><span class="abbr" aria-hidden="true">C</span><h4>Complexity</h4><span class="def">Multiple factors are connected.</span><span class="hint">{{flip}}Flip for examples</span></span>
-          <span class="face back"><span class="tag">People, systems, and priorities interconnect</span><p><b>On the floor:</b></p><ul><li>A delay hits scheduling, quality, and shipping</li><li>A process crosses several departments</li><li>A problem has several causes</li></ul></span>
+        <div class="fcard has-img"><button type="button" class="flip-btn" aria-expanded="false">
+          <img class="fc-img" src="assets/img/floor-c.webp" alt="" width="1200" height="776" loading="lazy" />
+          <span class="face front"><span class="abbr" aria-hidden="true">C</span><h4>Complexity</h4><span class="def">Is it too many connected parts?</span><span class="hint">{{flip}}Flip for examples</span></span>
+          <span class="face back"><span class="tag">People, systems, and priorities are connected</span><p><b>On the floor:</b></p><ul><li>A delay affects scheduling, quality, and shipping</li><li>A process crosses several departments</li><li>A problem has several causes</li></ul><p><b>In the picture:</b> everyone pulls on the same knot of lines.</p></span>
         </button></div>
-        <div class="fcard"><button type="button" class="flip-btn" aria-expanded="false">
-          <span class="face front"><span class="abbr" aria-hidden="true">A</span><h4>Ambiguity</h4><span class="def">No obvious answers.</span><span class="hint">{{flip}}Flip for examples</span></span>
-          <span class="face back"><span class="tag">Open to more than one reading</span><p><b>On the floor:</b></p><ul><li>A new procedure is open to interpretation</li><li>Decision rights are unclear</li><li>A process the team has never used</li></ul></span>
+        <div class="fcard has-img"><button type="button" class="flip-btn" aria-expanded="false">
+          <img class="fc-img" src="assets/img/floor-a.webp" alt="" width="1200" height="776" loading="lazy" />
+          <span class="face front"><span class="abbr" aria-hidden="true">A</span><h4>Ambiguity</h4><span class="def">Is there no single clear answer?</span><span class="hint">{{flip}}Flip for examples</span></span>
+          <span class="face back"><span class="tag">It can be read in more than one way</span><p><b>On the floor:</b></p><ul><li>A new procedure can be read two ways</li><li>It is not clear who decides</li><li>The team has never used this process</li></ul><p><b>In the picture:</b> two arrows point in different directions.</p></span>
         </button></div>
       </div>
       <div class="concept">
-        <span class="c-label">The two that get mixed up</span>
-        <p>With <b>uncertainty</b>, information is missing. Find it, and the situation clears up. With <b>ambiguity</b>, the information may all be there, but it can be read several ways, and more discussion often won&rsquo;t settle it.{{c:1}}</p>
+        <span class="c-label">The two that are easy to confuse</span>
+        <p>With <b>uncertainty</b>, information is missing. Find it, and the situation becomes clear. With <b>ambiguity</b>, the information may all be there, but people can read it in different ways, and more discussion often does not settle it.{{c:1}}</p>
       </div>
     </div>
 
     <div class="module" data-pg="Sort the shop floor">
       <div class="module-head">
         <span class="mno">Module B &middot; Objective 1</span>
-        <h3>Sort the shop <em>floor</em></h3>
-        <p>Sort eight real manufacturing situations into the four conditions.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Sort 8 situations</span><span class="lf-chip"><b>Target</b>7 of 8</span><span class="lf-chip"><b>Time</b>3 min</span></div>
+        <h3>Sort the shop floor</h3>
+        <p>Ask the question for six real manufacturing situations. Choose before you read the feedback.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Sort 6 situations</span><span class="lf-chip"><b>Target</b>5 of 6</span><span class="lf-chip"><b>Time</b>2 min</span></div>
       </div>
-      <div class="drill" data-drill data-target="7" data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
-        <div class="drill-top"><p class="flabel">Which condition is this, mainly?</p><span class="drill-score" aria-live="polite"></span></div>
-        <div class="drill-item" data-answer="v" data-why="Sudden, unplanned change: the defining feature of volatility."><p class="drill-q"><span class="qn">01</span>A machine suddenly stops working mid-shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="u" data-why="The outcome depends on information nobody has yet: when the part will arrive."><p class="drill-q"><span class="qn">02</span>The team doesn&rsquo;t know when a replacement part will arrive.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="c" data-why="One delay ripples across many connected functions and commitments."><p class="drill-q"><span class="qn">03</span>A production delay hits scheduling, maintenance, quality, shipping, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="a" data-why="Two reasonable readings of who owns the task, and no obvious right one."><p class="drill-q"><span class="qn">04</span>Two team members believe the same task belongs to different roles.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="v" data-why="The plan itself moved, quickly and without warning."><p class="drill-q"><span class="qn">05</span>A large rush order changes production priorities mid-shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="u" data-why="An investigation is underway; the missing piece is information."><p class="drill-q"><span class="qn">06</span>The cause of a defect is still being investigated.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="c" data-why="Many functions and priorities have to come together for one decision."><p class="drill-q"><span class="qn">07</span>A decision needs input from engineering, quality, operations, and safety.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="a" data-why="The instructions exist but can be read more than one way, so there is no obvious answer."><p class="drill-q"><span class="qn">08</span>A new procedure is open to interpretation and doesn&rsquo;t cover this exact case.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+      <div class="drill" data-drill data-target="5" data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
+        <div class="drill-top"><p class="flabel">What is making this difficult, mainly?</p><span class="drill-score" aria-live="polite"></span></div>
+        <div class="drill-item" data-answer="v" data-why="Sudden, unplanned change is the main feature of volatility."><p class="drill-q"><span class="qn">01</span>A machine suddenly stops working in the middle of the shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="u" data-why="The outcome depends on information nobody has yet: when the part will arrive."><p class="drill-q"><span class="qn">02</span>The team does not know when a replacement part will arrive.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="c" data-why="One delay affects many connected functions and commitments."><p class="drill-q"><span class="qn">03</span>A production delay affects scheduling, maintenance, quality, shipping, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="a" data-why="There are two reasonable readings of who owns the task, and neither is clearly right."><p class="drill-q"><span class="qn">04</span>Two team members believe the same task belongs to different roles.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="u" data-why="An investigation is in progress. What is missing is information."><p class="drill-q"><span class="qn">05</span>The cause of a defect is still being investigated.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="a" data-why="The instructions exist, but people can read them in more than one way, so there is no clear answer."><p class="drill-q"><span class="qn">06</span>A new procedure can be read two ways and does not cover this exact case.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
-      <p class="hinttxt">Examples from the facilitator deck, slide 7.{{c:1}} Real situations often carry two conditions; each answer here names the main one.</p>
+      <p class="hinttxt">Examples from the facilitator deck, slide 7.{{c:1}} Real situations often carry two conditions. Each answer here names the main one.</p>
+      <div class="adult">{{bulb}}<p><b>Why answer before you are told?</b> Trying to recall an answer strengthens memory more than reading it again.{{c:11}} That is also why the knowledge check comes after the live shift.</p></div>
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="name" aria-pressed="false">{{check}}Mark section 01 done</button></div>
-      <div class="bridge"><span class="b-label">Next</span><p>Each condition needs its own <em>response</em>.</p></div>
+      <div class="bridge"><span class="b-label">Next</span><p>Each answer has its own response.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 02 RESPOND ═══════════ -->
-<section id="respond" class="th-light" aria-label="Four practical leadership responses">
+<!-- ═══════════ 02 MATCH ═══════════ -->
+<section id="respond" class="th-light" aria-label="Match: four practical leadership responses">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="you-are">Section 02 of 05.</span>
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Respond / 02</span></span>
-      <h2>Different conditions need different <em>leadership</em>.</h2>
-      <p>The right move depends on what is making the situation difficult.{{c:1}}</p>
+    <div class="sec-split">
+      <div class="sec-head">
+        <span class="you-are">Section 02 of 06.</span>
+        <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Move 2 / Match &middot; Objective 2</span></span>
+        <h2>Match your response to the answer.</h2>
+        <p>We stabilize volatility. We explore uncertainty. We simplify complexity. We test ambiguity.{{c:1}} The right move depends on what is making the situation difficult.</p>
+      </div>
+      <ol class="amt amt-side" aria-label="The three moves. You are on move 2.">
+        <li><span class="amt-n" aria-hidden="true">1</span><span class="amt-w">Ask</span></li>
+        <li aria-current="step"><span class="amt-n" aria-hidden="true">2</span><span class="amt-w">Match</span><span class="amt-d">Choose the response that fits the answer.</span></li>
+        <li><span class="amt-n" aria-hidden="true">3</span><span class="amt-w">Tell</span></li>
+      </ol>
     </div>
     <div class="module">
       <div class="module-head">
         <span class="mno">Module A</span>
-        <h3>The model in one <em>line</em></h3>
-        <p>We stabilize volatility. We explore uncertainty. We simplify complexity. We test ambiguity.{{c:1}} Each starts with a diagnostic question.</p>
-        <div class="lframe"><span class="lf-chip"><b>The question</b>What is making this situation difficult right now?</span><span class="lf-chip"><b>Time</b>2 min</span></div>
+        <h3>Four conditions, four responses</h3>
+        <p>Each clip shows line 3 before and after the response. Play all four.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Play four 5-second clips</span><span class="lf-chip"><b>Time</b>2 min</span></div>
       </div>
       <div class="resp-grid" role="list">
-        <article class="resp" role="listitem"><span class="verb">Stabilize</span><span class="cond">Volatility</span><p class="dq">Is it the speed of change?</p><p class="need">Pause, confirm what changed and what didn&rsquo;t, name the priority, and set the next checkpoint.</p></article>
-        <article class="resp" role="listitem"><span class="verb">Explore</span><span class="cond">Uncertainty</span><p class="dq">Is it missing information?</p><p class="need">Separate facts, assumptions, and questions. Say what you know, what you don&rsquo;t, and what&rsquo;s next.</p></article>
-        <article class="resp" role="listitem"><span class="verb">Simplify</span><span class="cond">Complexity</span><p class="dq">Is it the number of interconnected factors?</p><p class="need">Clarify the outcome, the factors, the people involved, and who owns each next step.</p></article>
-        <article class="resp" role="listitem"><span class="verb">Test</span><span class="cond">Ambiguity</span><p class="dq">Is it the lack of one clear answer?</p><p class="need">Try a small, safe step with an agreed measure, review it, then adjust or standardize.</p></article>
+        <article class="resp has-clip" role="listitem">
+          <figure class="film film-sm" data-silent>
+            <video src="assets/video/stabilize.mp4" poster="assets/video/stabilize.jpg" preload="none" muted playsinline aria-label="Silent clip, 5 seconds. Boxes arrive in a pile and the light turns red. Then the team stops, gathers, and stacks the order in one marked place."></video>
+            <div class="film-bar"><button type="button" class="film-play"><span>Play</span><span class="sr"> the stabilize clip</span></button><span class="film-note">5 seconds, no sound</span></div>
+          </figure>
+          <div class="resp-b"><span class="cond">If things are changing fast: volatility</span><span class="verb">Stabilize</span>
+            <ol class="steps"><li>Say what changed.</li><li>Say what did not change.</li><li>Name one priority for now, and set the next checkpoint.</li></ol></div>
+        </article>
+        <article class="resp has-clip" role="listitem">
+          <figure class="film film-sm" data-silent>
+            <video src="assets/video/explore.mp4" poster="assets/video/explore.jpg" preload="none" muted playsinline aria-label="Silent clip, 5 seconds. Fog hides what is on a pallet. Then a team member shines a light on it and sorts what they find into labeled trays."></video>
+            <div class="film-bar"><button type="button" class="film-play"><span>Play</span><span class="sr"> the explore clip</span></button><span class="film-note">5 seconds, no sound</span></div>
+          </figure>
+          <div class="resp-b"><span class="cond">If information is missing: uncertainty</span><span class="verb">Explore</span>
+            <ol class="steps"><li>Separate the facts from the guesses.</li><li>List the open questions.</li><li>Say what you know, what you do not know, and what is next.</li></ol></div>
+        </article>
+        <article class="resp has-clip" role="listitem">
+          <figure class="film film-sm" data-silent>
+            <video src="assets/video/simplify.mp4" poster="assets/video/simplify.jpg" preload="none" muted playsinline aria-label="Silent clip, 5 seconds. Everyone pulls on a knot of colored lines. Then the lines run straight to one target, and a board shows who owns each step."></video>
+            <div class="film-bar"><button type="button" class="film-play"><span>Play</span><span class="sr"> the simplify clip</span></button><span class="film-note">5 seconds, no sound</span></div>
+          </figure>
+          <div class="resp-b"><span class="cond">If many parts are connected: complexity</span><span class="verb">Simplify</span>
+            <ol class="steps"><li>Agree on the outcome.</li><li>Name the factors and the people involved.</li><li>Agree who owns each next step.</li></ol></div>
+        </article>
+        <article class="resp has-clip" role="listitem">
+          <figure class="film film-sm" data-silent>
+            <video src="assets/video/test.mp4" poster="assets/video/test.jpg" preload="none" muted playsinline aria-label="Silent clip, 5 seconds. Two arrows on the floor point in different directions. Then the team marks a small area with cones and measures one trial."></video>
+            <div class="film-bar"><button type="button" class="film-play"><span>Play</span><span class="sr"> the test clip</span></button><span class="film-note">5 seconds, no sound</span></div>
+          </figure>
+          <div class="resp-b"><span class="cond">If there is no clear answer: ambiguity</span><span class="verb">Test</span>
+            <ol class="steps"><li>Try one small, safe step.</li><li>Measure the result.</li><li>Review it, then adjust or make it the standard.</li></ol></div>
+        </article>
       </div>
-      <div class="evidence"><span class="e-label">Non-negotiable</span><p>In manufacturing, any test stays within safety, quality, regulatory, and process-control requirements. Test-and-learn never means ignoring standards.{{c:1}} Snowden and Boone describe the same move when cause and effect are unclear: small, safe-to-fail experiments.{{c:7}}</p><span class="e-src">Facilitator deck, slide 17 notes; Snowden &amp; Boone (2007), Harvard Business Review.</span></div>
-    </div>
-
-    <div class="module" data-pg="Choose your words">
-      <div class="module-head">
-        <span class="mno">Module B</span>
-        <h3>Choose your <em>words</em></h3>
-        <p>Two moments from a shift. Pick the move that fits.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Make two calls</span><span class="lf-chip"><b>Time</b>2 min</span></div>
-      </div>
-      <div class="pick" data-pick>
-        <p class="pick-q" id="pk-st">The schedule changes for the third time today. Which opening line stabilizes the team?</p>
-        <div class="opts stack" role="group" aria-labelledby="pk-st">
-          <button type="button" aria-pressed="false" data-fb="This adds emotion and urgency to a situation that already has plenty. Expect rushing and mistakes.">&ldquo;This is a mess. We&rsquo;re never going to make it. Everybody move fast!&rdquo;</button>
-          <button type="button" aria-pressed="false" data-ok="1" data-fb="It names what changed and what didn&rsquo;t, sets one priority, and gives a checkpoint, which is the calm, direction, and short-term focus the team needs.">&ldquo;Quick huddle. Order 114 moves to the front. What hasn&rsquo;t changed: safety checks and quality holds. Priority for the next two hours is 114. We regroup at 2:00.&rdquo;</button>
-          <button type="button" aria-pressed="false" data-fb="Venting about the decision spreads frustration and gives no direction. The team still doesn&rsquo;t know what to do next.">&ldquo;I don&rsquo;t know what they&rsquo;re thinking upstairs. Just do your best.&rdquo;</button>
+      <div class="protect">
+        <img src="assets/img/floor-protect.webp" alt="Line 3 with a shield above the machine. The team keeps working inside the marked area." width="1200" height="776" loading="lazy" />
+        <div class="protect-b">
+          <span class="p-label">Always</span>
+          <p class="p-h">Protect safety and quality.</p>
+          <p>Any test stays inside safety, quality, regulatory, and process-control requirements. To test and learn never means to ignore a standard.{{c:1}} If a decision is not yours to make, escalate it.</p>
+          <p>Snowden and Boone describe the same move for situations where cause and effect are not clear: small experiments that are safe to fail.{{c:7}}</p>
         </div>
-        <p class="fb" aria-live="polite"></p>
-      </div>
-      <div class="pick" data-pick style="margin-top:18px">
-        <p class="pick-q" id="pk-test">A revised procedure adds a quality check but doesn&rsquo;t say who does it or when. Shifts are doing it differently. Which is a safe, useful test?</p>
-        <div class="opts stack" role="group" aria-labelledby="pk-test">
-          <button type="button" aria-pressed="false" data-fb="This just lets the problem continue. There&rsquo;s no question, no measure, and no review point.">Let each shift keep doing it their own way and see what happens.</button>
-          <button type="button" aria-pressed="false" data-ok="1" data-fb="This is small, controlled, and inside quality requirements, with a measure and a review point.">With the procedure owner&rsquo;s agreement, for one week the first operator on each shift does the check at the start of each lot and logs it. Quality reviews the log Friday.</button>
-          <button type="button" aria-pressed="false" data-fb="Skipping a required check isn&rsquo;t a test. A test always stays inside the standards.">Skip the check until someone rewrites the procedure.</button>
-        </div>
-        <p class="fb" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="module" data-pg="Diagnose, then respond">
       <div class="module-head">
-        <span class="mno">Module C &middot; Objective 2</span>
-        <h3>Diagnose, then <em>respond</em></h3>
-        <p>Ask the diagnostic question, then choose the response that leads.</p>
-        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Call 6 situations</span><span class="lf-chip"><b>Time</b>2 min</span></div>
+        <span class="mno">Module B &middot; Objective 2</span>
+        <h3>Diagnose, then respond</h3>
+        <p>Four events, one at a time. Ask the question, then choose the response that should lead.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Respond to 4 events, then choose a safe test</span><span class="lf-chip"><b>Time</b>2 min</span></div>
       </div>
-      <div class="drill" data-drill data-opts="s:Stabilize|e:Explore|m:Simplify|t:Test">
-        <div class="drill-top"><p class="flabel">Which response leads?</p><span class="drill-score" aria-live="polite"></span></div>
-        <div class="drill-item" data-answer="s" data-why="Speed of change is the difficulty. Stabilize: what changed, what didn&rsquo;t, the priority, the checkpoint."><p class="drill-q"><span class="qn">01</span>Two call-outs at shift start, and a rush order lands at the same time.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="e" data-why="The difficulty is missing information, and silence will make it worse. Explore and share what you know."><p class="drill-q"><span class="qn">02</span>Rumors say the line is moving buildings. Leadership hasn&rsquo;t confirmed anything.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="m" data-why="Many connected factors and functions. Simplify: outcome, factors, people, ownership."><p class="drill-q"><span class="qn">03</span>A late shipment touches scheduling, maintenance, quality, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="t" data-why="No standard yet and no obvious answer. Run a small, safe test and learn."><p class="drill-q"><span class="qn">04</span>The team is trying a new changeover method, and there&rsquo;s no standard for it yet.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="s" data-why="Rapid shifting priorities: give the team a fixed point and a checkpoint."><p class="drill-q"><span class="qn">05</span>Production priorities changed twice before lunch.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="e" data-why="The outcome hinges on information nobody has yet. Separate what you know from what you&rsquo;re guessing."><p class="drill-q"><span class="qn">06</span>Nobody knows yet whether the new material will pass qualification.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+      <div class="drill" data-drill data-step="Event" data-opts="s:Stabilize|e:Explore|m:Simplify|t:Test">
+        <div class="drill-top"><p class="flabel">Which response should lead?</p><span class="drill-score" aria-live="polite"></span></div>
+        <div class="drill-item" data-answer="s" data-why="The speed of change is the difficulty. Stabilize: what changed, what did not, the priority, the checkpoint."><p class="drill-q"><span class="qn">01</span>Two people are absent at the start of the shift, and a rush order arrives at the same time.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="e" data-why="The difficulty is missing information, and silence will make it worse. Explore, and share what you know."><p class="drill-q"><span class="qn">02</span>People are saying the line will move to another building. Leadership has not confirmed anything.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="m" data-why="Many connected factors and functions. Simplify: outcome, factors, people, ownership."><p class="drill-q"><span class="qn">03</span>A late shipment affects scheduling, maintenance, quality, and a customer commitment.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="t" data-why="There is no standard yet and no clear answer. Run a small, safe test and learn from it."><p class="drill-q"><span class="qn">04</span>The team is trying a new changeover method, and there is no standard for it yet.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+      </div>
+      <div class="pick" data-pick style="margin-top:18px">
+        <p class="pick-q" id="pk-test">A revised procedure adds a quality check, but it does not say who does the check or when. Each shift does it differently. Which is a safe, useful test?</p>
+        <div class="opts stack" role="group" aria-labelledby="pk-test">
+          <button type="button" aria-pressed="false" data-fb="This lets the problem continue. There is no question, no measure, and no review point.">Let each shift continue in its own way and see what happens.</button>
+          <button type="button" aria-pressed="false" data-ok="1" data-fb="This is small, controlled, and inside quality requirements. It has a measure and a review point, and the procedure owner agreed to it.">With the procedure owner&rsquo;s agreement, for one week the first operator on each shift does the check at the start of each lot and records it. Quality reviews the record on Friday.</button>
+          <button type="button" aria-pressed="false" data-fb="To skip a required check is not a test. A test always stays inside the standards.">Skip the check until someone rewrites the procedure.</button>
+        </div>
+        <p class="fb" aria-live="polite"></p>
       </div>
       <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="respond" aria-pressed="false">{{check}}Mark section 02 done</button></div>
-      <div class="bridge"><span class="b-label">Next</span><p>Now use all four at once, on second <em>shift</em>.</p></div>
+      <div class="bridge"><span class="b-label">Next</span><p>Your team needs to hear it from you.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 03 APPLY: THE LIVE SHIFT ═══════════ -->
-<section id="apply" class="th-warm" aria-label="The live shift">
+<!-- ═══════════ 03 TELL ═══════════ -->
+<section id="tell" class="th-warm" aria-label="Tell: the five-part team update">
+  <div class="wrap">
+    <div class="sec-split">
+      <div class="sec-head">
+        <span class="you-are">Section 03 of 06.</span>
+        <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Move 3 / Tell &middot; Objective 3</span></span>
+        <h2>Tell your team five things.</h2>
+        <p>Your team does not expect you to know everything. They expect you to communicate clearly, protect what matters, and help them take the next step.{{c:1}}</p>
+      </div>
+      <ol class="amt amt-side" aria-label="The three moves. You are on move 3.">
+        <li><span class="amt-n" aria-hidden="true">1</span><span class="amt-w">Ask</span></li>
+        <li><span class="amt-n" aria-hidden="true">2</span><span class="amt-w">Match</span></li>
+        <li aria-current="step"><span class="amt-n" aria-hidden="true">3</span><span class="amt-w">Tell</span><span class="amt-d">Give your team an update with five parts.</span></li>
+      </ol>
+    </div>
+    <div class="module">
+      <div class="module-head">
+        <span class="mno">Module A</span>
+        <h3>The five-part update</h3>
+        <p>Use it in a short huddle. It takes less than a minute to say.{{c:2}}</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll learn</b>The five parts, in order</span><span class="lf-chip"><b>Time</b>1 min</span></div>
+      </div>
+      <div class="tell-top">
+        <figure class="scene">
+          <img src="assets/img/floor-tell.webp" alt="Line 3. The team stands together in a short huddle. The team leader points to a board with five lines on it." width="1200" height="776" loading="lazy" />
+          <figcaption><b>The huddle</b>One minute, five parts, everyone hears the same thing.</figcaption>
+        </figure>
+        <ol class="tell5" aria-label="The five parts of a team update">
+          <li><b>What we know</b><span>Facts only.</span></li>
+          <li><b>What we do not know yet</b><span>Say it plainly. Silence makes uncertainty worse.</span></li>
+          <li><b>The priority right now</b><span>One priority, not five.</span></li>
+          <li><b>What happens next</b><span>Who does what.</span></li>
+          <li><b>When the next update is</b><span>A time, not &ldquo;soon&rdquo;.</span></li>
+        </ol>
+      </div>
+      <div class="concept" style="margin-top:22px">
+        <span class="c-label">Why these five</span>
+        <p>Parts 1 and 2 give honesty. Parts 3 and 4 give direction. Part 5 gives a checkpoint, so nobody has to guess when they will hear from you again.</p>
+      </div>
+    </div>
+
+    <div class="module" data-pg="Choose your words">
+      <div class="module-head">
+        <span class="mno">Module B</span>
+        <h3>Choose your words</h3>
+        <p>Two moments from a shift. Choose the message that fits.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Choose two messages</span><span class="lf-chip"><b>Time</b>2 min</span></div>
+      </div>
+      <div class="pick" data-pick>
+        <p class="pick-q" id="pk-st">The schedule changes for the third time today. Which opening message stabilizes the team?</p>
+        <div class="opts stack" role="group" aria-labelledby="pk-st">
+          <button type="button" aria-pressed="false" data-fb="This adds emotion and urgency to a situation that already has plenty of both. Expect rushing and mistakes.">&ldquo;This is chaos. We will never finish. Everybody move fast!&rdquo;</button>
+          <button type="button" aria-pressed="false" data-ok="1" data-fb="It says what changed and what did not, sets one priority, and gives a checkpoint. That is the calm, direction, and short-term focus the team needs.">&ldquo;Quick huddle. Order 114 moves to the front. What has not changed: safety checks and quality holds. The priority for the next two hours is 114. We meet again at 14:00.&rdquo;</button>
+          <button type="button" aria-pressed="false" data-fb="Complaining about the decision spreads frustration and gives no direction. The team still does not know what to do next.">&ldquo;I do not know what the planners are thinking. Just do your best.&rdquo;</button>
+        </div>
+        <p class="fb" aria-live="polite"></p>
+      </div>
+      <div class="pick" data-pick style="margin-top:18px">
+        <p class="pick-q" id="pk-tone">Readings on a machine are moving toward the limit, and nobody knows why yet. Which message avoids panic and also takes the risk seriously?</p>
+        <div class="opts stack" role="group" aria-labelledby="pk-tone">
+          <button type="button" aria-pressed="false" data-fb="This one creates panic. It raises anxiety and gives nobody a next step or a time.">&ldquo;We might be shipping bad parts and this could cost us the customer. Everyone stay alert, this is serious.&rdquo;</button>
+          <button type="button" aria-pressed="false" data-fb="This one makes the risk sound smaller than it is. The readings are a real risk, and you lose trust when the truth becomes clear.">&ldquo;It is nothing. Readings move all the time. Keep running so we reach the target.&rdquo;</button>
+          <button type="button" aria-pressed="false" data-ok="1" data-fb="Balanced: it names the risk, protects quality, gives a next step, and sets a time for the next update.">&ldquo;Readings are moving toward the limit. We do not know why yet. Quality comes first, so we are adding checks now and I am calling Quality. Next update at 19:30.&rdquo;</button>
+        </div>
+        <p class="fb" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="module" data-pg="Write your update">
+      <div class="module-head">
+        <span class="mno">Module C &middot; Objective 3</span>
+        <h3>Write your update</h3>
+        <p>Write the update you would give in this situation. The check on the right shows which parts are in place.</p>
+        <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Write a five-part update</span><span class="lf-chip"><b>Time</b>2 min</span></div>
+      </div>
+      <div class="case">
+        <p><b>14:10, line 2.</b> Planning has moved order 114 to the front. It must ship tonight. The changeover takes about 40 minutes. The job you were running will now finish tomorrow, and nobody has told you yet if overtime is approved.</p>
+      </div>
+      <div class="msg-grid" id="msg" data-print="My team update (order 114)" style="margin-top:18px">
+        <div class="shell">
+          <label class="field"><span>1. What we know</span><small>Facts only.</small><textarea data-msg="known" rows="2" data-keep="m-known"></textarea></label>
+          <label class="field"><span>2. What we do not know yet</span><textarea data-msg="unknown" rows="2" data-keep="m-unknown"></textarea></label>
+          <label class="field"><span>3. The priority right now</span><textarea data-msg="priority" rows="2" data-keep="m-priority"></textarea></label>
+          <label class="field"><span>4. What happens next</span><textarea data-msg="next" rows="2" data-keep="m-next"></textarea></label>
+          <label class="field"><span>5. When the next update is</span><small>A time, not &ldquo;soon&rdquo;.</small><textarea data-msg="update" rows="1" data-keep="m-update"></textarea></label>
+        </div>
+        <div class="shell">
+          <p class="flabel">Five-part check</p>
+          <ul class="checklist" id="msgCheck" aria-live="polite">
+            <li data-c="known"><span class="st">Missing</span>What we know</li>
+            <li data-c="unknown"><span class="st">Missing</span>What we do not know yet</li>
+            <li data-c="priority"><span class="st">Missing</span>The priority right now</li>
+            <li data-c="next"><span class="st">Missing</span>What happens next</li>
+            <li data-c="update"><span class="st">Missing</span>When the next update is</li>
+          </ul>
+          <p class="flabel" style="margin-top:16px">Read it aloud</p>
+          <div class="preview" id="msgPreview" data-empty="Your update appears here as you type."></div>
+          <div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="msgExample">Show an example message</button></div>
+          <div class="preview" id="msgEx" hidden>Here&rsquo;s where we are. Order 114 has moved to the front and it ships tonight. The changeover takes about 40 minutes, and the job we were running will finish tomorrow. What we don&rsquo;t know yet: if overtime is approved. Our priority right now: a safe changeover and a good first-piece check on 114. Next: Ana and Wei start the changeover, Sam stages the material, and I will ask Planning about overtime. I&rsquo;ll update you at 15:00, sooner if anything changes.</div>
+        </div>
+      </div>
+      <p class="hinttxt">What you type stays in this tab and is added to your printed summary. It is never sent.</p>
+      <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="tell" aria-pressed="false">{{check}}Mark section 03 done</button></div>
+      <div class="bridge"><span class="b-label">Next</span><p>Now use all three moves on second shift.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 APPLY: THE LIVE SHIFT ═══════════ -->
+<section id="apply" class="th-light" aria-label="The live shift">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">Section 03 of 05.</span>
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Apply / 03 &middot; Objective 3</span></span>
-      <h2>Second shift, and the readings are <em>drifting</em>.</h2>
-      <p>Lead through one realistic situation. The right technical call depends on your site&rsquo;s procedures and your authority.{{c:1}}</p>
+      <span class="you-are">Section 04 of 06.</span>
+      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Apply / 04 &middot; Objective 4</span></span>
+      <h2>Second shift, and the readings are moving.</h2>
+      <p>Lead through one realistic situation. The right technical decision depends on your site&rsquo;s procedures and your authority.{{c:1}}</p>
     </div>
     <div class="case">
-      <p>On second shift, a critical machine starts producing inconsistent results. The line hasn&rsquo;t stopped, but quality measurements are moving toward the limit.</p>
-      <p>Maintenance is on another urgent issue and can&rsquo;t inspect the equipment yet. The schedule is already behind, and an important customer order is due the next morning.</p>
-      <p>Operators disagree whether the cause is the machine, the material, or a recent process adjustment. People are getting anxious. Some want to keep running to meet the schedule; others want to stop now.</p>
+      <p>On second shift, a critical machine starts to produce inconsistent results. The line has not stopped, but quality measurements are moving toward the limit.</p>
+      <p>Maintenance is working on another urgent problem and cannot inspect the equipment yet. The schedule is already behind, and an important customer order is due the next morning.</p>
+      <p>Operators disagree about the cause: the machine, the material, or a recent process adjustment. People are becoming anxious. Some want to keep running to meet the schedule. Others want to stop now.</p>
     </div>
     <p class="hinttxt">Scenario from the participant workbook, Manufacturing VUCA Challenge.{{c:2}}</p>
     <div class="simcall">
       <img src="../vuca/sim/assets/img/scene.webp" alt="" width="1920" height="1086" loading="lazy">
       <div class="simcall-copy">
         <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Live simulation &middot; about 10 minutes</span></span>
-        <p class="simcall-h">Run this shift <em>live</em>.</p>
-        <p>Walk up to line 3 at 22:10. Talk to Dana, Luis and Keisha, read the machine&rsquo;s log, call Quality, and decide while the chart keeps drifting. It opens right here, and you get a scored debrief on your diagnosis and all four responses. The footage is AI generated and fictional, with captions and transcripts.</p>
+        <p class="simcall-h">Run this shift live.</p>
+        <p>Walk up to line 3 at 22:10. Talk to Dana, Luis and Keisha, read the machine&rsquo;s log, call Quality, and decide while the chart keeps moving. It opens right here, and you get a scored debrief on your diagnosis and all four responses. The footage is AI generated and fictional, with captions and transcripts.</p>
         <div class="btn-row"><a class="btn btn-primary" id="simOpen" href="../vuca/sim/index.html">Start the simulation {{arrow}}</a></div>
         <p class="sim-result" id="simResult" role="status" hidden></p>
         <p class="hinttxt">Prefer to read? Turn the page for a short text version of the same case.</p>
@@ -339,81 +537,81 @@
     <div class="module" data-pg="The text version">
       <div class="module-head">
         <span class="mno">Text version</span>
-        <h3>Diagnose the <em>conditions</em></h3>
-        <p>Tag six details from the case with their condition, then choose where to start. If you ran the simulation, use this to check your thinking.</p>
+        <h3>Ask, match, tell on this shift</h3>
+        <p>Tag six details from the case with their condition, then choose where to start. If you ran the simulation, use this page to check your thinking.</p>
         <div class="lframe"><span class="lf-chip"><b>You&rsquo;ll do</b>Tag 6 details</span><span class="lf-chip"><b>Time</b>3 min</span></div>
       </div>
       <div class="drill" data-drill data-opts="v:Volatility|u:Uncertainty|c:Complexity|a:Ambiguity">
         <div class="drill-top"><p class="flabel">What kind of difficulty is this detail?</p><span class="drill-score" aria-live="polite"></span></div>
-        <div class="drill-item" data-answer="v" data-why="What is changing quickly? The readings, during the shift."><p class="drill-q"><span class="qn">01</span>Measurements are drifting toward the limit during the shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="u" data-why="What information is missing? The cause, until someone can inspect."><p class="drill-q"><span class="qn">02</span>Maintenance can&rsquo;t inspect yet, so the cause is still unknown.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="c" data-why="What is interconnected? Production, maintenance, quality, and a customer commitment."><p class="drill-q"><span class="qn">03</span>The fix touches production, maintenance, quality, and an order due tomorrow morning.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="a" data-why="What can be read more than one way? The instruction is silent on this exact case."><p class="drill-q"><span class="qn">04</span>The work instruction doesn&rsquo;t say what to do when readings are acceptable but trending the wrong way.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
-        <div class="drill-item" data-answer="a" data-why="Same facts, two readings of what they mean. It also carries uncertainty, since the cause is unknown."><p class="drill-q"><span class="qn">05</span>Some operators want to keep running; others want to stop now.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="v" data-why="What is changing quickly? The readings, during the shift."><p class="drill-q"><span class="qn">01</span>Measurements are moving toward the limit during the shift.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="u" data-why="What information is missing? The cause, until someone can inspect."><p class="drill-q"><span class="qn">02</span>Maintenance cannot inspect yet, so the cause is still unknown.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="c" data-why="What is connected? Production, maintenance, quality, and a customer commitment."><p class="drill-q"><span class="qn">03</span>The fix involves production, maintenance, quality, and an order due tomorrow morning.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="a" data-why="What can be read in more than one way? The instruction says nothing about this exact case."><p class="drill-q"><span class="qn">04</span>The work instruction does not say what to do when readings are acceptable but moving the wrong way.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
+        <div class="drill-item" data-answer="a" data-why="The same facts, and two readings of what they mean. It also carries uncertainty, because the cause is unknown."><p class="drill-q"><span class="qn">05</span>Some operators want to keep running. Others want to stop now.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
         <div class="drill-item" data-answer="v" data-why="Pressure is building fast: time is short and emotions are rising."><p class="drill-q"><span class="qn">06</span>The schedule is already behind, and anxiety is rising.</p><div class="opts"></div><p class="fb" aria-live="polite"></p></div>
       </div>
       <div class="pick" data-pick data-open style="margin-top:16px">
-        <p class="pick-q" id="pk-first">Which condition needs your attention first? There&rsquo;s no single right answer; pick one and see how it plays out.</p>
+        <p class="pick-q" id="pk-first">Which condition needs your attention first? There is no single right answer. Choose one and read what follows from it.</p>
         <div class="opts" role="group" aria-labelledby="pk-first">
-          <button type="button" aria-pressed="false" data-fb="A strong first move. Anxiety is rising and the readings are moving, so a calm huddle that protects safety and quality buys you room to explore everything else.">Volatility</button>
-          <button type="button" aria-pressed="false" data-fb="Reasonable, as long as the team isn&rsquo;t left waiting while you gather facts. Pair it with a quick stabilizing message.">Uncertainty</button>
-          <button type="button" aria-pressed="false" data-fb="Coordination will matter, but organizing four functions takes time the drift may not give you. Stabilize first, then simplify.">Complexity</button>
+          <button type="button" aria-pressed="false" data-fb="A strong first move. Anxiety is rising and the readings are moving, so a calm huddle that protects safety and quality gives you time to explore everything else.">Volatility</button>
+          <button type="button" aria-pressed="false" data-fb="Reasonable, if the team is not left waiting while you collect facts. Combine it with a short stabilizing message.">Uncertainty</button>
+          <button type="button" aria-pressed="false" data-fb="Coordination will matter, but organizing four functions takes time that the moving readings may not give you. Stabilize first, then simplify.">Complexity</button>
           <button type="button" aria-pressed="false" data-fb="The gap in the instruction is real and should be escalated tonight. In the moment, though, the team needs direction before a test.">Ambiguity</button>
         </div>
         <p class="fb" aria-live="polite"></p>
       </div>
       <div class="concept" style="margin-top:22px">
         <span class="c-label">What good looks like on this shift</span>
-        <p><b>Stabilize:</b> huddle the team, say what changed and what hasn&rsquo;t, and set the next update. <b>Explore:</b> separate what you know about the drift from what people are guessing. <b>Simplify:</b> name who decides on the setpoint (Quality) and who checks parts. <b>Test:</b> only a small, approved change, with every part measured. Safety and quality stay non-negotiable throughout.{{c:1}}</p>
+        <p><b>Stabilize:</b> gather the team, say what changed and what did not, and set the next update. <b>Explore:</b> separate what you know about the readings from what people are guessing. <b>Simplify:</b> name who decides on the setpoint (Quality) and who checks parts. <b>Test:</b> only a small, approved change, with every part measured. <b>Tell:</b> give all five parts, with a time for the next update. Safety and quality are protected throughout.{{c:1}}</p>
       </div>
-      <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="apply" aria-pressed="false">{{check}}Mark section 03 done</button></div>
-      <div class="bridge"><span class="b-label">Next</span><p>Five questions to check what <em>stuck</em>.</p></div>
+      <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="apply" aria-pressed="false">{{check}}Mark section 04 done</button></div>
+      <div class="bridge"><span class="b-label">Next</span><p>Five questions to check what you remember.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 04 KNOWLEDGE CHECK ═══════════ -->
-<section id="quiz" class="th-light" aria-label="Knowledge check">
+<!-- ═══════════ 05 KNOWLEDGE CHECK ═══════════ -->
+<section id="quiz" class="th-warm" aria-label="Knowledge check">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">Section 04 of 05.</span>
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Knowledge check / 04</span></span>
-      <h2>Five questions, no <em>tricks</em>.</h2>
-      <p>Answer all five, then check. Four or more correct means you&rsquo;ve met the course objectives. Nothing is stored or reported.</p>
+      <span class="you-are">Section 05 of 06.</span>
+      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Knowledge check / 05</span></span>
+      <h2>Five questions, no tricks.</h2>
+      <p>Answer all five, then check. Four or more correct means you have met the course objectives. Nothing is stored or reported.</p>
     </div>
     <div class="quiz-part" id="quizForm" data-pass="4">
-      <fieldset class="qz" data-ok="b" data-revisit="01 Name it" data-why="Volatility is about the speed and unpredictability of change."><legend><span class="qn">01</span>Which best describes volatility?</legend>
-        <label><input type="radio" name="q1" value="a" />Important information is missing.</label>
-        <label><input type="radio" name="q1" value="b" />Change happens quickly and is hard to predict.</label>
-        <label><input type="radio" name="q1" value="c" />Many people and systems are connected.</label>
-        <label><input type="radio" name="q1" value="d" />The situation can be read more than one way.</label><p class="fb" aria-live="polite"></p></fieldset>
-      <fieldset class="qz" data-ok="c" data-revisit="01 Name it" data-why="Uncertainty is a gap in information. Ambiguity is a situation open to several readings with no obvious answer."><legend><span class="qn">02</span>What is the difference between uncertainty and ambiguity?</legend>
-        <label><input type="radio" name="q2" value="a" />There is no real difference; they mean the same thing.</label>
-        <label><input type="radio" name="q2" value="b" />Uncertainty is about speed; ambiguity is about the number of people involved.</label>
-        <label><input type="radio" name="q2" value="c" />With uncertainty, information is missing; with ambiguity, the situation can be interpreted in different ways.</label>
-        <label><input type="radio" name="q2" value="d" />Uncertainty only happens in planning; ambiguity only happens on the floor.</label><p class="fb" aria-live="polite"></p></fieldset>
-      <fieldset class="qz" data-ok="d" data-revisit="02 Respond" data-why="We stabilize volatility, explore uncertainty, simplify complexity, and test ambiguity."><legend><span class="qn">03</span>Which response matches uncertainty?</legend>
+      <fieldset class="qz" data-ok="c" data-revisit="01 Ask" data-why="Diagnose first: what is making this situation difficult right now? The answer points to the response."><legend><span class="qn">01</span>Before you choose a response, what question should you ask?</legend>
+        <label><input type="radio" name="q1" value="a" />Who caused this?</label>
+        <label><input type="radio" name="q1" value="b" />How fast can we return to the original plan?</label>
+        <label><input type="radio" name="q1" value="c" />What is making this situation difficult right now?</label>
+        <label><input type="radio" name="q1" value="d" />What did we do last time?</label><p class="fb" aria-live="polite"></p></fieldset>
+      <fieldset class="qz" data-ok="c" data-revisit="01 Ask" data-why="Uncertainty is a gap in information. Ambiguity is a situation that people can read in several ways, with no clear answer."><legend><span class="qn">02</span>What is the difference between uncertainty and ambiguity?</legend>
+        <label><input type="radio" name="q2" value="a" />There is no real difference. They mean the same thing.</label>
+        <label><input type="radio" name="q2" value="b" />Uncertainty is about speed. Ambiguity is about the number of people involved.</label>
+        <label><input type="radio" name="q2" value="c" />With uncertainty, information is missing. With ambiguity, the situation can be read in different ways.</label>
+        <label><input type="radio" name="q2" value="d" />Uncertainty only happens in planning. Ambiguity only happens on the floor.</label><p class="fb" aria-live="polite"></p></fieldset>
+      <fieldset class="qz" data-ok="d" data-revisit="02 Match" data-why="We stabilize volatility, explore uncertainty, simplify complexity, and test ambiguity."><legend><span class="qn">03</span>Which response matches uncertainty?</legend>
         <label><input type="radio" name="q3" value="a" />Stabilize</label>
         <label><input type="radio" name="q3" value="b" />Simplify</label>
         <label><input type="radio" name="q3" value="c" />Test</label>
         <label><input type="radio" name="q3" value="d" />Explore</label><p class="fb" aria-live="polite"></p></fieldset>
-      <fieldset class="qz" data-ok="b" data-revisit="02 Respond, Module B" data-why="In a volatile moment the team needs calm, direction, and short-term focus, not a long explanation."><legend><span class="qn">04</span>Priorities just changed for the third time today. What does the team need most from you?</legend>
+      <fieldset class="qz" data-ok="b" data-revisit="02 Match" data-why="In a volatile moment the team needs calm, direction, and short-term focus, not a long explanation."><legend><span class="qn">04</span>Priorities have changed for the third time today. What does the team need most from you?</legend>
         <label><input type="radio" name="q4" value="a" />A detailed explanation of why the priorities changed.</label>
         <label><input type="radio" name="q4" value="b" />Calm, direction, and short-term focus.</label>
         <label><input type="radio" name="q4" value="c" />A sense of urgency so everyone moves faster.</label>
-        <label><input type="radio" name="q4" value="d" />Time alone to work it out first.</label><p class="fb" aria-live="polite"></p></fieldset>
-      <fieldset class="qz" data-ok="c" data-revisit="02 Respond, Module C" data-why="Diagnose first: what is making this situation difficult right now? The answer points to the response."><legend><span class="qn">05</span>Before choosing a response, what question should you ask yourself?</legend>
-        <label><input type="radio" name="q5" value="a" />Who is to blame for this?</label>
-        <label><input type="radio" name="q5" value="b" />How fast can we get back to the original plan?</label>
-        <label><input type="radio" name="q5" value="c" />What is making this situation difficult right now?</label>
-        <label><input type="radio" name="q5" value="d" />What did we do last time?</label><p class="fb" aria-live="polite"></p></fieldset>
+        <label><input type="radio" name="q4" value="d" />Time alone to solve it first.</label><p class="fb" aria-live="polite"></p></fieldset>
+      <fieldset class="qz" data-ok="a" data-revisit="03 Tell" data-why="The five parts: what we know, what we do not know yet, the priority right now, what happens next, and when the next update is."><legend><span class="qn">05</span>You give your team an update during a difficult shift. Which update has all five parts?</legend>
+        <label><input type="radio" name="q5" value="a" />What we know, what we do not know yet, the priority right now, what happens next, and when the next update is.</label>
+        <label><input type="radio" name="q5" value="b" />Who caused the problem, how long it will last, and who will fix it.</label>
+        <label><input type="radio" name="q5" value="c" />Only the confirmed facts, so that nobody worries about the rest.</label>
+        <label><input type="radio" name="q5" value="d" />The full history of the problem, so that everyone has every detail.</label><p class="fb" aria-live="polite"></p></fieldset>
       <div class="btn-row"><button type="button" class="btn btn-primary" id="quizSubmit">Check my answers</button><button type="button" class="btn btn-ghost btn-sm" id="quizReset">Clear and retry</button><span class="hinttxt" id="quizHint" style="margin:0"></span></div>
     </div>
 
     <div class="module" data-pg="Your score and feedback">
       <div class="module-head">
         <span class="mno">Your result</span>
-        <h3>Your score and your <em>feedback</em></h3>
+        <h3>Your score and your feedback</h3>
       </div>
       <div class="score" id="quizScore" aria-live="polite"><p>Answer all five on the previous page and select Check my answers.</p></div>
       <div class="shell" style="margin-top:18px">
@@ -423,7 +621,7 @@
         <div class="btn-row"><button type="button" class="btn btn-ghost btn-sm" id="fbCopy">Copy my feedback</button><span class="hinttxt" id="fbHint" style="margin:0">Paste it into your post-course survey. Nothing is sent from this page.</span></div>
         <!-- [EDIT] swap the copy button for the Entegris post-course survey link when one exists -->
       </div>
-      <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="quiz" aria-pressed="false">{{check}}Mark section 04 done</button></div>
+      <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="quiz" aria-pressed="false">{{check}}Mark section 05 done</button></div>
     </div>
   </div>
 </section>
@@ -433,33 +631,53 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">What you now know</span></span>
-      <h2>Diagnose first, then <em>lead</em>.</h2>
-      <p>VUCA leadership means creating enough clarity to decide and move responsibly.{{c:1}}</p>
+      <h2>Ask. Match. Tell.</h2>
+      <p>VUCA leadership means creating enough clarity for your team to decide and move responsibly.{{c:1}}</p>
     </div>
-    <div class="recap-grid">
-      <article class="recap"><span class="rv">Volatility</span><h3>When it&rsquo;s volatile, <em>stabilize</em>.</h3><p>Pause, confirm what changed and what didn&rsquo;t, name the priority, set a checkpoint, stay calm.</p></article>
-      <article class="recap"><span class="rv">Uncertainty</span><h3>When it&rsquo;s uncertain, <em>explore</em>.</h3><p>Separate facts, assumptions, and questions. Say what you know, what you don&rsquo;t, and what&rsquo;s next.</p></article>
-      <article class="recap"><span class="rv">Complexity</span><h3>When it&rsquo;s complex, <em>simplify</em>.</h3><p>Outcome, factors, people, ownership. Keep the whole system in view.</p></article>
-      <article class="recap"><span class="rv">Ambiguity</span><h3>When it&rsquo;s ambiguous, <em>test</em>.</h3><p>Small, safe, measured, reviewed, and always inside safety and quality requirements.</p></article>
+    <ol class="amt" aria-label="The three moves">
+      <li><span class="amt-n" aria-hidden="true">1</span><span class="amt-w">Ask</span><span class="amt-d">What is making this situation difficult right now?</span></li>
+      <li><span class="amt-n" aria-hidden="true">2</span><span class="amt-w">Match</span><span class="amt-d">Stabilize, explore, simplify, or test.</span></li>
+      <li><span class="amt-n" aria-hidden="true">3</span><span class="amt-w">Tell</span><span class="amt-d">Know, do not know, priority, next, next update.</span></li>
+    </ol>
+    <div class="recap-grid" style="margin-top:22px">
+      <article class="recap has-img"><img class="rc-img" src="assets/img/floor-s.webp" alt="" width="1200" height="776" loading="lazy" /><div class="recap-b"><span class="rv">Volatility</span><h3>Changing fast? Stabilize.</h3><p>Say what changed and what did not. Name one priority and set a checkpoint.</p></div></article>
+      <article class="recap has-img"><img class="rc-img" src="assets/img/floor-e.webp" alt="" width="1200" height="776" loading="lazy" /><div class="recap-b"><span class="rv">Uncertainty</span><h3>Missing information? Explore.</h3><p>Separate facts from guesses. List the open questions.</p></div></article>
+      <article class="recap has-img"><img class="rc-img" src="assets/img/floor-m.webp" alt="" width="1200" height="776" loading="lazy" /><div class="recap-b"><span class="rv">Complexity</span><h3>Many connected parts? Simplify.</h3><p>Agree on the outcome and on who owns each step.</p></div></article>
+      <article class="recap has-img"><img class="rc-img" src="assets/img/floor-t.webp" alt="" width="1200" height="776" loading="lazy" /><div class="recap-b"><span class="rv">Ambiguity</span><h3>No clear answer? Test.</h3><p>One small, safe step. Measure it. Stay inside safety and quality requirements.</p></div></article>
     </div>
-    <div class="evidence" style="margin-top:26px"><span class="e-label">The leader&rsquo;s communication impact</span><p>Your team doesn&rsquo;t expect you to know everything. They expect you to communicate clearly, protect what matters, and help them take the next step.</p><span class="e-src">Facilitator deck, slide 21.{{c:1}}</span></div>
-    <div class="bridge"><span class="b-label">Next</span><p>One action, this <em>week</em>.</p></div>
+    <div class="evidence" style="margin-top:26px"><span class="e-label">The leader&rsquo;s communication impact</span><p>Your team does not expect you to know everything. They expect you to communicate clearly, protect what matters, and help them take the next step.</p><span class="e-src">Facilitator deck, slide 21.{{c:1}}</span></div>
+    <div class="module-head" style="margin-top:30px"><span class="mno">Watch it again</span><h3>The 99-second film</h3><p>You have now practiced every move in it. Watch it again to fix the sequence in memory.</p></div>
+    <figure class="film film-main" data-dur="99">
+      <video preload="none" playsinline poster="assets/video/overview-poster.jpg" aria-label="Overview film: Ask, Match, Tell. 99 seconds, with captions. The transcript is on the film page near the start of the course.">
+        <source src="assets/video/overview.mp4" type="video/mp4" />
+        <track kind="captions" srclang="en" label="English" src="assets/video/overview.vtt" />
+      </video>
+      <p class="film-cap" aria-hidden="true"></p>
+      <div class="film-bar">
+        <button type="button" class="film-play"><span>Play</span><span class="sr"> the overview film again</span></button>
+        <span class="film-prog" aria-hidden="true"><span></span></span>
+        <span class="film-time" aria-hidden="true">0:00 / 1:39</span>
+        <button type="button" class="film-cc" aria-pressed="true">Captions</button>
+      </div>
+    </figure>
+    <p class="hinttxt"><a href="#film">Open the film page for the full transcript.</a></p>
+    <div class="bridge"><span class="b-label">Next</span><p>One action, this week.</p></div>
   </div>
 </section>
 
-<!-- ═══════════ 05 ACTION PLAN ═══════════ -->
+<!-- ═══════════ 06 ACTION PLAN ═══════════ -->
 <section id="nextstep" class="th-light" aria-label="Your action plan">
   <div class="wrap">
     <div class="sec-head">
-      <span class="you-are">Section 05 of 05.</span>
-      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Your action plan / 05 &middot; Objective 4</span></span>
-      <h2>Pick one situation, and <em>commit</em>.</h2>
-      <p>Think of a real situation you face now. Three short answers, ending with one action for the next seven days.{{c:2}}</p>
+      <span class="you-are">Section 06 of 06.</span>
+      <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Your action plan / 06 &middot; Objective 5</span></span>
+      <h2>Choose one situation, and commit.</h2>
+      <p>Think of a real situation you face now. Give three short answers, and end with one action for the next seven days.{{c:2}}</p>
     </div>
     <div class="shell" id="plan">
-      <label class="field"><span>1. The situation I am facing is:</span><textarea data-plan="1" rows="2"></textarea></label>
-      <label class="field"><span>2. The strongest condition, and the response that fits:</span><small>For example: volatility, so stabilize with a short huddle and a checkpoint.</small><textarea data-plan="2" rows="2"></textarea></label>
-      <label class="field"><span>3. One action I will take within the next week is:</span><small>Make it specific: what, with whom, and by which day.</small><textarea data-plan="3" rows="2"></textarea></label>
+      <label class="field"><span>1. Ask: the situation I face, and what makes it difficult</span><small>For example: priorities change every day on my line. That is volatility.</small><textarea data-plan="1" rows="2"></textarea></label>
+      <label class="field"><span>2. Match: the response that fits</span><small>For example: stabilize with a short huddle and a checkpoint.</small><textarea data-plan="2" rows="2"></textarea></label>
+      <label class="field"><span>3. Tell: one action I will take within the next week</span><small>Write it as: When [moment], I will [action], by [day].</small><textarea data-plan="3" rows="2"></textarea></label>
       <div class="btn-row">
         <button type="button" class="btn btn-ghost btn-sm save-ans" data-label="Save my plan">{{check}}<span>Save my plan</span></button>
         <button type="button" class="btn btn-primary print-btn">Print or save my plan (PDF) {{print}}</button>
@@ -467,8 +685,24 @@
       <p class="save-st" role="status"></p>
       <p class="hinttxt" id="planHint">Your plan stays in this tab only. Print it or save it as a PDF before you close the tab.</p>
     </div>
-    <div class="adult">{{bulb}}<p><b>Make it stick.</b> Put a reminder in your calendar seven days from today: &ldquo;Did I take my VUCA action? What happened?&rdquo;{{c:8}}</p></div>
-    <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="nextstep" aria-pressed="false">{{check}}Mark section 05 done</button></div>
+    <div class="cal">
+      <p class="flabel">Put it in your calendar</p>
+      <ol class="tl" aria-label="What happens after the course">
+        <li class="is-key"><b>Today</b>You write one action.</li>
+        <li><b>Day 2</b>Refresher 1. Two minutes.</li>
+        <li class="is-key"><b>Day 7</b>Check-in: did I do it?</li>
+        <li><b>Day 14</b>Refresher 2. Two minutes.</li>
+        <li><b>Day 30</b>Refresher 3. Two minutes.</li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" data-ics="action" aria-describedby="icsSt">Add my 7-day check-in</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-ics="refresh" aria-describedby="icsSt">Add three 2-minute refreshers</button>
+      </div>
+      <p class="save-st" id="icsSt" role="status"></p>
+      <p class="hinttxt">Each button downloads a calendar file made in this tab. Open the file to add the entries to Outlook or another calendar. Nothing is sent.</p>
+    </div>
+    <div class="adult">{{bulb}}<p><b>Why this works.</b> A plan in the form &ldquo;when this happens, I will do that&rdquo; is more likely to happen than a general intention.{{c:12}} Short reviews spread over several weeks last longer in memory than one long review, so the refreshers arrive on days 2, 14, and 30.{{c:10}}</p></div>
+    <div class="done-row"><button type="button" class="btn btn-ghost btn-sm mark-done" data-done="nextstep" aria-pressed="false">{{check}}Mark section 06 done</button></div>
   </div>
 </section>
 
@@ -477,14 +711,14 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Sources and glossary</span></span>
-      <h2>Where this course comes <em>from</em>.</h2>
+      <h2>Where this course comes from.</h2>
       <p>Every numbered citation points here: two Entegris documents, plus supporting research.</p>
     </div>
     <div class="res-group">
       <h3>Sources</h3>
       <ol class="sources">
-        <li id="src-1"><b>Entegris.</b> <i>VUCA for Team Leaders: Leading in a changing environment.</i> Facilitator deck with speaker notes, final October 2026 (internal). <span class="used">Used for: definitions and examples (slides 3, 7), the four responses (12 to 18), the challenge (19), and the closing message (21).</span></li>
-        <li id="src-2"><b>Entegris.</b> <i>VUCA for Team Leaders participant workbook,</i> final October 2026 (internal). <span class="used">Used for: the Manufacturing VUCA Challenge and the action plan.</span></li>
+        <li id="src-1"><b>Entegris.</b> <i>VUCA for Team Leaders: Leading in a changing environment.</i> Facilitator deck with speaker notes, final October 2026 (internal). <span class="used">Used for: definitions and examples (slides 3, 7), the diagnostic question and the four responses (12 to 18), the challenge (19), and the closing message (21).</span></li>
+        <li id="src-2"><b>Entegris.</b> <i>VUCA for Team Leaders participant workbook,</i> final October 2026 (internal). <span class="used">Used for: the Manufacturing VUCA Challenge, the five-part team update, and the action plan.</span></li>
         <li id="src-3"><b>Entegris.</b> Corporate Overview. <a href="https://www.entegris.com/en/home/about-us/corporate-overview.html">entegris.com</a>, accessed December 2026. <span class="used">Used for: company facts and the Manufacturing Excellence competency.</span></li>
         <li id="src-4"><b>Entegris.</b> <i>The Great Leader Profile: Daily Leadership at Entegris</i> (course). <a href="https://me5231979.github.io/entegris/">me5231979.github.io/entegris</a>. <span class="used">Used for: the GLP characteristic names.</span></li>
         <li id="src-5"><b>Bennett, N., &amp; Lemoine, G. J. (2014).</b> What VUCA really means for you. <i>Harvard Business Review,</i> January to February 2014. <a href="https://hbr.org/2014/01/what-vuca-really-means-for-you">hbr.org</a> <span class="used">Used for: why each condition needs its own response.</span></li>
@@ -492,6 +726,10 @@
         <li id="src-7"><b>Snowden, D. J., &amp; Boone, M. E. (2007).</b> A leader&rsquo;s framework for decision making. <i>Harvard Business Review,</i> November 2007. <a href="https://hbr.org/2007/11/a-leaders-framework-for-decision-making">hbr.org</a> <span class="used">Used for: safe-to-fail experiments when cause and effect aren&rsquo;t clear.</span></li>
         <li id="src-8"><b>Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2016).</b> <i>Kirkpatrick&rsquo;s four levels of training evaluation.</i> ATD Press. <span class="used">Used for: the rating, knowledge check, and action plan.</span></li>
         <li id="src-9"><b>Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001).</b> <i>A taxonomy for learning, teaching, and assessing.</i> Longman. <span class="used">Used for: the action verbs in the course objectives.</span></li>
+        <li id="src-10"><b>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006).</b> Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin,</i> 132(3), 354 to 380. <span class="used">Used for: the refreshers on days 2, 14, and 30.</span></li>
+        <li id="src-11"><b>Roediger, H. L., &amp; Karpicke, J. D. (2006).</b> Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science,</i> 17(3), 249 to 255. <span class="used">Used for: answering before the feedback, and the knowledge check.</span></li>
+        <li id="src-12"><b>Gollwitzer, P. M. (1999).</b> Implementation intentions: Strong effects of simple plans. <i>American Psychologist,</i> 54(7), 493 to 503. <span class="used">Used for: the &ldquo;when this happens, I will do that&rdquo; action plan.</span></li>
+        <li id="src-13"><b>Mayer, R. E. (2009).</b> <i>Multimedia learning</i> (2nd ed.). Cambridge University Press. <span class="used">Used for: the overview film, the clips, and pictures placed next to the words they explain.</span></li>
       </ol>
       <p class="hinttxt">Objectives use measurable verbs from the revised Bloom&rsquo;s taxonomy.{{c:9}}</p>
     </div>
@@ -507,6 +745,9 @@
         <dt>Explore</dt><dd>The response to uncertainty: separate facts, assumptions, and questions, then share what you know.</dd>
         <dt>Simplify</dt><dd>The response to complexity: clarify outcome, factors, people, and ownership.</dd>
         <dt>Test and learn</dt><dd>The response to ambiguity: try a small, safe step, review it, then adjust or standardize.</dd>
+        <dt>Team update</dt><dd>A short message with five parts: what we know, what we do not know yet, the priority right now, what happens next, and when the next update is.</dd>
+        <dt>Escalate</dt><dd>To take a decision to the person or function that owns it.</dd>
+        <dt>Huddle</dt><dd>A short standing meeting of the team, usually a few minutes.</dd>
         <dt>Checkpoint</dt><dd>A set time when the team stops, reassesses, and hears an update.</dd>
         <dt>Setpoint</dt><dd>The target value a machine is set to run at, such as a hold pressure.</dd>
         <dt>Non-negotiables</dt><dd>Requirements you protect no matter the pressure, such as safety and quality.</dd>
@@ -527,14 +768,14 @@
   </svg>
   <div class="wrap">
     <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Wrap-up</span></span>
-    <h2>Now take the next <em>step</em>.</h2>
+    <h2>Ask. Match. Tell.</h2>
     <ul class="close-lines">
       <li>When the environment is volatile, <b>stabilize</b>.</li>
       <li>When the future is uncertain, <b>explore</b>.</li>
       <li>When the situation is complex, <b>simplify</b>.</li>
       <li>When the answer is ambiguous, <b>test and learn</b>.</li>
     </ul>
-    <p>Your action is in your plan. When you want to go deeper, the full <a href="../vuca/">VUCA for Team Leaders</a> course is about 75 minutes.</p>
+    <p>Then tell your team five things, and protect safety and quality throughout. Your action is in your plan. When you want to go deeper, the full <a href="../vuca/">VUCA for Team Leaders</a> course is about 75 minutes.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#nextstep">Open my action plan {{arrow}}</a>
       <button type="button" class="btn btn-ghost btn-sm print-btn">Download my course summary (PDF) {{print}}</button>

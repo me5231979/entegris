@@ -8,7 +8,7 @@ Checks (on visible text, scripts and styles removed):
   vocab       none of the banned filler words
   placeholders no {{shortcode}} or __PLACEHOLDER__ left in the build
   h1          exactly one h1 (the cover)
-  headlines   every h2 and module h3 has exactly one <em> word and ends in . ? or !
+  headlines   no h2 or h3 carries <em> or <i> emphasis (Entegris headlines are upright)
               (a heading with class ui-label is an interface label and is skipped)
   cites       every <sup class="cite"> points at an existing #src-N
   alts        every <img> has an alt attribute
@@ -39,12 +39,9 @@ def main(path, src=None):
     for tag, attrs, inner in re.findall(r'<(h2|h3)([^>]*)>(.*?)</\1>', body, flags=re.S):
         if 'ui-label' in attrs:  # interface labels in a simulation, not headlines
             continue
-        if tag == 'h3' and '<em' not in inner and not re.search(r'module-head', body[max(0, body.find(inner) - 200):body.find(inner)]):
-            continue
-        ems = len(re.findall(r'<em[\s>]', inner))
         plain = re.sub(r'<[^>]+>', '', inner).strip()
-        if ems != 1:
-            fails.append(f'headline needs exactly one <em> ({ems}): {plain[:70]}')
+        if re.search(r'<(em|i)[\s>]', inner):
+            fails.append(f'headline has italic emphasis (not Entegris type): {plain[:70]}')
     ids = set(re.findall(r'id="(src-\d+)"', body))
     for ref in sorted(set(re.findall(r'href="#(src-\d+)"', body))):
         if ref not in ids: fails.append(f'cites: #{ref} has no source entry')

@@ -111,7 +111,6 @@ versions.
   critical.
 - `tools/example-roundtrip-sim.js`: strong run (A), idle (C), violation (C),
   stop only (B), plus the console.
-- `gate.py` skips `ui-label` headings (panel labels), so they do not need
-  an italic word.
+- `gate.py` skips `ui-label` headings (panel labels), so the headline checks do not apply to them.
 - Copy: the same rules as the course. Keep dialog copy short: one or two
   sentences of lead, then the choices.

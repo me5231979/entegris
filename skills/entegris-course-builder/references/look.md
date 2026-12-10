@@ -14,26 +14,26 @@ interaction and accessibility.
 | Flat Gold accent | Entegris red `#B31A1B` on light grounds; on dark grounds red is decoration only (ticks, rings, underline), never words |
 | Cream sections | Warm neutral `#F7F5F5` (`th-warm`) |
 | (none) | One teal band `#2A6A83` (`th-teal`), used for "Why this matters at Entegris" |
-| Libre Caslon headline, one italic word | Same faces; the italic word takes `--strong` (red on light, white with a 2px red underline on dark/teal) |
-| Antonio eyebrows, gold | Antonio 700, red on light, `#ECE9E7` or white on dark |
-| Inter body | Same |
+| Libre Caslon headline, one italic word | Roboto Condensed, plain. No italic word: emphasis is weight or `--strong` (red on light, white on dark/teal) |
+| Antonio eyebrows, gold | Roboto Condensed 700 caps, red on light, `#ECE9E7` or white on dark |
+| Inter body | Open Sans |
 | VU lockup | Entegris logo PNG as supplied (color on white nav, white version in footer) |
 | Gold "Together" cards (classroom) | Not used: Entegris courses are web-only |
 
 ## Type settings
 
-- `h1` (cover only): Libre Caslon Display, `clamp(3rem, 8.6vw, 9.4rem)`, line-height .94, tracking -.025em.
-- `h2`: Libre Caslon Display, `clamp(1.7rem, 2.4vh + 1rem, 2.8rem)` in book mode, line-height 1.1.
-- Module `h3`: same family, smaller. `h3` inside cards and fields: Inter 600.
-- The italic word: `font-family: var(--serif-it); font-style: italic; font-weight: 400; color: var(--strong)`.
+- `h1` (cover only): Roboto Condensed 400, `clamp(3rem, 8.6vw, 9.4rem)`, line-height .94, tracking -.025em.
+- `h2`: Roboto Condensed 400, `clamp(1.7rem, 2.4vh + 1rem, 2.8rem)` in book mode, line-height 1.1.
+- Module `h3`: same family, smaller. `h3` inside cards and fields: Open Sans 600.
+- No italic emphasis. `em{ font-style:normal }` in the stylesheet; use `<strong>` or `--strong` color when a word must stand out.
 - Eyebrow: `<span class="eyebrow"><span class="tick"></span><span class="mono">Section name / 03</span></span>`.
-- "You are here" line above each section head, Antonio, `--tx3`.
+- "You are here" line above each section head, Roboto Condensed, `--tx3`.
 
 ## Components (classes in `style.css`)
 
 `.sec-head`, `.module`/`.module-head` with `.mno` and `.lframe` chips,
 `.concept` ("The idea"), `.evidence` (quoted source with `.e-src`), `.bridge`
-(next section, italic word), `.btn-primary`/`.btn-ghost`/`.btn-sm`,
+(next section, one plain sentence), `.btn-primary`/`.btn-ghost`/`.btn-sm`,
 `.flip-btn` cards, `.drill`, `.pick`, `.seq` (grip, number picker, label),
 `.isle` (change simulator with `.isle-foot`), `.save-row`, `.rate` +
 `.scale`, `.tabs`/`.tabpanel`, `.checks`, `.msg-grid` builder, `.qz` quiz,

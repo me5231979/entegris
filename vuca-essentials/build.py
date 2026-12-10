@@ -8,6 +8,7 @@ GitHub Pages. Source lives in <course>/src/. Run: python3 <course>/build.py
 Optional features switch on when their data is present:
   narration/scripts.json + assets/audio/narr/<id>.mp3   Listen button (references/narration.md)
   chat/qa.json                                          Ask the course (references/chat.md)
+  calendar/cues.json                                    spaced refreshers for the calendar button
   sim/build.py                                          live simulation (references/simulation.md)
 Worked examples of each data file are in examples/. Copy and rewrite them;
 never ship the VUCA answers or scripts in another course.
@@ -39,23 +40,23 @@ ICONS = {
 
 # [key, number, label] for every tracked section; drives the progress rail, dots and panel.
 TRACKED = [
-    ['name', '01', 'The four conditions'], ['respond', '02', 'Four responses'],
-    ['apply', '03', 'The live shift'], ['quiz', '04', 'Knowledge check'],
-    ['nextstep', '05', 'Your action plan'],
+    ['name', '01', 'Ask: the four conditions'], ['respond', '02', 'Match: four responses'],
+    ['tell', '03', 'Tell: the team update'], ['apply', '04', 'The live shift'],
+    ['quiz', '05', 'Knowledge check'], ['nextstep', '06', 'Your action plan'],
 ]
 STORE_PREFIX = 'vucaess-'
+PARTNER = 'Redberry'   # alt text for the partner logo on the cover; the mark shows only if the two logo files exist
 TITLE = 'VUCA for Team Leaders: Essentials | Entegris'
-DESC = ('A 30-minute Entegris web course for team leaders: name volatility, uncertainty, complexity, '
-        'and ambiguity, choose the response that fits, and lead a live second shift.')
+DESC = ('A 30-minute Entegris web course for team leaders: ask what makes a situation difficult, match '
+        'the response, tell your team, and lead a live second shift.')
 
 FONTS = {
-    'CASLON_DISPLAY': 'libre-caslon-display-latin-400-normal.woff2',
-    'CASLON_TEXT': 'libre-caslon-text-latin-400-normal.woff2',
-    'CASLON_ITALIC': 'libre-caslon-text-latin-400-italic.woff2',
-    'INTER_400': 'inter-latin-400-normal.woff2',
-    'INTER_500': 'inter-latin-500-normal.woff2',
-    'INTER_600': 'inter-latin-600-normal.woff2',
-    'ANTONIO': 'antonio-latin-700-normal.woff2',
+    'OS_400': 'open-sans-latin-400-normal.woff2',
+    'OS_600': 'open-sans-latin-600-normal.woff2',
+    'OS_700': 'open-sans-latin-700-normal.woff2',
+    'RC_300': 'roboto-condensed-latin-300-normal.woff2',
+    'RC_400': 'roboto-condensed-latin-400-normal.woff2',
+    'RC_700': 'roboto-condensed-latin-700-normal.woff2',
 }
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
@@ -102,6 +103,14 @@ def build():
             if bad or (narr and x.get('p') and x['p'] not in narr):
                 sys.exit('chat/qa.json: bad link in %s: %s %s' % (x['id'], bad, x.get('p')))
         config += 'window.COURSE_QA=%s;' % json.dumps(qa, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    # calendar refreshers (optional): [[days from today, title, text], ...] for the "Add refreshers" button
+    cues_json = os.path.join(HERE, 'calendar', 'cues.json')
+    if os.path.isfile(cues_json):
+        config += 'window.COURSE_CUES=%s;' % json.dumps(json.load(open(cues_json, encoding='utf-8')), ensure_ascii=False).replace('</', '<\\/')
+    # partner mark (optional): assets/partner-logo.png (for light pages) and partner-logo-white.png (for dark pages)
+    wm_l, wm_d = os.path.join(HERE, 'assets', 'partner-logo.png'), os.path.join(HERE, 'assets', 'partner-logo-white.png')
+    if os.path.isfile(wm_l) and os.path.isfile(wm_d):
+        config += 'window.COURSE_WM=%s;' % json.dumps({'name': PARTNER, 'light': 'data:image/png;base64,' + b64(wm_l), 'dark': 'data:image/png;base64,' + b64(wm_d)})
     if 'href="sim/index.html"' in body and not os.path.isfile(os.path.join(HERE, 'sim', 'build.py')):
         print('note: the page links to sim/index.html but there is no sim/ folder. Build one '
               '(references/simulation.md) or remove the simulation block from src/body.html.')
@@ -141,6 +150,11 @@ def build():
     vids = os.path.join(HERE, 'assets', 'video')
     for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
         shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
+    imgs = os.path.join(HERE, 'assets', 'img')   # pictures the page links to (optional)
+    if os.path.isdir(imgs):
+        os.makedirs(os.path.join(DOCS, 'assets', 'img'), exist_ok=True)
+        for fn in os.listdir(imgs):
+            shutil.copyfile(os.path.join(imgs, fn), os.path.join(DOCS, 'assets', 'img', fn))
     narr_src = os.path.join(HERE, 'assets', 'audio', 'narr')
     if narr and os.path.isdir(narr_src):
         os.makedirs(os.path.join(DOCS, 'assets', 'audio', 'narr'), exist_ok=True)

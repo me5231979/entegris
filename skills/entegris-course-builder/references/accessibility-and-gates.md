@@ -24,8 +24,8 @@ Target: WCAG 2.2 Level AA. Nothing ships until all four gates pass.
 Serve the built course: `cd <course> && python3 -m http.server 8765`.
 
 1. **Copy and structure:** `python3 tools/gate.py <course>/index.html <course>/src/body.html`
-   (dashes, vocabulary, classroom phrasing, placeholders, one h1, one italic
-   word per headline, citation targets, image alts).
+   (dashes, vocabulary, classroom phrasing, placeholders, one h1, no italic
+   emphasis in headlines, citation targets, image alts).
 2. **axe:** `npm i axe-core@4` in a scratch folder once, then from there
    `NODE_PATH=$PWD/node_modules:$(npm root -g) node tools/a11y-audit.js http://localhost:8765/`
    (Playwright is installed globally in cloud sessions)

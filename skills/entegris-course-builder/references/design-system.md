@@ -28,7 +28,7 @@ Look at these before you design anything. They are the target.
 
 | File | Shows |
 |---|---|
-| `screens/desktop-cover.jpg` | Motion Sites cover: smoke video, red and white rings, Caslon headline with one italic word, Antonio eyebrow, VUCA letter row, red primary button, Pause motion |
+| `screens/desktop-cover.jpg` | Motion Sites cover: smoke video, red and white rings, condensed headline, caps eyebrow (this screenshot predates the December 2026 type change), VUCA letter row, red primary button, Pause motion |
 | `screens/desktop-activity.jpg` | A teaching page: Module label, headline, lead, `.lframe` chips, a classify drill in a white card on the warm ground |
 | `screens/desktop-island-narration.jpg` | The island game with the narration strip docked above the bottom bar |
 | `screens/desktop-ask.jpg` | The Ask the course drawer with an answer, its source page, and suggestion chips |
@@ -111,16 +111,16 @@ summary, with where each lives.
 
 | Component | Looks like | Code |
 |---|---|---|
-| Section head | "You are here" line, red tick and Antonio eyebrow, Caslon h2 with one italic word, Inter lead | `.sec-head` (style.css) |
-| Module head | Antonio `MODULE B` in red, Caslon h3, lead, `.lframe` chips (YOU'LL DO, TIME, TIP) | `.module-head`, `.lframe` |
+| Section head | "You are here" line, red tick and caps eyebrow, Roboto Condensed h2 (no italics), Open Sans lead | `.sec-head` (style.css) |
+| Module head | Caps `MODULE B` in red, Roboto Condensed h3, lead, `.lframe` chips (YOU'LL DO, TIME, TIP) | `.module-head`, `.lframe` |
 | The idea / evidence | Left-ruled callout; quoted source with `.e-src` | `.concept`, `.evidence` |
 | Card shell | White card, 1px rule, square corners, on warm ground | `.shell` |
 | Classify drill | Numbered prompt, option buttons in a row, answered count top right | `.drill` + `makeDrill` in app.js |
-| Ranked list | Grip, number picker (Antonio numerals), label, delta ("UP 2") | `ol.seq` + `makeSeq` |
+| Ranked list | Grip, number picker (Roboto Condensed numerals), label, delta ("UP 2") | `ol.seq` + `makeSeq` |
 | Change simulator | Brief card (round, title, news callout, progress dashes, Lock in, round log) beside the ranked list; a second Lock in under the list | `.isle` |
 | Save row | Ghost button with check icon after saving, status line in bold | `.save-row`, `.save-ans`, `.save-st` |
-| Buttons | Primary charcoal (red on the cover), ghost outlined, Antonio caps, square | `.btn-primary`, `.btn-ghost`, `.btn-sm` |
-| Bridge | "Next" label and one sentence ending on an italic word | `.bridge` |
+| Buttons | Primary charcoal (red on the cover), ghost outlined, Roboto Condensed caps, square | `.btn-primary`, `.btn-ghost`, `.btn-sm` |
+| Bridge | "Next" label and one plain sentence | `.bridge` |
 | Mark done | Bottom-bar toggle, `aria-pressed`, fills white when done | `.bb-done` |
 | Scroll chip | "SCROLL FOR MORE" on charcoal, bottom right, hides at the end of the page | pager.js |
 

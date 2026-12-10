@@ -40,9 +40,8 @@
 - Unnamed people in scenarios are "they".
 - No classroom phrasing (your table, your instructor, flip chart, around the
   room). Entegris courses are web-only.
-- Headlines: one italic word, end with a period or question mark.
-- Section bridges end on one italic word ("Now turn the lens around, onto
-  *you*.").
+- Headlines: plain, no italic word, end with a period or question mark.
+- Section bridges are one plain sentence, no italics ("Now turn the lens around, onto you.").
 - Feedback states use words and icons: "Correct", "Not quite", "Best choice".
 - Plain-language glossary covering every term the course used.
 - Entegris voice: precise, practical, safety and quality first; company

@@ -503,14 +503,14 @@ function buildPrint(){
   $$('[data-plan]').forEach(function(t){ var v = t.value.trim(), l = t.closest('label'), sp = l && l.querySelector('span'); if(v){ any = true; qa(sp ? sp.textContent.trim() : 'Plan', v); } });
   if(!any) h('p', 'Not filled in yet. Complete your action plan, then print again.');
   var msg = $('#msgPreview') ? $('#msgPreview').textContent.trim() : '';
-  if(msg){ h('h2', 'My team update (the challenge, step 4)'); h('p', msg, 'pa'); }
+  if(msg){ h('h2', $('#msg').getAttribute('data-print') || 'My team update (the challenge, step 4)'); h('p', msg, 'pa'); }
   if(window.VUCA_SA){ h('h2', 'My self-assessment'); var N = { v:'Volatility', u:'Uncertainty', c:'Complexity', a:'Ambiguity' }; Object.keys(N).forEach(function(k){ h('p', N[k] + ': ' + window.VUCA_SA[k] + ' of 5'); }); }
   var refl = [['sa-strength','One strength I bring'],['sa-hard','The condition that is hardest for me'],['sa-improve','One behavior to improve'],['open1','A day that went sideways: what changed'],['open2','Root cause'],['open3','How I led through it'],['isle-notes','Island game notes']];
   var rf = refl.filter(function(r){ var t = $('[data-keep="' + r[0] + '"]'); return t && t.value.trim(); });
   if(rf.length){ h('h2', 'My reflections'); rf.forEach(function(r){ qa(r[1] + ':', $('[data-keep="' + r[0] + '"]').value.trim()); }); }
   if(window.VUCA_QUIZ != null){ h('h2', 'Knowledge check'); h('p', window.VUCA_QUIZ + ' of ' + (window.COURSE_QUIZ_N || 10) + ' correct' + (window.VUCA_QUIZ >= (window.COURSE_QUIZ_PASS || 8) ? ' (objectives met).' : '.')); }
   h('h2', 'The model on one line');
-  ['Volatile: stabilize. Pause, confirm what changed and what didn’t, name the priority, set a checkpoint.','Uncertain: explore. Facts, assumptions, questions. Say what you know, what you don’t, and what’s next.','Complex: simplify. Outcome, factors, people, ownership.','Ambiguous: test. Small, safe, measured, reviewed, inside safety and quality requirements.','Before any of it, ask: what is making this situation difficult right now?'].forEach(function(l){ h('p', l); });
+  ['Volatile: stabilize. Pause, confirm what changed and what didn’t, name the priority, set a checkpoint.','Uncertain: explore. Facts, assumptions, questions. Say what you know, what you don’t, and what’s next.','Complex: simplify. Outcome, factors, people, ownership.','Ambiguous: test. Small, safe, measured, reviewed, inside safety and quality requirements.','Before any of it, ask: what is making this situation difficult right now?','Then tell your team: what we know, what we do not know yet, the priority right now, what happens next, and when the next update is.'].forEach(function(l){ h('p', l); });
 }
 $$('.print-btn').forEach(function(b){ b.addEventListener('click', function(){ buildPrint(); window.print(); }); });
 window.addEventListener('beforeprint', buildPrint);
@@ -542,13 +542,15 @@ window.addEventListener('beforeprint', buildPrint);
     $$('.cover-vuca li', cover).forEach(function(li, k){ li.style.setProperty('--k', k); });
   }
   var v = $('#coverVideo'), btn = $('#coverPause');
-  if(!v || !btn) return;
+  if(!btn) return;
+  var coverEl = btn.closest('.cover');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var userPaused = reduce.matches;
-  function onCover(){ var pg = v.closest('.page'); return !pg || pg.classList.contains('cur'); }
+  function onCover(){ var pg = coverEl.closest('.page'); return !pg || pg.classList.contains('cur'); }
   function sync(){
-    btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false'); v.closest('.cover').classList.toggle('still', userPaused);
+    btn.setAttribute('aria-pressed', userPaused ? 'true' : 'false'); coverEl.classList.toggle('still', userPaused);
     $('.cp-t', btn).textContent = userPaused ? 'Play motion' : 'Pause motion';
+    if(!v) return;
     if(!userPaused && onCover()){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else { v.pause(); }
   }
   btn.addEventListener('click', function(){ userPaused = !userPaused; sync(); });
@@ -932,6 +934,7 @@ renderProgress();
   function wire(f){
     var v = $('video', f), play = $('.film-play', f), snd = $('.film-sound', f);
     if(!v || !play) return;
+    var silent = f.hasAttribute('data-silent');   // a clip with no soundtrack: never interrupts the narration
     var pt = $('span', play), st = snd && $('span', snd);
     function sync(){
       pt.textContent = v.ended ? 'Replay' : v.paused ? 'Play' : 'Pause';
@@ -940,7 +943,7 @@ renderProgress();
     function go(auto){
       $$('.film video').forEach(function(o){ if(o !== v) o.pause(); });
       var N = window.courseNarration, narr = !!(N && N.isOn());
-      v.muted = auto ? !(sound === true || (sound === null && narr)) : sound === false;
+      v.muted = silent ? true : auto ? !(sound === true || (sound === null && narr)) : sound === false;
       if(!v.muted && narr) N.audio.pause();
       if(v.ended) v.currentTime = 0;
       var p = v.play(); if(p && p.catch) p.catch(function(){ sync(); });
@@ -949,6 +952,28 @@ renderProgress();
     v.addEventListener('click', function(){ play.click(); });
     if(snd) snd.addEventListener('click', function(){ sound = v.muted; v.muted = !sound; sync(); });
     ['play','pause','ended','volumechange','emptied'].forEach(function(e){ v.addEventListener(e, sync); });
+    /* optional parts of the bar: a progress line, a clock, and captions shown under the picture */
+    var bar = $('.film-prog span', f), clock = $('.film-time', f), dur = parseFloat(f.getAttribute('data-dur')) || 0;
+    function mmss(x){ x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ':' + (x % 60 < 10 ? '0' : '') + (x % 60); }
+    function tick(){
+      var d = isFinite(v.duration) && v.duration ? v.duration : dur; if(!d) return;
+      if(bar) bar.style.width = Math.min(100, 100 * v.currentTime / d) + '%';
+      if(clock) clock.textContent = mmss(v.currentTime) + ' / ' + mmss(d);
+    }
+    if(bar || clock){ ['timeupdate','loadedmetadata','seeked','ended'].forEach(function(e){ v.addEventListener(e, tick); }); }
+    var cap = $('.film-cap', f), cc = $('.film-cc', f);
+    if(cap){
+      var tr = v.textTracks && v.textTracks[0], capOn = true;
+      var draw = function(){
+        var t = '';
+        if(capOn && tr && tr.activeCues) for(var i = 0; i < tr.activeCues.length; i++) t += (t ? ' ' : '') + tr.activeCues[i].text;
+        cap.textContent = t;
+      };
+      if(tr){ tr.mode = 'hidden'; tr.addEventListener('cuechange', draw); }
+      if(cc) cc.addEventListener('click', function(){
+        capOn = !capOn; cc.setAttribute('aria-pressed', capOn ? 'true' : 'false'); cap.hidden = !capOn; draw();
+      });
+    }
     f.filmGo = go; sync();
   }
   films.forEach(wire);
@@ -973,7 +998,7 @@ renderProgress();
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function ymd(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
   function plus(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
-  function txt(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function txt(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
   function fold(line){ var out = []; while(line.length > 73){ out.push(line.slice(0, 73)); line = ' ' + line.slice(73); } out.push(line); return out.join('\r\n'); }
   function stamp(){ var d = new Date(); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z'; }
   function ev(days, title, body){
@@ -989,7 +1014,8 @@ renderProgress();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   }
   var here = location.href.split('#')[0];
-  var CUES = [
+  /* a course can set its own refreshers in calendar/cues.json; these are the full course's island cues */
+  var CUES = window.COURSE_CUES || [
     [2,  'VUCA refresher 1 of 3 (2 minutes)', 'Picture the island. Dark storm clouds roll in and the plan that looked right five minutes ago has to change.\n\nBefore you scroll: which VUCA condition is that, and what does a team leader do first?\n\n\n\n\nAnswer: volatility. Stabilize: pause, confirm what changed and what did not, name the immediate priority, and set the next checkpoint.'],
     [14, 'VUCA refresher 2 of 3 (2 minutes)', 'Picture the island. A plane passes and nobody knows if it will come back. Then someone finds a fruit nobody can identify.\n\nBefore you scroll: name the two conditions and the response for each.\n\n\n\n\nAnswer: the plane is uncertainty, so explore: separate facts, assumptions, and unanswered questions. The fruit is ambiguity, so test: a small, safe test that stays inside safety, quality, and process requirements.'],
     [30, 'VUCA refresher 3 of 3 (2 minutes)', 'Picture the island. One shower curtain has to be shelter, water collector, and cover for the supplies, all at once.\n\nBefore you scroll: which condition is that, and what four things does a team leader identify?\n\n\n\n\nAnswer: complexity. Simplify: the outcome, the factors, the people, and the ownership (who will do what by when).\n\nThink of one situation from the last month. Which condition was strongest, and did your response fit?']
@@ -1007,6 +1033,35 @@ renderProgress();
         if(st){ st.className = 'save-st ok'; st.textContent = 'Calendar file downloaded: three 2-minute refreshers, 2, 14, and 30 days from today. Open the file to add them. In Outlook, if only one appears, use Add calendar, then Upload from file.'; }
       }
     });
+  });
+})();
+
+/* Partner mark: the build sets window.COURSE_WM when assets/partner-logo.png and partner-logo-white.png exist.
+   One small logo sits at the lower right of every page, inside the page's own bottom margin, so it never covers content. */
+(function(){
+  var WM = window.COURSE_WM;
+  if(!WM || !WM.light || !WM.dark) return;
+  function isDark(el){
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(el).color);
+    return !!m && (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) > 150;
+  }
+  function mark(host, named){
+    var d = document.createElement('div'), i = document.createElement('img'), dark = isDark(host);
+    d.className = 'wm' + (dark ? ' wm-dark' : '');
+    i.src = dark ? WM.dark : WM.light;
+    i.alt = named ? (WM.name || '') : '';
+    i.width = 92; i.height = 17; i.decoding = 'async';
+    if(!named) d.setAttribute('aria-hidden', 'true');
+    d.appendChild(i);
+    return d;
+  }
+  $$('.page').forEach(function(pg, n){
+    var secs = $$('section', pg).filter(function(x){ return x.parentNode === pg; });
+    var last = secs[secs.length - 1];
+    if(!last) return;
+    var cover = last.querySelector('.cover-body');
+    if(last.classList.contains('cover') && cover){ var c = mark(last, true); c.classList.add('wm-cover'); cover.appendChild(c); return; }
+    pg.insertBefore(mark(last, n === 0), last.nextSibling);
   });
 })();
 

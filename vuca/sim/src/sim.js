@@ -138,7 +138,7 @@ function drawChart(){
   var X = function(t){ return L + (t - t0) / (t1 - t0) * (W - L - R); };
   var Y = function(v){ return T + (y1 - v) / (y1 - y0) * (H - T - B); };
   cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
-  cx.font = '11.5px Inter, Arial, sans-serif'; cx.textBaseline = 'middle';
+  cx.font = "11.5px 'Open Sans', Arial, sans-serif"; cx.textBaseline = 'middle';
   // grid
   cx.strokeStyle = '#E8E8E8'; cx.lineWidth = 1; cx.fillStyle = '#4F4B45';
   [11.98, 12.00, 12.02, 12.04, 12.06, 12.08, 12.10, 12.12].forEach(function(v){ cx.beginPath(); cx.moveTo(L, Y(v)); cx.lineTo(W - R, Y(v)); cx.stroke(); cx.textAlign = 'right'; cx.fillText(v.toFixed(2), L - 6, Y(v)); });
@@ -277,7 +277,7 @@ function picked(name){ var r = body.querySelector('input[name="' + name + '"]:ch
 var VIEWS = {
   dana: function(){
     var c = once('dana', 1); cost(c, c ? 'Talked to Dana.' : '');
-    show('<h2>Dana, by the <em>machine</em>.</h2>' + who('dana', 'Dana Whitfield', 'Lead operator, 19 years on line 3') +
+    show('<h2>Dana, by the machine.</h2>' + who('dana', 'Dana Whitfield', 'Lead operator, 19 years on line 3') +
       setup('You ask Dana what she thinks is pushing the slot width up.') +
       video('dana', 'dana', 'Dana speaking about the resin lot') +
       transcript([['Dana', 'It’s the new resin lot. Every time we change lots, this happens.']]) +
@@ -286,7 +286,7 @@ var VIEWS = {
   },
   luis: function(){
     var c = once('luis', 1); cost(c, c ? 'Talked to Luis.' : '');
-    show('<h2>Luis has the <em>part</em>.</h2>' + who('luis', 'Luis Ortega', 'Process technician') +
+    show('<h2>Luis has the part.</h2>' + who('luis', 'Luis Ortega', 'Process technician') +
       setup('Dana blames the new resin lot, loaded just before ten. You ask Luis if that fits what he sees.') +
       video('luis', 'luis', 'Luis speaking about the chart') +
       transcript([['Luis', 'The chart started climbing before the lot change, though. Around eight thirty.']]) +
@@ -295,7 +295,7 @@ var VIEWS = {
   },
   keisha: function(){
     var c = once('keisha', 1); cost(c, c ? 'Talked to Keisha.' : '');
-    show('<h2>Keisha wants an <em>answer</em>.</h2>' + who('keisha', 'Keisha Tran', 'Operator, four months on the line') +
+    show('<h2>Keisha wants an answer.</h2>' + who('keisha', 'Keisha Tran', 'Operator, four months on the line') +
       setup('Keisha catches you before you can ask her anything.') +
       video('keisha', 'keisha', 'Keisha asking whether to keep running') +
       transcript([['Keisha', 'Do we keep running? I’ve got a bin full of parts and I don’t know if they’re good.']]) +
@@ -304,7 +304,7 @@ var VIEWS = {
   },
   hmi: function(){
     var c = once('hmi', 1); cost(c, c ? 'Read the machine screen and event log.' : '');
-    show('<h2>The machine screen and its <em>log</em>.</h2>' +
+    show('<h2>The machine screen and its log.</h2>' +
       '<p>The trend was flat until about 20:30, then started to climb. Here’s tonight’s event log.</p>' +
       '<table class="table"><caption class="sr-only">Line 3 event log, second shift</caption><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">User</th><th scope="col">Approval</th></tr></thead><tbody>' +
       '<tr><td>19:00</td><td>Shift start, second shift</td><td>System</td><td></td></tr>' +
@@ -316,13 +316,13 @@ var VIEWS = {
   },
   tag: function(){
     var c = once('tag', 1); cost(c, c ? 'Checked the resin lot tag.' : '');
-    show('<h2>The lot tag on the <em>dryer</em>.</h2><div class="dmedia tall"><img src="assets/img/tag.webp" alt="Printed tag on the steel resin dryer: Resin lot R2567-014B. Polycarbonate. Received 21:50. Dried 4 hours at 120 C." width="1280" height="724"></div>' +
+    show('<h2>The lot tag on the dryer.</h2><div class="dmedia tall"><img src="assets/img/tag.webp" alt="Printed tag on the steel resin dryer: Resin lot R2567-014B. Polycarbonate. Received 21:50. Dried 4 hours at 120 C." width="1280" height="724"></div>' +
       '<p>The new lot went in at 21:50.</p>' + gain(['c4']) + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
   },
   wi: function(){
     var c = once('wi', 1); cost(c, c ? 'Read work instruction WI-0412.' : '');
-    show('<h2>What WI-0412 <em>says</em>.</h2><div class="dmedia tall"><img src="assets/img/wi.webp" alt="Open binder at WI-0412 Door Frame Molding. The process limits table lists hold pressure at 80 MPa, fixed. A highlighted line reads: Hold pressure 80 MPa. Changes require Quality approval." width="1280" height="724"></div>' +
+    show('<h2>What WI-0412 says.</h2><div class="dmedia tall"><img src="assets/img/wi.webp" alt="Open binder at WI-0412 Door Frame Molding. The process limits table lists hold pressure at 80 MPa, fixed. A highlighted line reads: Hold pressure 80 MPa. Changes require Quality approval." width="1280" height="724"></div>' +
       '<p>Hold pressure is fixed at 80 MPa, and <b>changes require Quality approval</b>. The WI says to hold out-of-spec parts. It says nothing about parts still in spec but heading the wrong way.</p>' +
       gain(['c9']) + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
@@ -330,16 +330,16 @@ var VIEWS = {
   radio: function(){
     var c = once('radio', 1); cost(c, c ? 'Radioed maintenance.' : '');
     S.radioed = true;
-    show('<h2>Maintenance on the <em>radio</em>.</h2><div class="dmedia tall"><img src="assets/img/radio.webp" alt="An operator in a white hood, mask and blue gloves holds a cleanroom radio, with the molding machine behind." width="1280" height="724"></div>' +
+    show('<h2>Maintenance on the radio.</h2><div class="dmedia tall"><img src="assets/img/radio.webp" alt="An operator in a white hood, mask and blue gloves holds a cleanroom radio, with the molding machine behind." width="1280" height="724"></div>' +
       '<div class="reply"><b>Marcus, maintenance:</b> Still on line 7, and it’s down hard. Forty-five minutes, maybe more. Probably the heater bands again.</div>' +
       gain(['c8']) + '<div id="fu"></div>' + btns([{act:'ok', label:'Thanks. Call me when you’re free.', auto:1}, {act:'push', label:'Leave line 7 and come now.', cls:'btn-ghost'}]));
     wire({ok:function(){ log('Asked maintenance to call when free.'); closeDlg(); },
       push:function(b){ if(!S.marcusPush){ S.marcusPush = true; log('Told maintenance to drop line 7. Not your call.', true); } b.remove(); $('#fu').innerHTML = '<div class="reply bad"><b>Marcus:</b> That’s not my call or yours. Line 7 has its own order. Take it to the production manager.</div>'; }});
   },
   huddle: function(){
-    if(S.huddle){ show('<h2>You already <em>huddled</em>.</h2><p>The team heard from you at ' + hhmm(S.huddleAt) + '. Use a team update to tell them what changed.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
+    if(S.huddle){ show('<h2>You already huddled.</h2><p>The team heard from you at ' + hhmm(S.huddleAt) + '. Use a team update to tell them what changed.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
     var pt = Math.max(22*60 + 40, Math.ceil((S.t + 20) / 5) * 5);
-    show('<h2>Call a quick <em>huddle</em>.</h2><p><span class="rtag">Stabilize</span> Rising nerves make people grab at fixes. Give them something steady. Pick one line for each part.</p>' +
+    show('<h2>Call a quick huddle.</h2><p><span class="rtag">Stabilize</span> Rising nerves make people grab at fixes. Give them something steady. Pick one line for each part.</p>' +
       radios('h1', 'How you open', [['Guys, this is bad. We could lose this customer tonight.'], ['Quick huddle. Here’s what we know and what we’re doing.'], ['It’s fine. Readings wobble. Keep running.']]) +
       radios('h2', 'What comes first', [['We hit the order, whatever it takes.'], ['Let’s not overthink it.'], ['Safety and quality come first. Nothing goes in the bin out of spec.']]) +
       radios('h3', 'What happens next', [['From now on we measure every part. I’m bringing in Quality, and I’ll update you by ' + hhmm(pt) + '.'], ['Everyone figure out what you think it is.'], ['Let’s wait and see what the next check says.']]) +
@@ -354,11 +354,11 @@ var VIEWS = {
       if(c === 0){ S.promise = pt; if(!S.inspect) setInspect(true, true); }
       syncControls();
       if(good === 3){
-        show('<h2>The team <em>settles</em>.</h2>' + video('huddle', 'huddle', 'Calm huddle at the machine screen') +
+        show('<h2>The team settles.</h2>' + video('huddle', 'huddle', 'Calm huddle at the machine screen') +
           transcript([['Dana', 'Okay. We measure every part, and Quality makes the call on the setpoint.']]) +
           '<p>Dana repeats your plan back, so she’s on board. Every part gets measured now, and you owe an update by ' + hhmm(S.promise) + '.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
       } else {
-        show('<h2>The huddle <em>splinters</em>.</h2>' + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
+        show('<h2>The huddle splinters.</h2>' + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
           transcript([['Dana', 'Just bump the pressure back down!'], ['Keisha', 'Somebody needs to call Quality!']]) +
           '<p>' + (good === 2 ? 'One line left room to panic or shrug it off.' : 'With no steady message, everyone grabs their own fix.') + '</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
       }
@@ -366,7 +366,7 @@ var VIEWS = {
     }});
   },
   argue: function(){
-    show('<h2>The floor gets <em>loud</em>.</h2>' + setup('The alarm goes off again. Nobody has heard from you in a while, and the argument starts without you.') + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
+    show('<h2>The floor gets loud.</h2>' + setup('The alarm goes off again. Nobody has heard from you in a while, and the argument starts without you.') + video('crosstalk', 'crosstalk', 'Operators talking over each other') +
       transcript([['Dana', 'Just bump the pressure back down!'], ['Keisha', 'Somebody needs to call Quality!']]) +
       '<p>With no word from you, each of them reaches for their own fix. A huddle or an update would steady them.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
@@ -378,7 +378,7 @@ var VIEWS = {
         ['v', 'u', 'c', 'a'].map(function(k){ return '<label><input type="radio" name="d-' + i + '" value="' + k + '"' + (prev === k ? ' checked' : '') + '>' + COND[k] + '</label>'; }).join('') +
         '</div><p class="fbk" id="dfb-' + i + '"></p></div>';
     }).join('');
-    show('<h2>What makes tonight <em>hard</em>?</h2><p><span class="rtag">Diagnose</span> Name the condition behind each detail. The condition tells you which response to reach for. No clock time.</p>' + rows +
+    show('<h2>What makes tonight hard?</h2><p><span class="rtag">Diagnose</span> Name the condition behind each detail. The condition tells you which response to reach for. No clock time.</p>' + rows +
       '<div id="err"></div>' + btns([{act:'go', label:'Check my diagnosis'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){
       var picks = [], right = 0;
@@ -391,14 +391,14 @@ var VIEWS = {
   },
   sort: function(){
     var ids = Object.keys(S.cards);
-    if(ids.length < 3){ show('<h2>Not enough to <em>sort</em> yet.</h2><p><span class="rtag">Explore</span> You have ' + ids.length + ' note' + (ids.length === 1 ? '' : 's') + '. Talk to the team and check the screen, tag and binder first.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
+    if(ids.length < 3){ show('<h2>Not enough to sort yet.</h2><p><span class="rtag">Explore</span> You have ' + ids.length + ' note' + (ids.length === 1 ? '' : 's') + '. Talk to the team and check the screen, tag and binder first.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
     var rows = ids.map(function(id){
       var prev = S.sort && S.sort.picks[id];
       return '<div class="sortrow" role="group" aria-labelledby="sl-' + id + '"><span id="sl-' + id + '">' + esc(CARDS[id].t) + ' <small style="color:var(--tx3)">(' + esc(CARDS[id].src) + ')</small></span><div class="seg">' +
         ['F', 'A', 'Q'].map(function(k){ return '<label><input type="radio" name="s-' + id + '" value="' + k + '"' + (prev === k ? ' checked' : '') + '>' + KIND[k] + '</label>'; }).join('') +
         '</div><p class="fbk" id="fb-' + id + '"></p></div>';
     }).join('');
-    show('<h2>Facts, assumptions, <em>questions</em>.</h2><p><span class="rtag">Explore</span> Separate what you know from what you think. Sort each note. No clock time.</p>' + rows +
+    show('<h2>Facts, assumptions, questions.</h2><p><span class="rtag">Explore</span> Separate what you know from what you think. Sort each note. No clock time.</p>' + rows +
       '<div id="err"></div>' + btns([{act:'go', label:'Check my sort'}, {act:'close', label:'Back to the line', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){
       var picks = {}, missing = 0, right = 0;
@@ -413,7 +413,7 @@ var VIEWS = {
   call: function(){
     var ids = Object.keys(S.cards);
     var ev = ids.length ? ids.map(function(id){ return '<label class="choice"><input type="checkbox" name="ev" value="' + id + '"><span>' + esc(CARDS[id].t) + '</span></label>'; }).join('') : '<p>You have no notes yet. You can still call.</p>';
-    show('<h2>Call Quality on <em>x4410</em>.</h2><div class="dmedia tall"><img src="assets/img/radio.webp" alt="" width="1280" height="724"></div><p><span class="rtag">Simplify</span> Priya Nair is the Quality engineer covering four lines tonight. Give her one decision, the facts behind it, and who decides what.</p>' +
+    show('<h2>Call Quality on x4410.</h2><div class="dmedia tall"><img src="assets/img/radio.webp" alt="" width="1280" height="724"></div><p><span class="rtag">Simplify</span> Priya Nair is the Quality engineer covering four lines tonight. Give her one decision, the facts behind it, and who decides what.</p>' +
       radios('q1', 'The decision you need', [['Can you come figure out what’s wrong with the machine?'], ['Do we keep running line 3 with every part measured, roll back the 20:15 pressure change, or stop?'], ['We’re going to ship tonight’s order. Just letting you know.']]) +
       '<fieldset><legend>What you tell her (choose any)</legend>' + ev + '</fieldset>' +
       radios('q3', 'Who decides', [['I’ll decide. I just need you to sign off.'], ['Maintenance can decide when they’re free.'], ['You decide on the setpoint. I own staffing and the schedule.']]) +
@@ -437,24 +437,24 @@ var VIEWS = {
       if(assum && d === 1) reply += ' And let’s keep the resin and heater-band theories as theories until someone checks.';
       cost(4, 'Called Quality' + (S.approved ? ': got approval to roll back hold pressure.' : ': no approval yet.'));
       if(S.approved && S.line === 'stop') reply += ' You can restart once the setpoint is back to 80.';
-      show('<h2>Priya picks <em>up</em>.</h2><div class="reply' + (bad ? ' bad' : '') + '"><b>Priya, Quality:</b> ' + esc(reply) + '</div>' +
+      show('<h2>Priya picks up.</h2><div class="reply' + (bad ? ' bad' : '') + '"><b>Priya, Quality:</b> ' + esc(reply) + '</div>' +
         (S.approved ? '<p>You have Quality’s approval. The rollback is on your moves panel.</p>' : '') + btns([{act:'close', label:'Back to the line', auto:1}]));
       wire({close:closeDlg});
     }});
   },
   revert: function(){
-    if(S.reverted){ show('<h2>Already rolled <em>back</em>.</h2><p>Hold pressure is at 80 MPa. Watch the chart for five averages under the control limit.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
+    if(S.reverted){ show('<h2>Already rolled back.</h2><p>Hold pressure is at 80 MPa. Watch the chart for five averages under the control limit.</p>' + btns([{act:'close', label:'Back to the line', auto:1}])); wire({close:closeDlg}); return; }
     if(S.approved){
-      show('<h2>Roll hold pressure back to <em>80</em>.</h2><p><span class="rtag">Test</span> Priya approved this. Small, reversible, with a clear check: five averages back under the control limit.</p>' + btns([{act:'go', label:'Set hold pressure to 80 MPa (2 min)', auto:1}, {act:'close', label:'Not yet', cls:'btn-ghost'}]));
+      show('<h2>Roll hold pressure back to 80.</h2><p><span class="rtag">Test</span> Priya approved this. Small, reversible, with a clear check: five averages back under the control limit.</p>' + btns([{act:'go', label:'Set hold pressure to 80 MPa (2 min)', auto:1}, {act:'close', label:'Not yet', cls:'btn-ghost'}]));
       wire({close:closeDlg, go:function(){ doRevert(); closeDlg(); }});
     } else {
-      show('<h2>You don’t have <em>approval</em>.</h2><p><span class="rtag">Test</span> WI-0412: <b>hold pressure changes require Quality approval.</b> A rollback might fix the drift, but it would be a second unapproved change tonight.</p>' +
+      show('<h2>You don’t have approval.</h2><p><span class="rtag">Test</span> WI-0412: <b>hold pressure changes require Quality approval.</b> A rollback might fix the drift, but it would be a second unapproved change tonight.</p>' +
         btns([{act:'call', label:'Call Quality first', auto:1}, {act:'go', label:'Change it anyway', cls:'btn-red'}, {act:'close', label:'Cancel', cls:'btn-ghost'}]));
       wire({close:closeDlg, call:function(){ open('call'); }, go:function(){ S.violation = true; doRevert(true); closeDlg(); }});
     }
   },
   update: function(){
-    show('<h2>Give the team an <em>update</em>.</h2><p><span class="rtag">Stabilize</span> Five parts, two minutes. Steady beats panic and a shrug.</p>' +
+    show('<h2>Give the team an update.</h2><p><span class="rtag">Stabilize</span> Five parts, two minutes. Steady beats panic and a shrug.</p>' +
       radios('u1', 'What we know', [['We’ve probably been making bad parts all night.'], ['Line 3 parts are in spec so far, but the average has been climbing since about 20:30.'], ['Readings wobble. Nothing new here.']]) +
       radios('u2', 'What we don’t know yet', [['We don’t know the cause yet. It could be the 20:15 pressure change or the resin lot.'], ['It’s the resin. We’re sure.'], ['Nobody has any idea what’s going on.']]) +
       radios('u3', 'The priority', [['The order ships at 06:00 no matter what.'], ['Just keep the machine running.'], ['Quality first. Nothing goes in the bin out of spec.']]) +
@@ -470,7 +470,7 @@ var VIEWS = {
       cost(2, 'Updated the team (' + good + ' of 5 steady parts).');
       S.anxiety = Math.max(0, S.anxiety - good * 6);
       syncControls();
-      show('<h2>' + (good === 5 ? 'They know where they <em>stand</em>.' : 'Some of it <em>landed</em>.') + '</h2><p>' +
+      show('<h2>' + (good === 5 ? 'They know where they stand.' : 'Some of it landed.') + '</h2><p>' +
         (good === 5 ? 'Known, unknown, priority, next step and a real time. Keisha stops asking whether to keep running; she knows the rule now.' : good >= 3 ? 'Most of it worked. Check the parts that panicked, minimized or stated a guess as fact.' : 'Panic and false certainty travel fast on nights. The team is less sure than before.') +
         '</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
       wire({close:closeDlg});
@@ -478,22 +478,22 @@ var VIEWS = {
   },
   stop: function(){
     if(S.line === 'stop'){
-      if(!S.approved){ show('<h2>Restart needs <em>Quality</em>.</h2><p>Restarting after a quality stop needs Quality’s OK. Call Priya.</p>' + btns([{act:'call', label:'Call Quality', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}])); wire({call:function(){ open('call'); }, close:closeDlg}); return; }
-      if(!S.reverted){ show('<h2>Roll back before you <em>restart</em>.</h2><p>Priya approved restarting at 80 MPa. Set the hold pressure first.</p>' + btns([{act:'rv', label:'Set hold pressure to 80 MPa (2 min)', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}])); wire({rv:function(){ doRevert(); closeDlg(); }, close:closeDlg}); return; }
-      show('<h2>Restart line <em>3</em>.</h2><p>Hold pressure is at 80 MPa with approval. Keep measuring every part until the chart settles.</p>' + btns([{act:'go', label:'Restart (2 min)', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}]));
+      if(!S.approved){ show('<h2>Restart needs Quality.</h2><p>Restarting after a quality stop needs Quality’s OK. Call Priya.</p>' + btns([{act:'call', label:'Call Quality', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}])); wire({call:function(){ open('call'); }, close:closeDlg}); return; }
+      if(!S.reverted){ show('<h2>Roll back before you restart.</h2><p>Priya approved restarting at 80 MPa. Set the hold pressure first.</p>' + btns([{act:'rv', label:'Set hold pressure to 80 MPa (2 min)', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}])); wire({rv:function(){ doRevert(); closeDlg(); }, close:closeDlg}); return; }
+      show('<h2>Restart line 3.</h2><p>Hold pressure is at 80 MPa with approval. Keep measuring every part until the chart settles.</p>' + btns([{act:'go', label:'Restart (2 min)', auto:1}, {act:'close', label:'Stay stopped', cls:'btn-ghost'}]));
       wire({close:closeDlg, go:function(){ S.line = 'run'; if(!S.inspect) setInspect(true, true); cost(2, 'Restarted line 3 at 80 MPa.'); syncControls(); toast('Line 3 is running again.'); closeDlg(); }});
       return;
     }
-    show('<h2>Stop line <em>3</em>?</h2><div class="dmedia tall"><img src="assets/img/stopped.webp" alt="The same room with the stack light red and an alarm on the screen. Luis holds a door frame and a caliper; Keisha holds a clipboard with a red hold tag." width="1600" height="905"></div><p>At this site anyone can stop for quality. Nothing new can go out of spec, but the 06:00 order is at risk and restarting needs Quality’s OK.</p>' +
+    show('<h2>Stop line 3?</h2><div class="dmedia tall"><img src="assets/img/stopped.webp" alt="The same room with the stack light red and an alarm on the screen. Luis holds a door frame and a caliper; Keisha holds a clipboard with a red hold tag." width="1600" height="905"></div><p>At this site anyone can stop for quality. Nothing new can go out of spec, but the 06:00 order is at risk and restarting needs Quality’s OK.</p>' +
       btns([{act:'go', label:'Stop the line', cls:'btn-red', auto:1}, {act:'close', label:'Keep running', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){ S.line = 'stop'; S.stopAt = S.stopAt || S.t; S.anxiety = Math.max(0, S.anxiety - 10); log('Stopped line 3.'); syncControls(); toast('Line 3 stopped. Stack light red.'); closeDlg(); }});
   },
   end: function(){
-    show('<h2>End the shift <em>here</em>?</h2><p>It’s ' + hhmm(S.t) + '. You’ll hand off to first shift and go to the debrief.</p>' + btns([{act:'go', label:'End the shift', auto:1}, {act:'close', label:'Keep going', cls:'btn-ghost'}]));
+    show('<h2>End the shift here?</h2><p>It’s ' + hhmm(S.t) + '. You’ll hand off to first shift and go to the debrief.</p>' + btns([{act:'go', label:'End the shift', auto:1}, {act:'close', label:'Keep going', cls:'btn-ghost'}]));
     wire({close:closeDlg, go:function(){ S.pendingEnd = true; S.pendingWhy = 'chose'; closeDlg(); }});
   },
   help: function(){
-    show('<h2>How this <em>works</em>.</h2><p>You supervise second shift. The clock pauses while a window is open, and each move costs the time on its button. The shift ends at 23:00 or when you end it.</p>' +
+    show('<h2>How this works.</h2><p>You supervise second shift. The clock pauses while a window is open, and each move costs the time on its button. The shift ends at 23:00 or when you end it.</p>' +
       '<ul class="four"><li><b>Look:</b> select a person or object, or use the list.</li><li><b>Diagnose:</b> name the condition behind each detail.</li><li><b>Stabilize:</b> huddle, then keep the update you promise.</li><li><b>Explore:</b> collect notes and sort them.</li><li><b>Simplify:</b> give Quality one decision and a decider.</li><li><b>Test:</b> measure every part; change the machine only with approval.</li></ul>' +
       '<p>At this site anyone can stop the line for quality. Your score shows at the debrief.</p>' + btns([{act:'close', label:'Back to the line', auto:1}]));
     wire({close:closeDlg});
@@ -606,11 +606,11 @@ function finish(why){
   var out = (S.violation || S.escaped) ? 'C' : (S.approved && S.reverted && S.line === 'run' && S.update && S.huddle) ? 'A' : 'B';
   var head, text, media;
   if(out === 'A'){
-    head = 'Line 3 is back in <em>control</em>.';
+    head = 'Line 3 is back in control.';
     text = 'The rollback worked and the data proves it. No bad parts reached the bin, the team knew the plan, and Priya is fixing WI-0412. The 06:00 order is on track.';
     media = video('endA', 'endA', 'Luis reports the last twenty parts are in spec') + transcript([['Luis', 'Last twenty parts, all in spec.']]);
   } else if(out === 'C'){
-    head = 'Quality puts the night on <em>hold</em>.';
+    head = 'Quality puts the night on hold.';
     text = S.violation ? 'You changed a setpoint without Quality’s approval. Nobody can vouch for parts made under an unapproved process, so the whole run is held and sorted. The 06:00 order is at risk.' : S.escaped + ' part' + (S.escaped === 1 ? '' : 's') + ' over 12.10 mm reached the bin unmeasured. Quality has to hold and sort the whole run, and the 06:00 order is at risk.';
     media = video('endC', 'endC', 'Keisha says Quality put the run on hold') + transcript([['Keisha', 'Quality put the whole night’s run on hold.']]);
   } else {
@@ -620,7 +620,7 @@ function finish(why){
     else if(!S.reverted) why2.push('the approved rollback never happened');
     if(!S.update) why2.push('the team never got an update');
     if(!S.huddle) why2.push('you never huddled the team');
-    head = 'Safe, but not <em>settled</em>.';
+    head = 'Safe, but not settled.';
     text = 'No bad parts reached the bin and nobody bent a rule. But ' + (why2.length ? why2.join(', ') : 'the cause is still a guess') + ', so first shift inherits the problem.';
     media = '<div class="dmedia"><img src="assets/img/' + (S.line === 'stop' ? 'stopped' : 'huddle') + '.webp" alt="' + (S.line === 'stop' ? 'Line 3 stopped under a red stack light.' : 'The team huddled at the machine screen, still working the problem.') + '" width="1600" height="905"></div>';
   }

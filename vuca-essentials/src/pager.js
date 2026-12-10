@@ -11,15 +11,17 @@ try{
   var PLAN = [
     { sel:'section.cover',  key:'cover',       label:'Cover',              mode:'whole' },
     { sel:'section.hero',   key:'home',        label:'Welcome',            mode:'whole' },
+    { sel:'#film',          key:'film',        label:'The 99-second film', mode:'whole' },
     { sel:'#start',         key:'belief',      label:'The belief',         mode:'whole', extras:['.topics'] },
     { sel:'#why',           key:'why',         label:'Why this matters',   mode:'whole' },
     { sel:'#how',           key:'how',         label:'How it works',       mode:'whole' },
-    { sel:'#name',          key:'name',        label:'01 Name it',         mode:'split' },
-    { sel:'#respond',       key:'respond',     label:'02 Respond',         mode:'split' },
-    { sel:'#apply',         key:'apply',       label:'03 The live shift',  mode:'split' },
-    { sel:'#quiz',          key:'quiz',        label:'04 Knowledge check', mode:'split' },
+    { sel:'#name',          key:'name',        label:'01 Ask',             mode:'split' },
+    { sel:'#respond',       key:'respond',     label:'02 Match',           mode:'split' },
+    { sel:'#tell',          key:'tell',        label:'03 Tell',            mode:'split' },
+    { sel:'#apply',         key:'apply',       label:'04 The live shift',  mode:'split' },
+    { sel:'#quiz',          key:'quiz',        label:'05 Knowledge check', mode:'split' },
     { sel:'#summary',       key:'summary',     label:'What you know',      mode:'whole' },
-    { sel:'#nextstep',      key:'nextstep',    label:'05 Action plan',     mode:'whole' },
+    { sel:'#nextstep',      key:'nextstep',    label:'06 Action plan',     mode:'whole' },
     { sel:'#resources',     key:'resources',   label:'Sources',            mode:'whole' },
     { sel:'section.cta',    key:'end',         label:'Wrap-up',            mode:'whole', extras:['footer'] }
   ];

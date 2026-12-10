@@ -1,7 +1,7 @@
 # Entegris brand for learning courses
 
 The style reference for every Entegris course built on the VU course-builder
-pattern and its look (serif headline with one italic word, condensed caps labels) (book-mode pager, alternating theme scopes, module vocabulary,
+pattern and its look (condensed headlines and caps labels matched to entegris.com) (book-mode pager, alternating theme scopes, module vocabulary,
 WCAG 2.2 AA gate). The **structure** comes from the VU pattern; the **look and
 voice** come from this file. Where the two disagree, this file wins for color,
 type, logo, and voice, and the VU pattern wins for layout, navigation,
@@ -95,13 +95,35 @@ What the site declares:
 Trade Gothic is a licensed Linotype face and cannot be redistributed in a
 course file.
 
-**Course type: the VU look (course decision, December 2026).** Entegris
-courses take the VU course-builder typography and set it in the Entegris
-palette. All four families are OFL and embedded as base64 woff2, with no
-font CDN:
+**Course type: matched to entegris.com (course decision, December 2026).**
+The site sets headings in Trade Gothic LT Std (a condensed grotesque), body
+in Open Sans and buttons in Open Sans Condensed. Trade Gothic is a licensed
+face and cannot be embedded in a course file, so courses use the closest
+open faces. Both are OFL and embedded as base64 woff2, with no font CDN:
 
 | Role | Course font | Setting |
 |---|---|---|
+| Headlines (h1, h2, module h3), big numerals, pull quotes | Roboto Condensed 400 (300 for very large lines) | line-height 1.05 to 1.1, tracking -.01em |
+| Emphasis inside a headline | Same face, weight 700 or color `--strong` | never italic |
+| Body, fields, sentence text | Open Sans 400 / 600 / 700 | 1.0625rem, line-height 1.65 |
+| Eyebrows, labels, chips, buttons, bar text | Roboto Condensed 700 | uppercase, tracking .09em to .14em |
+
+If Entegris supplies a Trade Gothic web licence, swap `--head` and `--label`
+to it and keep everything else.
+
+### Headline rule: no italics
+
+Headlines are plain and end in a period or a question mark. Do not
+italicize a word for emphasis anywhere in a course: it reads as generic AI
+styling. Where one word must stand out, use weight or the scope's `--strong`
+color (red `#B31A1B` on white and warm grounds, white on charcoal and teal).
+A short red rule or tick sits with the eyebrow, the signature detail of
+entegris.com headings. `<i>` is kept only for titles in the source list.
+
+The earlier Libre Caslon, Antonio and Inter setting is retired; do not mix
+the two.
+
+---|---|---|
 | Headlines (h1, h2, module h3), big numerals, pull quotes | Libre Caslon Display 400 | line-height 1.1, tracking -.01em |
 | The one emphasized word | Libre Caslon Text italic 400 | color `--strong` (red on light, white on dark) |
 | Body, fields, buttons' sentence text | Inter 400 / 500 / 600 | 1.0625rem, line-height 1.65 |
@@ -225,10 +247,9 @@ Tone for courses:
   --eg-warm-50:#F7F5F5; --eg-warm-75:#F5F1EB; --eg-warm-100:#ECE9E7;
   --eg-rule:#E8E8E8; --eg-stone:#BFB6AF; --eg-grey-600:#72706D;
   --r:2px; --ease:cubic-bezier(.4,0,.2,1);
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  --serif:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;
-  --serif-it:'Libre Caslon Text',Georgia,serif;
-  --cond:'Antonio','Arial Narrow',Impact,sans-serif;
+  --sans:'Open Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --head:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
+  --label:'Roboto Condensed','Arial Narrow',Arial,sans-serif;
 }
 .th-light{ background:#FFFFFF; --tx:#393630; --tx2:#4F4B45; --tx3:#72706D; --bd:#E8E8E8;
   --card:#FFFFFF; --card2:#F7F5F5; --eyebrow:#B31A1B; --link:#2A6A83; --strong:#B31A1B;

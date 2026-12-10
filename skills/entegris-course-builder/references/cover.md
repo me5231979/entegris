@@ -1,7 +1,7 @@
 # The cinematic cover (Motion Sites)
 
 Page 1 of every course is a full-bleed cover: a looping background video,
-an oversized Libre Caslon headline anchored low with its letters rising in,
+an oversized Roboto Condensed headline anchored low with its letters rising in,
 an elliptical reveal of the video, the Entegris rings drawing on, and a
 single red call to action. The layout comes from the Motion Sites
 "Cinematic Landing Page" (`cinematic-landing-page`). No QR code.
@@ -10,9 +10,9 @@ single red call to action. The layout comes from the Motion Sites
 
 1. `my_account`: confirm the plan includes premium background videos.
 2. `remix_site` with a brief: the course title, audience, the mood ("cinematic
-   dark hero, editorial serif headline with one italic word"), `theme: dark`,
+   dark hero, large condensed headline"), `theme: dark`,
    and `video_style` such as `abstract`, `nature`, `tech`. Ignore its font
-   suggestion: Entegris courses keep Libre Caslon, Antonio and Inter.
+   suggestion: Entegris courses keep Roboto Condensed and Open Sans.
 3. `get_prompt` for the layout id to read the structure and animation values.
 4. `list_backgrounds` (kind `background`) to browse alternatives. The
    thumbnails are watermarked previews; judge the subject, not the quality.
@@ -51,7 +51,7 @@ See the `section.cover` block at the top of `template/src/body.html`:
   ("Web course · about N minutes").
 - `.cover-body`: course name (`.cover-course`), the only `h1` on the page as
   `<span class="sr">Full sentence.</span><span class="ct" aria-hidden="true"
-  data-split>Words with one <em>italic</em> word.</span>`, then `.cover-foot`
+  data-split>A plain headline.</span>`, then `.cover-foot`
   with a four-item concept row and `.cover-cta` (a red `btn-cover` linking
   to `#p/home/1` and `button#coverPause`).
 - `app.js` splits `[data-split]` into word and letter spans with `--i`
@@ -64,8 +64,7 @@ See the `section.cover` block at the top of `template/src/body.html`:
 
 - Video keeps its color under a charcoal gradient and a red radial glow
   from the lower left. Tune `.cover-shade` alphas until contrast passes.
-- One italic word in the headline, white, with a red underline that skips
-  descenders.
+- No italic word in the headline: it is plain white Roboto Condensed.
 - Entrance (only without reduced motion): ellipse reveal 1.2s, ring draw
   1.6s, letters rise 0.8s at 30ms stagger, then the foot fades up.
 - Reduced motion: no video, poster image as background, no entrance.

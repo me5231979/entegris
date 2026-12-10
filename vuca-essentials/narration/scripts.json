@@ -5,7 +5,11 @@
  },
  {
   "id": "home-1",
-  "text": "Here's where we're headed. A machine goes down, a rush order lands, and two people call out. Everyone looks at you. This course gives you a way to handle that moment: diagnose first, then respond. On this page are the four things you'll be able to do by the end. Only the knowledge check is scored, nothing you type is reported, and you can mark sections done in the bar at the bottom as you go."
+  "text": "Here is where we are going. A machine stops, a rush order arrives, and two people are absent. Everyone looks at you. This course gives you three moves for that moment: ask, match, and tell. On this page are the five things you will be able to do by the end. Only the knowledge check is scored, nothing you type is reported, and you can mark sections done in the bar at the bottom as you go. Next is a ninety-nine second film that shows the whole course."
+ },
+ {
+  "id": "film-1",
+  "text": "This film shows the whole course in ninety-nine seconds. Select Play, under the picture. I will pause while it runs. Captions are on, and the full transcript is under the film. When it ends, turn to the next page."
  },
  {
   "id": "belief-1",
@@ -17,31 +21,39 @@
  },
  {
   "id": "how-1",
-  "text": "Here's how the next thirty minutes go. Two short sections give you the model: first you name the four conditions, then you learn the response that fits each one. Then you lead a second shift, live, where the readings keep drifting and your team disagrees. You finish with five quick questions and one action for this week. If you want more depth later, the full course is linked at the bottom."
+  "text": "Here is how the next thirty minutes go. Three short sections teach the three moves. In Ask, you learn the four conditions. In Match, you learn the response that fits each one. In Tell, you learn the five-part team update, and you write one. Then you lead a second shift, live, where the readings keep moving and your team disagrees. You finish with five short questions and one action for this week. If you want more depth later, the full course is linked on this page."
  },
  {
   "id": "name-1",
-  "text": "Section one: Name it. VUCA stands for volatility, uncertainty, complexity and ambiguity: four different kinds of hard. On screen are four cards. Flip each one to see the definition and what it looks like on our floor. Then read the note below them, on the two that get mixed up most: uncertainty and ambiguity. With uncertainty, information is missing. With ambiguity, it can be read more than one way."
+  "text": "Section one: Ask. When work gets difficult, ask one question first. What is making this situation difficult right now? The answer is one of four conditions: volatility, uncertainty, complexity, or ambiguity. Together they are called VUCA. On screen are four cards, each with a picture of line three. Flip each card to see the definition, and examples from the floor. Then read the note below the cards, about the two that are easy to confuse. With uncertainty, information is missing. With ambiguity, people can read the same information in different ways."
  },
  {
   "id": "name-2",
-  "text": "Now let's sort the shop floor. These are eight real manufacturing situations. For each one, choose the condition that's doing most of the damage. Real situations often carry two conditions at once, so go with the main one. Seven out of eight meets this objective, and you'll see why after each answer."
+  "text": "Now sort the shop floor. Here are six real manufacturing situations. For each one, ask the question, and choose the condition that is the main difficulty. Choose before you read the feedback. Trying to recall the answer is what makes it stay in memory. Five out of six meets this objective."
  },
  {
   "id": "respond-1",
-  "text": "Section two: Respond. Here's the whole model in one line. We stabilize volatility, explore uncertainty, simplify complexity, and test ambiguity. Each one starts with the same question: what is making this situation difficult right now? Read the four cards on this page. Each gives you the question to ask and the first moves to make."
+  "text": "Section two: Match. Here is the model in one line. We stabilize volatility, explore uncertainty, simplify complexity, and test ambiguity. On screen are four short clips. Each one shows line three before and after the response. Play all four, and read the three steps under each clip. Then read the block below them. Whatever you choose, protect safety and quality. And if a decision is not yours to make, escalate it."
  },
  {
   "id": "respond-2",
-  "text": "Let's hear what that sounds like. Here are two moments from a shift. First, the schedule changes for the third time today. Pick the opening line that steadies the team. Second, a revised procedure leaves people guessing. Pick the test that's small, safe, and agreed with the right person. Each choice tells you why it works, or why it doesn't."
+  "text": "Now put ask and match together. Four events will appear, one at a time. For each one, ask what is making it difficult, then choose the response that should lead. Fast change means stabilize. Missing information means explore. Many connected parts means simplify. And no clear answer means test. After the four events, there is one more question. Choose the test that is small, safe, and agreed with the right person."
  },
  {
-  "id": "respond-3",
-  "text": "Let's put all four together. For each situation on screen, ask yourself one question: what's making this difficult right now? Then pick the response that should lead. Speed of change means stabilize. Missing information means explore. Too many connected parts means simplify. And no clear answer means test."
+  "id": "tell-1",
+  "text": "Section three: Tell. Your team does not expect you to know everything. They expect you to communicate clearly. So tell them five things, in this order. One: what we know. Two: what we do not know yet. Three: the priority right now. Four: what happens next. And five: when the next update is. Give a time, not the word soon. You can say all five in less than a minute, in a short huddle."
+ },
+ {
+  "id": "tell-2",
+  "text": "Now choose your words. Here are two moments from a shift. First, the schedule changes for the third time today. Choose the opening message that makes the team steady. Second, readings on a machine are moving toward the limit, and nobody knows why. Choose the message that avoids panic, and also takes the risk seriously. Each choice tells you why it works, or why it does not."
+ },
+ {
+  "id": "tell-3",
+  "text": "Now write your own update. Read the situation at the top. Order one fourteen has moved to the front, and it must ship tonight. Then write the five parts, one in each box. The check beside the boxes shows which parts are in place, and puts your words together so you can read them aloud. If you want to compare, select Show an example message. What you type stays in this tab and is never sent."
  },
  {
   "id": "apply-1",
-  "text": "Section three: the live shift. It's second shift, and readings on a critical machine are drifting toward the limit. Maintenance is tied up, an important order is due in the morning, and the team disagrees about what to do. Read the case first. Then select Start the simulation. It opens right here, runs for about ten minutes, and gives you a scored debrief when you're done."
+  "text": "Section four: the live shift. It is second shift, and readings on a critical machine are moving toward the limit. Maintenance is busy with another problem, an important order is due in the morning, and the team disagrees about what to do. Read the case first. Then select Start the simulation. It opens right here, runs for about ten minutes, and gives you a scored debrief at the end. Use all three moves: ask, match, and tell."
  },
  {
   "id": "apply-2",
@@ -49,7 +61,7 @@
  },
  {
   "id": "quiz-1",
-  "text": "Section four: the knowledge check. Five questions, no tricks. Answer all five, then select Check my answers. Four or more correct means you've met the course objectives. If you miss one, the feedback points you back to the page that covers it, and you can retry as many times as you like. Nothing here is stored or reported."
+  "text": "Section five: the knowledge check. Five questions, no tricks. Answer all five, then select Check my answers. Four or more correct means you have met the course objectives. If you miss one, the feedback tells you which section covers it, and you can try again as many times as you like. Nothing here is stored or reported."
  },
  {
   "id": "quiz-2",
@@ -57,11 +69,11 @@
  },
  {
   "id": "summary-1",
-  "text": "Here's what you now know, on one page. When it's volatile, stabilize. When it's uncertain, explore. When it's complex, simplify. When it's ambiguous, test. And hold onto the line at the bottom: your team doesn't expect you to know everything. They expect you to communicate clearly, protect what matters, and help them take the next step."
+  "text": "Here is what you now know, on one page. Ask: what is making this situation difficult right now? Match: stabilize volatility, explore uncertainty, simplify complexity, and test ambiguity. Tell: what we know, what we do not know yet, the priority, what happens next, and when the next update is. Lower on this page, you can watch the film again. You have now practiced every move in it."
  },
  {
   "id": "nextstep-1",
-  "text": "Section five: your action plan. This is the part that turns learning into practice. Pick a real situation you're facing right now. Name it, name the strongest condition and the response that fits, then commit to one action for the next seven days. Make it specific: what, with whom, and by which day. Select Save my plan, and print it or save it as a PDF before you close the tab."
+  "text": "Section six: your action plan. This is where learning becomes practice. Choose a real situation you face now. Write what makes it difficult, the response that fits, and one action for the next seven days. Write the action like this: when this moment comes, I will do this, by this day. Select Save my plan, then print it or save it as a PDF. Then use the two calendar buttons. One adds a check-in seven days from today. The other adds three two-minute refreshers, on days two, fourteen and thirty. Each button downloads a calendar file. Nothing is sent."
  },
  {
   "id": "resources-1",
