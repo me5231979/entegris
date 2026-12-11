@@ -945,7 +945,8 @@ html.sim-open{ overflow:hidden; }
 .coach-tx summary{ cursor:pointer; font-size:.92rem; color:var(--tx); text-decoration:underline; text-underline-offset:3px; }
 .coach-tx p{ margin-top:8px; max-width:60ch; font-size:.93rem; line-height:1.6; color:var(--tx2); }
 .coach-b .hinttxt{ margin-top:10px; font-size:.82rem; color:var(--tx3); }
-.hero .coach{ margin-bottom:clamp(14px,2.4vh,22px); }
+.coach-v{ grid-template-columns:1fr; max-width:none; margin-top:0; }   /* stacked: for a column beside the text */
+.hero .bridge{ margin-top:18px; }
 @media (max-width:760px){ .coach{ grid-template-columns:1fr; } }
 
 /* ═══════════ PRINTED SUMMARY SHEET (.ps) ═══════════

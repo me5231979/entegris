@@ -958,7 +958,8 @@ html.sim-open{ overflow:hidden; }
 .coach-tx summary{ cursor:pointer; font-size:.92rem; color:var(--tx); text-decoration:underline; text-underline-offset:3px; }
 .coach-tx p{ margin-top:8px; max-width:60ch; font-size:.93rem; line-height:1.6; color:var(--tx2); }
 .coach-b .hinttxt{ margin-top:10px; font-size:.82rem; color:var(--tx3); }
-.hero .coach{ margin-bottom:clamp(14px,2.4vh,22px); }
+.coach-v{ grid-template-columns:1fr; max-width:none; margin-top:0; }   /* stacked: for a column beside the text */
+.hero .bridge{ margin-top:18px; }
 @media (max-width:760px){ .coach{ grid-template-columns:1fr; } }
 
 /* ═══════════ PRINTED SUMMARY SHEET (.ps) ═══════════
@@ -1161,17 +1162,9 @@ html.sim-open{ overflow:hidden; }
     </ul>
     <p class="meta-line"><b>About 30 minutes</b> &middot; self-paced &middot; nothing reported</p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#film">Watch the 99-second video <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="#quiz">Skip to the knowledge check</a>
+    <div class="bridge"><span class="b-label">Next</span><p>The whole course in one 99-second video, on the next page.</p></div>
     </div>
-    </div>
-    <a class="hero-film" href="#film">
-      <img src="assets/video/overview-poster.jpg" alt="" width="1280" height="720" />
-      <span class="hf-cap"><span class="hf-play" aria-hidden="true"></span><span><b>Watch first</b>The whole course in one 99-second video</span></span>
-    </a>
-   </div>
-    <aside class="coach" data-coach="welcome" aria-label="From the floor: Arif introduces himself">
+    <aside class="coach coach-v" data-coach="welcome" aria-label="From the floor: Arif introduces himself">
       <figure class="film film-sm">
         <video src="assets/video/coach-welcome.mp4" poster="assets/video/coach-welcome.jpg" preload="none" playsinline aria-label="Arif, a team leader, speaks to the camera beside the window onto line 3. 26 seconds, with captions and a transcript.">
           <track kind="captions" srclang="en" label="English" src="assets/video/coach-welcome.vtt" />
@@ -1187,6 +1180,7 @@ html.sim-open{ overflow:hidden; }
         <p class="hinttxt">Arif is a fictional team leader. His video and voice are AI-generated.</p>
       </div>
     </aside>
+   </div>
     <ol class="hw-mini" aria-label="How to move through this course">
       <li>Turn pages with the arrows, arrow keys, or a swipe</li>
       <li>Only the knowledge check is scored</li>
