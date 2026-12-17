@@ -188,6 +188,51 @@ def code_words(app_js, lang, done_word):
         app_js = app_js.replace(a, b)
     return app_js
 
+# Videos whose length the page states. A dubbed video runs as long as its voice, so each
+# language page states its own length (i18n/video/lengths.json, written by: python3 i18n.py lengths).
+TIMED_VIDEOS = ('overview', 'coach-welcome', 'coach-ask', 'coach-match', 'coach-tell', 'coach-close')
+TIMED_CLIPS = {'stabilize': 'Boxes arrive', 'explore': 'Fog hides', 'simplify': 'Everyone pulls', 'test': 'Two arrows'}
+
+
+def video_lengths(tr, lang, body_src):
+    """Copies of tr['page'] and tr['js'] with each stated video length changed to this language's video."""
+    import i18n
+    path = os.path.join(HERE, 'i18n', 'video', 'lengths.json')
+    if not os.path.isfile(path):
+        return tr['page'], tr['js'], {}
+    with open(path, encoding='utf-8') as f:
+        secs = json.load(f)
+    en, mine = secs.get('en', {}), secs.get(lang, {})
+    have = os.path.join(HERE, 'assets', 'video', lang)
+    for name in list(TIMED_VIDEOS) + list(TIMED_CLIPS):
+        if os.path.isfile(os.path.join(have, name + '.mp4')) and name not in mine:
+            sys.exit('i18n/video/lengths.json has no length for %s/%s.mp4. Run: python3 i18n.py lengths' % (lang, name))
+    page, js = dict(tr['page']), dict(tr['js'])
+    english = {}
+    i18n.walk_html(body_src, found=english)
+
+    def swap(text, was, now, where):
+        hits = re.findall(r'(?<!\d)%d(?!\d)' % was, text)
+        if len(hits) != 1:
+            sys.exit('video length: expected one "%d" in the %s translation of %s, found %d' % (was, lang, where, len(hits)))
+        return re.sub(r'(?<!\d)%d(?!\d)' % was, str(now), text)
+
+    by_number = {round(en[n]): n for n in TIMED_VIDEOS if n in en and n in mine}
+    for uid, text in english.items():
+        for was, name in by_number.items():
+            if re.search(r'(?<!\d)%d(?:-second| seconds)' % was, text) and round(mine[name]) != was:
+                page[uid] = swap(page[uid], was, round(mine[name]), repr(text[:50]))
+        for name, words in TIMED_CLIPS.items():
+            if text.startswith('Clip with voice') and words in text and name in mine and round(mine[name]) != round(en[name]):
+                page[uid] = swap(page[uid], round(en[name]), round(mine[name]), repr(text[:50]))
+    for text in list(js):
+        for was, name in by_number.items():
+            if re.search(r'(?<!\d)%d(?:-second| seconds)' % was, text) and round(mine[name]) != was:
+                js[text] = swap(js[text], was, round(mine[name]), repr(text[:50]))
+    notes = {n: (round(en[n]), round(mine[n])) for n in TIMED_CLIPS if n in en and n in mine and round(en[n]) != round(mine[n])}
+    return page, js, notes
+
+
 LANG_ORDER = ['zh-CN', 'zh-TW', 'ja', 'ko', 'ms', 'de', 'fr', 'he']   # order in the language picker, after English
 
 def copy_tree(src, dst):
@@ -208,10 +253,18 @@ def render(tr, langs):
     T = (lambda x: tr['settings'][i18n.uid(x)]) if tr else (lambda x: x)
     body = read(SRC, 'body.html')
     if tr:
+        tr = dict(tr)
+        tr['page'], tr['js'], clip_notes = video_lengths(tr, lang, body)
         try:
             body = i18n.walk_html(body, tr=tr['page'])
         except KeyError as e:
             sys.exit('i18n/%s.json has no translation for %s. Run: python3 i18n.py check %s' % (lang, e, lang))
+        for name, (was, now) in clip_notes.items():      # the short note under each response clip is one shared string
+            at = body.index('assets/video/%s.mp4' % name)
+            m = re.compile(r'(<span class="film-note">)([^<]*)(</span>)').search(body, at)
+            if not m or len(re.findall(r'(?<!\d)%d(?!\d)' % was, m.group(2))) != 1:
+                sys.exit('video length: no "%d" in the note under the %s clip (%s)' % (was, name, lang))
+            body = body[:m.start(2)] + re.sub(r'(?<!\d)%d(?!\d)' % was, str(now), m.group(2)) + body[m.end(2):]
     if tr:      # figures the page prints outside any sentence follow the language's number style
         for en, per in NUMBERS.items():
             if en not in body:

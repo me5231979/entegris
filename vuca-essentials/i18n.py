@@ -221,6 +221,23 @@ if __name__ == '__main__':
     import build
     src = source(build.settings_strings())
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'extract'
+    if cmd == 'lengths':     # seconds of every video, per language, for the lengths the page states (needs ffprobe)
+        import subprocess
+        vdir, out = os.path.join(HERE, 'assets', 'video'), {}
+        for lang in ['en'] + languages():
+            d = vdir if lang == 'en' else os.path.join(vdir, lang)
+            if not os.path.isdir(d):
+                continue
+            out[lang] = {}
+            for fn in sorted(os.listdir(d)):
+                if fn.endswith('.mp4'):
+                    sec = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                          os.path.join(d, fn)], capture_output=True, text=True).stdout.strip()
+                    out[lang][fn[:-4]] = round(float(sec), 1)
+        with open(os.path.join(DIR, 'video', 'lengths.json'), 'w', encoding='utf-8') as f:
+            json.dump(out, f, indent=1, sort_keys=True)
+        print('wrote i18n/video/lengths.json for', ', '.join(out))
+        sys.exit(0)
     if cmd == 'extract':
         os.makedirs(DIR, exist_ok=True)
         with open(os.path.join(DIR, 'source.json'), 'w', encoding='utf-8') as f:

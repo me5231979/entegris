@@ -108,6 +108,10 @@ falls back to the English file when they do not.
 - A dub is the same picture re-timed, cue by cue, to a voice recorded in that
   language, with the on-screen words replaced. The coach's lips still move in
   English: it is a voice-over, as in dubbed television.
+- A dubbed video runs as long as its voice, so its length differs by language.
+  The build changes every length the page states ("99 seconds", "28 seconds")
+  to that language's video, from `i18n/video/lengths.json`. After adding or
+  replacing a video, run `python3 i18n.py lengths` (needs ffprobe), then build.
 - The voice recordings, their word timings, the coach clips without labels,
   the overview composition and the scripts that assemble and check the videos
   are in `i18n/video-src/` (see its README). Nothing there is published with
