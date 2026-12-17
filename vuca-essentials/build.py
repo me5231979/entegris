@@ -99,6 +99,52 @@ def cjk_css(lang):
     return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
             "html *{ letter-spacing:0 !important; }\nbody{ line-break:strict; }\n" % (f, f, f))
 
+RTL_FONTS = {'he': "'Segoe UI','Arial Hebrew','Noto Sans Hebrew',Arial"}
+RTLCSS_DIRS = [os.path.join(HERE, 'node_modules'), os.environ.get('NODE_PATH', '')]
+
+def rtl_css(css):
+    """The stylesheet mirrored for a right-to-left language (Hebrew). Made once with the rtlcss
+    package (npm i rtlcss) and kept in i18n/style.rtl.css, so a normal build needs no Node."""
+    import hashlib, subprocess
+    stamp = '/* mirrored from src/style.css %s by rtlcss. Do not edit. */\n' % hashlib.sha1(css.encode('utf-8')).hexdigest()
+    path = os.path.join(HERE, 'i18n', 'style.rtl.css')
+    if os.path.isfile(path):
+        old = open(path, encoding='utf-8').read()
+        if old.startswith(stamp):
+            return old[len(stamp):]
+    env = dict(os.environ, NODE_PATH=os.pathsep.join(x for x in RTLCSS_DIRS if x))
+    js = "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(require('rtlcss').process(s)))"
+    try:
+        out = subprocess.run(['node', '-e', js], input=css.encode('utf-8'), capture_output=True, env=env, check=True).stdout.decode('utf-8')
+    except Exception as e:
+        sys.exit('src/style.css changed and i18n/style.rtl.css is out of date. Install rtlcss (npm i rtlcss) and build again. ' + str(e)[:200])
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(stamp + out)
+    return out
+
+def rtl_extra(lang):
+    f = RTL_FONTS.get(lang, "'Segoe UI',Arial")
+    return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
+            "html *{ letter-spacing:0 !important; }\n"
+            "svg.ic-dir, #pgPrev svg, #pgNext svg{ transform:scaleX(-1); }\n"
+            "video, .film, .hf, .coach-clip video{ direction:ltr; }\n" % (f, f, f))
+
+def rtl_js(pager_js, app_js):
+    """Right-to-left reading: the next page is to the left, so the arrow keys and the swipe swap."""
+    swaps = [(pager_js, "go(cur + (e.key === 'ArrowRight' ? 1 : -1));", "go(cur + (e.key === 'ArrowLeft' ? 1 : -1));"),
+             (pager_js, "go(cur + (dx < 0 ? 1 : -1));", "go(cur + (dx > 0 ? 1 : -1));")]
+    for src, a, b in swaps:
+        if a not in src:
+            sys.exit('rtl: pager.js no longer has ' + a)
+        pager_js = pager_js.replace(a, b)
+    a = "if(e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if(e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;"
+    if a not in app_js:
+        sys.exit('rtl: app.js no longer has the tab arrow keys')
+    app_js = app_js.replace(a, a.replace('ArrowRight', 'ArrowX').replace('ArrowLeft', 'ArrowRight').replace('ArrowX', 'ArrowLeft'))
+    return pager_js, app_js
+
+LANG_ORDER = ['zh-CN', 'zh-TW', 'ja', 'ko', 'ms', 'de', 'fr', 'he']   # order in the language picker, after English
+
 def copy_tree(src, dst):
     """Copy a media folder and its language folders to docs/."""
     if not os.path.isdir(src):
@@ -113,6 +159,7 @@ def render(tr, langs):
     """Write one page: index.html for English (tr is None) or <lang>.html from a language file (see i18n.py)."""
     import i18n
     lang = tr['_lang'] if tr else 'en'
+    rtl = bool(tr) and tr.get('_dir') == 'rtl'
     T = (lambda x: tr['settings'][i18n.uid(x)]) if tr else (lambda x: x)
     body = read(SRC, 'body.html')
     if tr:
@@ -123,6 +170,8 @@ def render(tr, langs):
     src_word = T('Source')
     body = re.sub(r'\{\{c:(\d+)\}\}', lambda m: '<sup class="cite"><a href="#src-%s" aria-label="%s %s">%s</a></sup>' % (m.group(1), src_word, m.group(1), m.group(1)), body)
     for k, v in ICONS.items():
+        if rtl and k == 'arrow':      # arrows point the way the reading goes
+            v = v.replace('class="ic"', 'class="ic ic-dir"', 1)
         body = body.replace('{{%s}}' % k, v)
     left = re.findall(r'\{\{[^}]*\}\}|__[A-Z_]+__', body.replace('__LOGO_WHITE__', '').replace('__LOGO__', ''))
     if left:
@@ -147,6 +196,8 @@ def render(tr, langs):
         body = re.sub(r'<track([^>]*?)srclang="en" label="English"([^>]*?src="assets/video/%s/[^>]*)>' % re.escape(lang),
                       lambda m: '<track%ssrclang="%s" label="%s"%s>' % (m.group(1), lang, tr['_name'], m.group(2)), body)
     css = read(SRC, 'style.css')
+    if rtl:
+        css = rtl_css(css)
     for key, fn in FONTS.items():
         css = css.replace(f'__FONT_{key}__', b64(HERE, 'assets', 'fonts', fn))
     if re.search(r'__FONT_[A-Z_]+__', css):
@@ -158,6 +209,8 @@ def render(tr, langs):
     if langs:
         css += '\n' + PICK_CSS
     css += cjk_css(lang)
+    if rtl:
+        css += rtl_extra(lang)
     tracked = ','.join("['%s','%s','%s']" % (t[0], t[1], T(t[2])) for t in TRACKED)
     config = "window.COURSE_TRACKED=[%s];window.COURSE_STORE_PREFIX='%s';window.COURSE_LANG='%s';" % (tracked, STORE_PREFIX, lang)
     # facilitator narration (optional): page id -> transcript; audio in assets/audio/narr/<id>.mp3,
@@ -203,11 +256,14 @@ def render(tr, langs):
         if narr:
             js_tr['assets/audio/narr/'] = 'assets/audio/narr/%s/' % lang
         pager_js, app_js = i18n.js_translate(pager_js, js_tr), i18n.js_translate(app_js, js_tr)
+    if rtl:
+        pager_js, app_js = rtl_js(pager_js, app_js)
     pick_js = ("<script>(function(){var s=document.getElementById('langPick');if(!s)return;var here=s.value;"
                "s.addEventListener('change',function(){location.href=s.value+location.hash;});"
                "window.addEventListener('pageshow',function(){s.value=here;});})();</script>\n") if langs else ''
+    dir_attr = ' dir="rtl"' if rtl else ''
     html = f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{dir_attr}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -245,7 +301,12 @@ def render(tr, langs):
 
 def build():
     import i18n
-    langs = [i18n.load(l) for l in i18n.languages()]
+    names = i18n.languages()
+    only = os.environ.get('COURSE_LANGS')        # e.g. COURSE_LANGS=zh-CN,he to build a subset while others are in work
+    if only is not None:
+        names = [n for n in names if n in only.split(',')]
+    names.sort(key=lambda n: (LANG_ORDER.index(n) if n in LANG_ORDER else len(LANG_ORDER), n))
+    langs = [i18n.load(l) for l in names]
     render(None, langs)
     for tr in langs:
         render(tr, langs)
