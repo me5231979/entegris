@@ -147,6 +147,9 @@ def rtl_js(pager_js, app_js):
 
 # Words and punctuation that script code builds outside the string literals a language file can key:
 # (", done", ", not done", question label before the number, between number and section, after the section, list joiner, full stop after a bold answer)
+# Bare figures in body.html (no words, so not in the language files): thousands separators per language.
+NUMBERS = {'<b>~9,000</b>': {'fr': '<b>~9\u202f000</b>', 'de': '<b>~9.000</b>'}}
+
 CODE_WORDS = {
     'zh-CN': ('，已完成', '，未完成', '第 ', ' 题（', '）', '；', '。'),
     'zh-TW': ('，已完成', '，未完成', '第 ', ' 題（', '）', '；', '。'),
@@ -157,6 +160,9 @@ CODE_WORDS = {
     'fr':    (', terminé', ', non terminé', 'Question ', ' (', ')', ' ; ', '. '),
     'he':    (', הושלם', ', לא הושלם', 'שאלה ', ' (', ')', '; ', '. '),
 }
+
+# The stepped drill's button, "Next event" (the course has one stepped drill, data-step="Event").
+NEXT_STEP = {'fr': 'Événement suivant', 'ms': 'Kejadian seterusnya'}
 
 def code_words(app_js, lang, done_word):
     """Swap those few words, and make dates follow the page language instead of the browser's."""
@@ -174,6 +180,8 @@ def code_words(app_js, lang, done_word):
                   # the full stop the update builder adds after what the learner typed
                   ("(/[.!?]$/.test(v) ? '' : '.')", "(/[.!?。！？]$/.test(v) ? '' : %s)" % json.dumps(w[6].strip(), ensure_ascii=False)),
                   ("' (objectives met).' : '.')", "' (objectives met).' : %s)" % json.dumps(w[6].strip(), ensure_ascii=False))]
+    if lang in NEXT_STEP:   # languages where "next" follows the noun: the whole button label, not two pieces
+        swaps.append(("nxt.textContent = 'Next ' + word.toLowerCase();", "nxt.textContent = %s;" % json.dumps(NEXT_STEP[lang], ensure_ascii=False)))
     for a, b in swaps:
         if a not in app_js:
             sys.exit('code_words: app.js no longer has ' + a)
@@ -204,6 +212,11 @@ def render(tr, langs):
             body = i18n.walk_html(body, tr=tr['page'])
         except KeyError as e:
             sys.exit('i18n/%s.json has no translation for %s. Run: python3 i18n.py check %s' % (lang, e, lang))
+    if tr:      # figures the page prints outside any sentence follow the language's number style
+        for en, per in NUMBERS.items():
+            if en not in body:
+                sys.exit('NUMBERS: %r is no longer in body.html' % en)
+            body = body.replace(en, per.get(lang, en))
     src_word = T('Source')
     body = re.sub(r'\{\{c:(\d+)\}\}', lambda m: '<sup class="cite"><a href="#src-%s" aria-label="%s %s">%s</a></sup>' % (m.group(1), src_word, m.group(1), m.group(1)), body)
     for k, v in ICONS.items():

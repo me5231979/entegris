@@ -22,6 +22,23 @@ the three points a learner should still know in a month:
   (book mode), `src/app.js` (shared engine, identical to the full course and
   the skill template).
 
+## Languages
+
+One course, one page per language, and a picker in the top bar that keeps the
+learner on the same page when they switch. English is `index.html`; the others
+are `zh-CN.html`, `zh-TW.html`, `ja.html`, `ko.html`, `ms.html`, `de.html`,
+`fr.html` and `he.html` (Hebrew reads right to left). Everything is built once
+into plain files: there is no translation service at run time, so the course
+can be packaged for an LMS later as it stands.
+
+- Each language has its own page text, buttons, messages, calendar entries,
+  printed summary, captions and ten dubbed videos with translated on-screen
+  words.
+- Still English in every language: the page narration (the Listen button is
+  hidden until a language is recorded), the live simulation (the page says
+  so) and the optional "Ask the course" helper.
+- How a language is made, reviewed and tested: `i18n/README.md`.
+
 ## Timing (about 30 minutes, 21 pages)
 
 | Part | Time | What the learner does |

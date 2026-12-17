@@ -50,11 +50,14 @@ runs after the build: a language is plain files.
    the source list, "the Science of Innovation".
 5. People in the course are fictional. Names may be written in the local
    script. Keep Dana, Luis and Keisha as they are: the simulation shows them.
-6. While a language has no voice of its own, say so where the page promises
-   sound: the video length notes ("28 seconds") get "English audio", the four
-   clip notes ("12 seconds, with voice") become "English voice, <language>
-   captions", and the simulation paragraph ends with one sentence saying the
-   simulation is in English for now.
+6. Do not say "English audio" anywhere: every video is dubbed. The only note
+   that stays is one sentence at the end of the simulation paragraph saying
+   the simulation is in English for now.
+7. Write it the way a trainer in that country would write it, not the way the
+   English is built. Each language is reviewed twice by a native editor: an
+   edit for naturalness, then a blind back-translation into English compared
+   with the source, a fresh read and a term sweep. A language is published
+   only when the second review ends "ready".
 
 ## Pieces of sentences in `js`
 
@@ -75,7 +78,7 @@ a piece so that it reads well in all of these:
 | `Answer all five first: 2 left.` | `"Answer all "`, `"five"`, `" first: "`, number, `" left."` |
 | `Close. Four correct meets the objectives.` | `"Close. "`, `"Four"`, `" correct meets the objectives."` |
 | `Answer all five questions and select Check my answers. ...` | `"<p>Answer all "`, `"five"`, `" questions and select Check my answers. Your score appears here.</p>"` |
-| `To review: Q2 (01 Ask); Q4 (02 Match). Feedback is under ...` | `"<p>To review: "`, list, `". Feedback is under each question; ...</p>"` |
+| `To review: Q2 (01 Ask); Q4 (02 Match). Feedback is under ...` | `"<p>To review: "`, list (built per language by `CODE_WORDS` in `build.py`), `". Feedback is under each question; ...</p>"` |
 | copied feedback | course name, `" feedback\nUsefulness: "`, `4`, `" of 5"` or `"not rated"`, `"\nComment: "`, text or `"(none)"`, `"\nKnowledge check: "`, `4/5` |
 | `Printed 12/17/2026. Nothing on this page ...` | `"Printed "`, date, `". Nothing on this page was stored or sent; ..."` |
 | printed result `4 of 5 correct (objectives met).` | `" of "`, `" correct"`, `" (objectives met)."` |
@@ -89,11 +92,30 @@ a piece so that it reads well in all of these:
 In the keys, `\n` is written as backslash and n, as in the script. In a
 translation, write a real line break (`\n` in JSON).
 
-## Captions
+## Videos
 
-Translated captions go in `assets/video/<lang>/<name>.vtt`, with the same cue
-times as the English file. The build uses them when they exist. A dubbed
-video goes in the same folder under the same file name as the English one.
+Each language has its own ten videos in `assets/video/<lang>/`, under the same
+file names as the English ones: the dubbed `.mp4`, its poster `.jpg` and its
+captions `.vtt`. The build points a language page at them when they exist and
+falls back to the English file when they do not.
+
+- The captions are the voice script, one cue per line spoken. Captions and the
+  transcript on the page must match word for word.
+- `i18n/video/source.json` lists the words shown inside the videos (labels,
+  step names, the overview's titles). `i18n/video/<lang>.json` holds their
+  translations as `{"English": "translation"}`, using the same terms as the
+  page. These files are for the video tooling, not the page build.
+- A dub is the same picture re-timed, cue by cue, to a voice recorded in that
+  language, with the on-screen words replaced. The coach's lips still move in
+  English: it is a voice-over, as in dubbed television.
+
+## Words the build adds
+
+A few words come from `build.py`, not from the language file: the done
+button, the question labels in the knowledge-check review, list and sentence
+punctuation (`CODE_WORDS`), bare figures such as `~9,000` (`NUMBERS`), the
+date format (the page language) and, for right-to-left languages, the
+mirrored stylesheet and arrows. A new language needs a row in `CODE_WORDS`.
 
 ## Narration
 
