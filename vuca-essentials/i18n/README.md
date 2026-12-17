@@ -108,6 +108,10 @@ falls back to the English file when they do not.
 - A dub is the same picture re-timed, cue by cue, to a voice recorded in that
   language, with the on-screen words replaced. The coach's lips still move in
   English: it is a voice-over, as in dubbed television.
+- The voice recordings, their word timings, the coach clips without labels,
+  the overview composition and the scripts that assemble and check the videos
+  are in `i18n/video-src/` (see its README). Nothing there is published with
+  the course.
 
 ## Words the build adds
 
