@@ -63,13 +63,65 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='12' cy='16' r='8' fill='none' stroke='%23B31A1B' stroke-width='3'/%3E"
            "%3Ccircle cx='20' cy='16' r='8' fill='none' stroke='%23393630' stroke-width='3'/%3E%3C/svg%3E")
 
-def cite(m):
-    n = m.group(1)
-    return f'<sup class="cite"><a href="#src-{n}" aria-label="Source {n}">{n}</a></sup>'
+def settings_strings():
+    """English strings that live in this file and in calendar/cues.json, by id (see i18n.py)."""
+    import i18n
+    out = [TITLE, DESC, 'Source', 'Language'] + [t[2] for t in TRACKED]
+    cues = os.path.join(HERE, 'calendar', 'cues.json')
+    if os.path.isfile(cues):
+        for days, title, text in json.load(open(cues, encoding='utf-8')):
+            out += [title, text]
+    return {i18n.uid(x): x for x in out}
 
-def build():
+GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+         'stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>')
+# the language picker: a native select laid over a small button, so it works with a keyboard, a screen reader and a phone
+PICK_CSS = (
+    '.lang-pick{ position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 12px; border:1px solid #A9A6A2; '
+    'background:#fff; color:#393630; font-size:.85rem; font-weight:600; white-space:nowrap; }\n'
+    '.lang-pick:hover{ border-color:#393630; }\n'
+    '.lang-pick select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }\n'
+    '.lang-pick:focus-within{ outline:2px solid var(--focus,#2A6A83); outline-offset:3px; }\n'
+    '@media (max-width:420px){ .lang-pick{ padding:8px 9px; } .lang-pick svg{ display:none; } }\n'
+    '@media print{ .lang-pick{ display:none; } }\n')
+# Chinese, Japanese and Korean pages: the brand fonts have no such glyphs, so name the system fonts and drop the Latin letter-spacing
+CJK_FONTS = {
+    'zh-CN': "'PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC','Hiragino Sans GB'",
+    'zh-TW': "'PingFang TC','Microsoft JhengHei','Noto Sans TC','Noto Sans CJK TC'",
+    'ja': "'Hiragino Sans','Yu Gothic','Meiryo','Noto Sans JP','Noto Sans CJK JP'",
+    'ko': "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR'",
+}
+
+def cjk_css(lang):
+    f = CJK_FONTS.get(lang)
+    if not f:
+        return ''
+    return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
+            "html *{ letter-spacing:0 !important; }\nbody{ line-break:strict; }\n" % (f, f, f))
+
+def copy_tree(src, dst):
+    """Copy a media folder and its language folders to docs/."""
+    if not os.path.isdir(src):
+        return
+    for base, dirs, files in os.walk(src):
+        out = os.path.join(dst, os.path.relpath(base, src))
+        os.makedirs(out, exist_ok=True)
+        for fn in files:
+            shutil.copyfile(os.path.join(base, fn), os.path.join(out, fn))
+
+def render(tr, langs):
+    """Write one page: index.html for English (tr is None) or <lang>.html from a language file (see i18n.py)."""
+    import i18n
+    lang = tr['_lang'] if tr else 'en'
+    T = (lambda x: tr['settings'][i18n.uid(x)]) if tr else (lambda x: x)
     body = read(SRC, 'body.html')
-    body = re.sub(r'\{\{c:(\d+)\}\}', cite, body)
+    if tr:
+        try:
+            body = i18n.walk_html(body, tr=tr['page'])
+        except KeyError as e:
+            sys.exit('i18n/%s.json has no translation for %s. Run: python3 i18n.py check %s' % (lang, e, lang))
+    src_word = T('Source')
+    body = re.sub(r'\{\{c:(\d+)\}\}', lambda m: '<sup class="cite"><a href="#src-%s" aria-label="%s %s">%s</a></sup>' % (m.group(1), src_word, m.group(1), m.group(1)), body)
     for k, v in ICONS.items():
         body = body.replace('{{%s}}' % k, v)
     left = re.findall(r'\{\{[^}]*\}\}|__[A-Z_]+__', body.replace('__LOGO_WHITE__', '').replace('__LOGO__', ''))
@@ -77,25 +129,51 @@ def build():
         sys.exit(f'unresolved placeholders: {sorted(set(left))}')
     body = (body.replace('__LOGO_WHITE__', b64(HERE, 'assets', 'entegris-logo-white.png'))
                 .replace('__LOGO__', b64(HERE, 'assets', 'entegris-logo.png')))
+    if langs:   # language picker, in the top bar of every page
+        all_l = [('en', 'English', 'EN', 'index.html')] + [(x['_lang'], x['_name'], x.get('_short', x['_name']), x['_lang'] + '.html') for x in langs]
+        opts = ''.join('<option value="%s" lang="%s"%s>%s</option>' % (f, c, ' selected' if c == lang else '', n) for c, n, sh, f in all_l)
+        short = [sh for c, n, sh, f in all_l if c == lang][0]
+        pick = ('<div class="lang-pick">%s<span aria-hidden="true">%s</span><select id="langPick" aria-label="%s">%s</select></div>\n        '
+                % (GLOBE, short, T('Language'), opts))
+        anchor = '<button type="button" class="prog-btn"'
+        if anchor not in body:
+            sys.exit('language picker: no progress button in the top bar to sit beside')
+        body = body.replace(anchor, pick + anchor, 1)
+    if tr:      # media made for this language (captions, dubbed video) replaces the English file
+        def local(m):
+            fn = m.group(1)
+            return 'assets/video/%s/%s' % (lang, fn) if os.path.isfile(os.path.join(HERE, 'assets', 'video', lang, fn)) else m.group(0)
+        body = re.sub(r'assets/video/([A-Za-z0-9_.-]+\.(?:mp4|vtt|jpg|webp))', local, body)
+        body = re.sub(r'<track([^>]*?)srclang="en" label="English"([^>]*?src="assets/video/%s/[^>]*)>' % re.escape(lang),
+                      lambda m: '<track%ssrclang="%s" label="%s"%s>' % (m.group(1), lang, tr['_name'], m.group(2)), body)
     css = read(SRC, 'style.css')
     for key, fn in FONTS.items():
         css = css.replace(f'__FONT_{key}__', b64(HERE, 'assets', 'fonts', fn))
     if re.search(r'__FONT_[A-Z_]+__', css):
         sys.exit('unresolved font placeholder in style.css')
-    tracked = ','.join("['%s','%s','%s']" % tuple(t) for t in TRACKED)
-    config = "window.COURSE_TRACKED=[%s];window.COURSE_STORE_PREFIX='%s';" % (tracked, STORE_PREFIX)
-    # facilitator narration (optional): page id -> transcript; audio in assets/audio/narr/<id>.mp3
-    narr = {}
+    if langs:
+        css += '\n' + PICK_CSS
+    css += cjk_css(lang)
+    tracked = ','.join("['%s','%s','%s']" % (t[0], t[1], T(t[2])) for t in TRACKED)
+    config = "window.COURSE_TRACKED=[%s];window.COURSE_STORE_PREFIX='%s';window.COURSE_LANG='%s';" % (tracked, STORE_PREFIX, lang)
+    # facilitator narration (optional): page id -> transcript; audio in assets/audio/narr/<id>.mp3,
+    # or assets/audio/narr/<lang>/<id>.mp3 with the transcripts in the language file's "narration" part
+    narr, narr_dir = {}, os.path.join(HERE, 'assets', 'audio', 'narr')
     narr_json = os.path.join(HERE, 'narration', 'scripts.json')
     if os.path.isfile(narr_json):
         narr = {x['id']: x['text'] for x in json.load(open(narr_json, encoding='utf-8'))}
+        if tr:
+            have = tr.get('narration') or {}
+            done = all(k in have and os.path.isfile(os.path.join(narr_dir, lang, k + '.mp3')) for k in narr)
+            narr = {k: have[k] for k in narr} if done else {}     # no recording yet: the Listen button stays hidden
         for nid in narr:
-            if not os.path.isfile(os.path.join(HERE, 'assets', 'audio', 'narr', nid + '.mp3')):
+            if not os.path.isfile(os.path.join(narr_dir, lang if tr else '', nid + '.mp3')):
                 sys.exit('missing narration audio: ' + nid)
-        config += 'window.COURSE_NARR=%s;' % json.dumps(narr, ensure_ascii=False).replace('</', '<\\/')
+        if narr:
+            config += 'window.COURSE_NARR=%s;' % json.dumps(narr, ensure_ascii=False).replace('</', '<\\/')
     # course chat helper (optional): curated answers written from the course text (no AI service, nothing sent)
     qa_json = os.path.join(HERE, 'chat', 'qa.json')
-    if os.path.isfile(qa_json):
+    if os.path.isfile(qa_json) and not tr:
         qa = json.load(open(qa_json, encoding='utf-8'))
         qa_ids = {x['id'] for x in qa}
         for x in qa:
@@ -106,7 +184,8 @@ def build():
     # calendar refreshers (optional): [[days from today, title, text], ...] for the "Add refreshers" button
     cues_json = os.path.join(HERE, 'calendar', 'cues.json')
     if os.path.isfile(cues_json):
-        config += 'window.COURSE_CUES=%s;' % json.dumps(json.load(open(cues_json, encoding='utf-8')), ensure_ascii=False).replace('</', '<\\/')
+        cues = [[d, T(title), T(text)] for d, title, text in json.load(open(cues_json, encoding='utf-8'))]
+        config += 'window.COURSE_CUES=%s;' % json.dumps(cues, ensure_ascii=False).replace('</', '<\\/')
     # partner mark (optional): assets/partner-logo.png (for light pages) and partner-logo-white.png (for dark pages)
     wm_l, wm_d = os.path.join(HERE, 'assets', 'partner-logo.png'), os.path.join(HERE, 'assets', 'partner-logo-white.png')
     if os.path.isfile(wm_l) and os.path.isfile(wm_d):
@@ -114,13 +193,22 @@ def build():
     if 'href="sim/index.html"' in body and not os.path.isfile(os.path.join(HERE, 'sim', 'build.py')):
         print('note: the page links to sim/index.html but there is no sim/ folder. Build one '
               '(references/simulation.md) or remove the simulation block from src/body.html.')
-    html = f'''<!DOCTYPE html>
-<html lang="en">
+    pager_js, app_js = read(SRC, 'pager.js'), read(SRC, 'app.js')
+    if tr:
+        js_tr = dict(tr['js'])
+        if narr:
+            js_tr['assets/audio/narr/'] = 'assets/audio/narr/%s/' % lang
+        pager_js, app_js = i18n.js_translate(pager_js, js_tr), i18n.js_translate(app_js, js_tr)
+    pick_js = ("<script>(function(){var s=document.getElementById('langPick');if(!s)return;var here=s.value;"
+               "s.addEventListener('change',function(){location.href=s.value+location.hash;});"
+               "window.addEventListener('pageshow',function(){s.value=here;});})();</script>\n") if langs else ''
+    html = f"""<!DOCTYPE html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{TITLE}</title>
-<meta name="description" content="{DESC}" />
+<title>{T(TITLE)}</title>
+<meta name="description" content="{T(DESC)}" />
 <meta name="theme-color" content="#393630" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="{FAVICON}" />
@@ -134,38 +222,38 @@ def build():
 {body}
 <script>{config}</script>
 <script>
-{read(SRC, 'pager.js')}
+{pager_js}
 </script>
 <script>
-{read(SRC, 'app.js')}
+{app_js}
 </script>
-</body>
+{pick_js}</body>
 </html>
-'''
-    out = os.path.join(HERE, 'index.html')
+"""
+    name = (lang + '.html') if tr else 'index.html'
+    out = os.path.join(HERE, name)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
-    os.makedirs(os.path.join(DOCS, 'assets', 'video'), exist_ok=True)
-    shutil.copyfile(out, os.path.join(DOCS, 'index.html'))
-    vids = os.path.join(HERE, 'assets', 'video')
-    for fn in (os.listdir(vids) if os.path.isdir(vids) else []):
-        shutil.copyfile(os.path.join(vids, fn), os.path.join(DOCS, 'assets', 'video', fn))
-    imgs = os.path.join(HERE, 'assets', 'img')   # pictures the page links to (optional)
-    if os.path.isdir(imgs):
-        os.makedirs(os.path.join(DOCS, 'assets', 'img'), exist_ok=True)
-        for fn in os.listdir(imgs):
-            shutil.copyfile(os.path.join(imgs, fn), os.path.join(DOCS, 'assets', 'img', fn))
-    narr_src = os.path.join(HERE, 'assets', 'audio', 'narr')
-    if narr and os.path.isdir(narr_src):
-        os.makedirs(os.path.join(DOCS, 'assets', 'audio', 'narr'), exist_ok=True)
-        for fn in os.listdir(narr_src):
-            shutil.copyfile(os.path.join(narr_src, fn), os.path.join(DOCS, 'assets', 'audio', 'narr', fn))
-    print(f'web  {SLUG}/index.html  {len(html)/1024:.0f} KB  (copied to docs/{SLUG}/)'
-          f'  narration: {"on" if narr else "off"}  chat: {"on" if os.path.isfile(qa_json) else "off"}')
+    os.makedirs(DOCS, exist_ok=True)
+    shutil.copyfile(out, os.path.join(DOCS, name))
+    print(f'web  {SLUG}/{name}  {len(html)/1024:.0f} KB  (copied to docs/{SLUG}/)'
+          f'  narration: {"on" if narr else "off"}  chat: {"on" if os.path.isfile(qa_json) and not tr else "off"}')
+
+def build():
+    import i18n
+    langs = [i18n.load(l) for l in i18n.languages()]
+    render(None, langs)
+    for tr in langs:
+        render(tr, langs)
+    for kind in ('video', 'img'):          # media the pages link to
+        copy_tree(os.path.join(HERE, 'assets', kind), os.path.join(DOCS, 'assets', kind))
+    if os.path.isfile(os.path.join(HERE, 'narration', 'scripts.json')):
+        copy_tree(os.path.join(HERE, 'assets', 'audio', 'narr'), os.path.join(DOCS, 'assets', 'audio', 'narr'))
     if os.path.isfile(os.path.join(HERE, 'sim', 'build.py')):
         sys.path.insert(0, os.path.join(HERE, 'sim'))
         import build as sim_build  # <course>/sim/build.py: the live simulation
         sim_build.build()
 
 if __name__ == '__main__':
+    sys.path.insert(0, HERE)
     build()
