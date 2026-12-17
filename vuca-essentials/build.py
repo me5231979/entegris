@@ -127,7 +127,9 @@ def rtl_extra(lang):
     return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
             "html *{ letter-spacing:0 !important; }\n"
             "svg.ic-dir, #pgPrev svg, #pgNext svg{ transform:scaleX(-1); }\n"
-            "video, .film, .hf, .coach-clip video{ direction:ltr; }\n" % (f, f, f))
+            "video, .film, .hf, .coach-clip video{ direction:ltr; }\n"
+            "sup.cite{ unicode-bidi:isolate; }\n"
+            "@media print{ #printSummary .ps-do::before{ content:'\\2190'; } }\n" % (f, f, f))
 
 def rtl_js(pager_js, app_js):
     """Right-to-left reading: the next page is to the left, so the arrow keys and the swipe swap."""
@@ -142,6 +144,35 @@ def rtl_js(pager_js, app_js):
         sys.exit('rtl: app.js no longer has the tab arrow keys')
     app_js = app_js.replace(a, a.replace('ArrowRight', 'ArrowX').replace('ArrowLeft', 'ArrowRight').replace('ArrowX', 'ArrowLeft'))
     return pager_js, app_js
+
+# Words and punctuation that script code builds outside the string literals a language file can key:
+# (", done", ", not done", question label before the number, between number and section, after the section, list joiner, full stop after a bold answer)
+CODE_WORDS = {
+    'zh-CN': ('，已完成', '，未完成', '第 ', ' 题（', '）', '；', '。'),
+    'zh-TW': ('，已完成', '，未完成', '第 ', ' 題（', '）', '；', '。'),
+    'ja':    ('、完了', '、未完了', '問', '（', '）', '、', '。'),
+    'ko':    (', 완료', ', 미완료', '', '번 문항 (', ')', '; ', '. '),
+    'ms':    (', selesai', ', belum selesai', 'Soalan ', ' (', ')', '; ', '. '),
+    'de':    (', erledigt', ', nicht erledigt', 'Frage ', ' (', ')', '; ', '. '),
+    'fr':    (', terminé', ', non terminé', 'Question ', ' (', ')', ' ; ', '. '),
+    'he':    (', הושלם', ', לא הושלם', 'שאלה ', ' (', ')', '; ', '. '),
+}
+
+def code_words(app_js, lang):
+    """Swap those few words, and make dates follow the page language instead of the browser's."""
+    w = CODE_WORDS.get(lang)
+    swaps = [("toLocaleDateString(undefined,", "toLocaleDateString('%s'," % lang),
+             ("toLocaleDateString()", "toLocaleDateString('%s')" % lang)]
+    if w:
+        swaps += [("(d ? ', done' : ', not done')", "(d ? %s : %s)" % (json.dumps(w[0], ensure_ascii=False), json.dumps(w[1], ensure_ascii=False))),
+                  ("return 'Q' + (i+1) + ' (' + REVISIT[i] + ')'; }).join('; ')",
+                   "return %s + (i+1) + %s + REVISIT[i] + %s; }).join(%s)" % tuple(json.dumps(x, ensure_ascii=False) for x in w[2:6])),
+                  ("'</b>. ' + esc(why)", "'</b>%s' + esc(why)" % w[6])]
+    for a, b in swaps:
+        if a not in app_js:
+            sys.exit('code_words: app.js no longer has ' + a)
+        app_js = app_js.replace(a, b)
+    return app_js
 
 LANG_ORDER = ['zh-CN', 'zh-TW', 'ja', 'ko', 'ms', 'de', 'fr', 'he']   # order in the language picker, after English
 
@@ -256,6 +287,7 @@ def render(tr, langs):
         if narr:
             js_tr['assets/audio/narr/'] = 'assets/audio/narr/%s/' % lang
         pager_js, app_js = i18n.js_translate(pager_js, js_tr), i18n.js_translate(app_js, js_tr)
+        app_js = code_words(app_js, lang)
     if rtl:
         pager_js, app_js = rtl_js(pager_js, app_js)
     pick_js = ("<script>(function(){var s=document.getElementById('langPick');if(!s)return;var here=s.value;"
