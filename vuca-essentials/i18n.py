@@ -15,7 +15,9 @@ translation; an id is the first 8 hex digits of the SHA-1 of the English
 string, so a changed English sentence is a new id and the build stops and
 names it instead of shipping a stale translation. "js" maps an English string
 literal of src/app.js or src/pager.js, exactly as written between its quotes,
-to the translation; only the literals listed there are swapped.
+to the translation; only the literals listed there are swapped. "css" does
+the same for the few words in src/style.css (content:'...'). i18n/README.md
+explains the pieces of sentences in "js" and how they join.
 
 Units in the page are whole runs of text with their inline tags (strong, a,
 span and so on), so a translator can reorder a sentence. Keep every tag,
@@ -194,7 +196,7 @@ def load(lang):
     text), js (English literal -> text) and, once recorded, narration (clip id -> text)."""
     with open(os.path.join(DIR, lang + '.json'), encoding='utf-8') as f:
         d = json.load(f)
-    for part in ('page', 'settings', 'js'):
+    for part in ('page', 'settings', 'js', 'css'):
         d.setdefault(part, {})
     return d
 
@@ -227,9 +229,15 @@ if __name__ == '__main__':
     elif cmd == 'check':
         tr = load(sys.argv[2])
         missing = [(p, k) for p in ('page', 'settings') for k in src[p] if k not in tr[p]]
+        marks = lambda t: sorted(re.findall(r'<[^>]+>|\{\{[^}]*\}\}', t))
+        for k, en in src['page'].items():      # a translation keeps every tag and {{token}} of its English string
+            if k in tr['page'] and marks(en) != marks(tr['page'][k]):
+                print('tags differ', k, '\n   ', en[:150], '\n   ', tr['page'][k][:150]); missing.append(('tags', k))
+        if re.search(r'[\u2013\u2014]', json.dumps(tr, ensure_ascii=False)):
+            print('an en or em dash is in the file; the course uses none'); missing.append(('dash', ''))
         extra = [(p, k) for p in ('page', 'settings') for k in tr[p] if k not in src[p]]
         for p, k in missing:
-            print('missing', p, k, src[p][k][:90])
+            if p in src: print('missing', p, k, src[p][k][:90].replace('\n', ' '))
         gone = js_unused(tr['js'])
         for k in gone:
             print('js literal not in the source any more:', repr(k)[:90])

@@ -771,5 +771,9 @@
   " answered). Select Next when you are ready. Answers stay in this tab only, so download your summary before you close it.": "）。准备好后请选择“下一页”。回答只留在此标签页中，请在关闭之前下载你的总结。",
   "You changed an answer. Select ": "你修改了一个回答。请再次选择“",
   " again.": "”。"
+ },
+ "css": {
+  ": off": "：关",
+  ": on": "：开"
  }
 }

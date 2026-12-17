@@ -151,6 +151,10 @@ def render(tr, langs):
         css = css.replace(f'__FONT_{key}__', b64(HERE, 'assets', 'fonts', fn))
     if re.search(r'__FONT_[A-Z_]+__', css):
         sys.exit('unresolved font placeholder in style.css')
+    for en, loc in (tr['css'].items() if tr else []):   # the few words the stylesheet prints
+        if "content:'%s'" % en not in css:
+            sys.exit('i18n css: no content:%r in style.css' % en)
+        css = css.replace("content:'%s'" % en, "content:'%s'" % loc)
     if langs:
         css += '\n' + PICK_CSS
     css += cjk_css(lang)
