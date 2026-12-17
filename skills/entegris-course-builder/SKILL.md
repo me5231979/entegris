@@ -148,7 +148,12 @@ example.
   them where their mouth is visible (not in a cleanroom mask), label a
   generated presenter as fictional and AI-generated, and never generate a
   real person's likeness. Each card needs captions and a transcript. Check
-  it with `tools/example-coach.js`.
+  it with `tools/example-coach.js`. To make the clip teach, cut between the
+  presenter and short scenes of what they describe, and burn the key words
+  in as lower-third labels large enough to read at 340 px wide. A video
+  model that re-voices the lines can change or drop words: transcribe every
+  generated segment, compare it with the script, and remake any that differ
+  before timing captions from the transcript.
 - **Printed summary sheet** (`<template id="printTpl">`, classes `.ps-*`):
   if the template exists the engine clones it and fills `[data-ps]` slots
   (`date`, `plan`, `update`, `results`, `partner`) and `[data-ps-day="N"]`

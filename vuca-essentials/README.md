@@ -109,15 +109,23 @@ shift page, its narration clip (`apply-1`, re-recorded 2026-12-10) and the
   been tried here with a signed-in account. If a tenant blocks it, the file
   link still works.
 - **Coach clips: on, five of them.** Arif, a fictional team leader, speaks to
-  the camera for 26 to 40 seconds on the welcome page, at the head of Ask,
+  the camera for 28 to 42 seconds on the welcome page, at the head of Ask,
   Match and Tell, and on the summary page (`aside.coach`, files
   `assets/video/coach-<key>.mp4/.jpg/.vtt`). The narrator still reads each
-  page; Arif adds one thing the page does not say. The clips are optional,
-  captioned, have a transcript, and are labelled as AI-generated. Playing one
-  pauses the narration, and turning the page stops it. Made on Runway from
-  one still and a script per clip, about 21 credits each; he stands outside
-  the cleanroom because a mask would hide his mouth. Caption timing is set
-  from the pauses in each clip and has not been checked by ear.
+  page; Arif adds one thing the page does not say. Each clip cuts between
+  Arif and short scenes that show what he is describing (a stopped machine,
+  a team huddle, a single test run), with the key words burned in as
+  lower-third labels. The clips are optional, captioned, have a transcript,
+  and are labelled as AI-generated. Playing one pauses the narration, and
+  turning the page stops it. Made on Higgsfield with Muse Video 2.0
+  (`muse_video_2_0`, 1 credit a second) from one still of Arif, his recorded
+  lines as an audio reference, and a timed shot list per segment of 5 to 26
+  seconds. The model speaks the lines again in its own voice, so every
+  segment was machine-transcribed and compared with the script; segments
+  with wrong or missing words were remade. Captions and labels are timed
+  from that transcript's word times. Nobody has checked the clips by ear.
+  One known difference: the transcript hears "with a clear message" where
+  the welcome script says "and a clear message" (at 0:21).
 - **Printed summary: a designed two-page sheet.** `<template id="printTpl">`
   in `src/body.html` holds the layout. Page 1 is a reference card (three
   moves, four response cards with pictures and a floor example, the five-part
