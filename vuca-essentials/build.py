@@ -158,16 +158,22 @@ CODE_WORDS = {
     'he':    (', הושלם', ', לא הושלם', 'שאלה ', ' (', ')', '; ', '. '),
 }
 
-def code_words(app_js, lang):
+def code_words(app_js, lang, done_word):
     """Swap those few words, and make dates follow the page language instead of the browser's."""
     w = CODE_WORDS.get(lang)
     swaps = [("toLocaleDateString(undefined,", "toLocaleDateString('%s'," % lang),
-             ("toLocaleDateString()", "toLocaleDateString('%s')" % lang)]
+             ("toLocaleDateString()", "toLocaleDateString('%s')" % lang),
+             # a section's button once it is marked: English drops the word "Mark"; other languages show the word for "Done"
+             ("var doneTxt = label.replace(/^Mark /, ''); doneTxt = doneTxt.charAt(0).toUpperCase() + doneTxt.slice(1);",
+              "var doneTxt = %s;" % json.dumps(done_word, ensure_ascii=False))]
     if w:
         swaps += [("(d ? ', done' : ', not done')", "(d ? %s : %s)" % (json.dumps(w[0], ensure_ascii=False), json.dumps(w[1], ensure_ascii=False))),
                   ("return 'Q' + (i+1) + ' (' + REVISIT[i] + ')'; }).join('; ')",
                    "return %s + (i+1) + %s + REVISIT[i] + %s; }).join(%s)" % tuple(json.dumps(x, ensure_ascii=False) for x in w[2:6])),
-                  ("'</b>. ' + esc(why)", "'</b>%s' + esc(why)" % w[6])]
+                  ("'</b>. ' + esc(why)", "'</b>%s' + esc(why)" % w[6]),
+                  # the full stop the update builder adds after what the learner typed
+                  ("(/[.!?]$/.test(v) ? '' : '.')", "(/[.!?。！？]$/.test(v) ? '' : %s)" % json.dumps(w[6].strip(), ensure_ascii=False)),
+                  ("' (objectives met).' : '.')", "' (objectives met).' : %s)" % json.dumps(w[6].strip(), ensure_ascii=False))]
     for a, b in swaps:
         if a not in app_js:
             sys.exit('code_words: app.js no longer has ' + a)
@@ -284,10 +290,12 @@ def render(tr, langs):
     pager_js, app_js = read(SRC, 'pager.js'), read(SRC, 'app.js')
     if tr:
         js_tr = dict(tr['js'])
+        for word in ('Wrap-up',):      # a page label in pager.js that is also a string of the page
+            js_tr.setdefault(word, tr['page'].get(i18n.uid(word), word))
         if narr:
             js_tr['assets/audio/narr/'] = 'assets/audio/narr/%s/' % lang
+        app_js = code_words(app_js, lang, tr['js'].get('Done', 'Done'))     # before the literals are swapped
         pager_js, app_js = i18n.js_translate(pager_js, js_tr), i18n.js_translate(app_js, js_tr)
-        app_js = code_words(app_js, lang)
     if rtl:
         pager_js, app_js = rtl_js(pager_js, app_js)
     pick_js = ("<script>(function(){var s=document.getElementById('langPick');if(!s)return;var here=s.value;"
