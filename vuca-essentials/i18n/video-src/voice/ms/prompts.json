@@ -1,0 +1,62 @@
+{
+ "coach-welcome": {
+  "voice": "coach",
+  "text": "Hai, saya Arif. Saya mengetuai pasukan di lantai pengeluaran, sama seperti anda.\nAnda akan jumpa saya beberapa kali dalam kursus ini.\nPencerita akan membimbing anda di setiap halaman. Saya pula akan ceritakan bagaimana semua itu berlaku di lantai pengeluaran.\nSatu perkara sebelum anda bermula. Tiada siapa yang ada semua jawapan pada hari yang sukar.\nYang membantu ialah satu cara berfikir, dan mesej yang jelas untuk pasukan anda.\nDalam tiga puluh minit ini, anda akan dapat kedua-duanya.",
+  "chars": 490,
+  "cues": 6
+ },
+ "coach-ask": {
+  "voice": "coach",
+  "text": "Sebelum anda teruskan, satu perkara dari lantai pengeluaran.\nApabila syif menjadi sukar, kebanyakan kita bertindak dahulu.\nKita telefon seseorang, kita ubah rancangan, kita bekerja lebih keras.\nSebaliknya, berhenti sepuluh saat dan tanya: apa yang menjadikan situasi ini sukar sekarang?\nAdakah kerana situasi berubah dengan pantas? Maklumat tidak lengkap? Terlalu banyak perkara saling berkait?\nAtau tiada jawapan yang jelas? Setiap satu memerlukan respons yang berbeza.\nJika anda namakan keadaannya dahulu, langkah seterusnya jadi lebih mudah, dan pasukan anda mendengar satu mesej yang jelas.",
+  "chars": 594,
+  "cues": 7
+ },
+ "coach-match": {
+  "voice": "coach",
+  "text": "Inilah kesilapan yang paling kerap saya lihat. Kita guna satu respons untuk semua perkara.\nBagi sesetengah ketua, responsnya: kerja lebih pantas. Bagi yang lain pula: tunggu maklumat tambahan.\nKedua-duanya kadang-kadang betul, tetapi selalunya salah.\nJika perubahan berlaku dengan pantas, pasukan anda perlukan sesuatu yang stabil. Stabilkan.\nJika maklumat tidak lengkap, pergi cari. Teroka.\nJika terlalu banyak perkara saling berkait, kecilkan. Permudahkan.\nDan jika tiada siapa ada jawapan yang jelas, cuba satu langkah kecil yang selamat. Uji.\nApa pun pilihan anda, keselamatan dan kualiti diutamakan.",
+  "chars": 604,
+  "cues": 8
+ },
+ "coach-tell": {
+  "voice": "coach",
+  "text": "Apabila situasi menjadi sukar, orang tidak lagi mendengar penjelasan yang panjang.\nJadi, ringkaskan makluman anda, dan sentiasa ikut urutan yang sama. Apa yang kita tahu.\nApa yang kita belum tahu. Keutamaan sekarang. Apa yang berlaku seterusnya.\nDan bila anda akan maklumkan mereka lagi. Perkara kedua itulah yang sukar.\nMengatakan, saya belum tahu, mungkin terasa seperti satu kelemahan. Katakan juga.\nPasukan anda lebih mempercayai anda apabila anda berterus terang.\nDan sentiasa beri waktu untuk makluman seterusnya. Kemudian, tepati waktu itu.",
+  "chars": 547,
+  "cues": 7
+ },
+ "coach-close": {
+  "voice": "coach",
+  "text": "Sekarang anda sudah ada tiga langkah itu. Tanya apa yang menjadikan situasi itu sukar. Padankan respons anda.\nBeritahu pasukan anda lima perkara. Jangan tunggu hari yang teruk baru hendak mencubanya.\nPilih satu taklimat ringkas biasa minggu ini, dan gunakan makluman lima perkara.\nKali pertama akan terasa lambat. Masuk kali ketiga, pasukan anda sudah menunggunya.\nDan jika sesuatu keputusan di luar bidang kuasa anda, eskalasikan awal-awal.\nItu sebahagian daripada memimpin dengan baik. Seterusnya, pelan tindakan anda.\nTulis satu tindakan, dan masukkan ke dalam kalendar anda.",
+  "chars": 578,
+  "cues": 7
+ },
+ "stabilize": {
+  "voice": "narrator",
+  "text": "Stabilkan.\nJika perubahan berlaku dengan pantas: volatiliti.\nNyatakan apa yang berubah.\nNyatakan apa yang tidak berubah.\nNamakan satu keutamaan buat masa ini, dan tetapkan waktu semakan seterusnya.",
+  "chars": 197,
+  "cues": 5
+ },
+ "explore": {
+  "voice": "narrator",
+  "text": "Teroka.\nJika maklumat tidak lengkap: ketidakpastian.\nAsingkan fakta daripada tekaan.\nSenaraikan soalan yang belum terjawab.\nNyatakan apa yang anda tahu, apa yang anda tidak tahu, dan apa langkah seterusnya.",
+  "chars": 206,
+  "cues": 5
+ },
+ "simplify": {
+  "voice": "narrator",
+  "text": "Permudahkan.\nJika banyak perkara saling berkait: kerumitan.\nCapai persetujuan tentang hasil akhir.\nNamakan faktor dan orang yang terlibat.\nCapai persetujuan tentang siapa yang bertanggungjawab bagi setiap langkah seterusnya.",
+  "chars": 224,
+  "cues": 5
+ },
+ "test": {
+  "voice": "narrator",
+  "text": "Uji.\nJika tiada jawapan yang jelas: kekaburan.\nCuba satu langkah kecil yang selamat.\nUkur hasilnya.\nSemak hasilnya, kemudian laraskan atau jadikannya standard.",
+  "chars": 159,
+  "cues": 5
+ },
+ "overview": {
+  "voice": "narrator",
+  "text": "Ini syif biasa di Line 3.\nKemudian rancangan berubah.\nApabila kerja menjadi sukar, ketua pasukan mengambil tiga langkah.\nTanya. Padankan. Beritahu.\nPertama, tanya satu soalan.\nApa yang menjadikan situasi ini sukar sekarang?\nAdakah kerana perubahan yang pantas?\nMaklumat tidak lengkap?\nTerlalu banyak perkara yang saling berkait?\nAtau tiada satu jawapan yang jelas?\nKemudian padankan respons anda dengan jawapannya.\nJika perubahan berlaku dengan pantas, itu volatiliti.\nStabilkan.\nNyatakan apa yang berubah, apa yang tidak, dan satu keutamaan buat masa ini.\nJika maklumat tidak lengkap, itu ketidakpastian.\nTeroka.\nAsingkan fakta daripada tekaan, dan senaraikan soalan yang belum terjawab.\nJika banyak perkara saling berkait, itu kerumitan.\nPermudahkan.\nCapai persetujuan tentang hasil akhir, dan tentang siapa yang bertanggungjawab bagi setiap langkah.\nJika tiada jawapan yang jelas, itu kekaburan.\nUji.\nCuba satu langkah kecil yang selamat, dan ukur hasilnya.\nAkhir sekali, beritahu pasukan anda lima perkara.\nApa yang kita tahu.\nApa yang kita belum tahu.\nKeutamaan sekarang.\nApa yang berlaku seterusnya.\nDan bila anda akan maklumkan mereka lagi.\nSepanjang masa, jaga keselamatan dan kualiti.\nJika sesuatu keputusan di luar bidang kuasa anda, eskalasikan.\nBeri gambaran yang cukup jelas supaya pasukan anda dapat bertindak dengan bertanggungjawab.\nTanya.\nPadankan.\nBeritahu.",
+  "chars": 1375,
+  "cues": 35
+ }
+}

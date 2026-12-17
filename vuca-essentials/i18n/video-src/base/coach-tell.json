@@ -1,0 +1,100 @@
+{
+ "len": 35.0,
+ "pic_len": 35.0,
+ "tail": 0.0,
+ "joins": [
+  19.0
+ ],
+ "poster": 6.5,
+ "size": [
+  960,
+  540
+ ],
+ "labels": [
+  {
+   "kicker": "YOUR UPDATE",
+   "text": "Short. Same order every time.",
+   "s": 5.52,
+   "e": 9.6
+  },
+  {
+   "kicker": "1 OF 5",
+   "text": "What we know",
+   "s": 9.6,
+   "e": 11.3
+  },
+  {
+   "kicker": "2 OF 5",
+   "text": "What we do not know yet",
+   "s": 11.3,
+   "e": 13.12
+  },
+  {
+   "kicker": "3 OF 5",
+   "text": "The priority right now",
+   "s": 13.12,
+   "e": 14.98
+  },
+  {
+   "kicker": "4 OF 5",
+   "text": "What happens next",
+   "s": 14.98,
+   "e": 16.7
+  },
+  {
+   "kicker": "5 OF 5",
+   "text": "When the next update is",
+   "s": 16.7,
+   "e": 18.96
+  },
+  {
+   "kicker": "PART 2 IS THE HARD ONE",
+   "text": "“I do not know yet.” Say it anyway.",
+   "s": 21.6,
+   "e": 26.74
+  },
+  {
+   "kicker": "PART 5",
+   "text": "Give a time. Then keep it.",
+   "s": 29.82,
+   "e": 34.95
+  }
+ ],
+ "cues": [
+  {
+   "s": 0.88,
+   "e": 5.18,
+   "text": "When things get difficult, people stop hearing long explanations."
+  },
+  {
+   "s": 5.54,
+   "e": 10.24,
+   "text": "So keep your update short, and always in the same order. What we know."
+  },
+  {
+   "s": 11.04,
+   "e": 16.139,
+   "text": "What we do not know yet. The priority right now. What happens next."
+  },
+  {
+   "s": 16.72,
+   "e": 21.1,
+   "text": "And when you will update them again. The second part is the hard one."
+  },
+  {
+   "s": 21.62,
+   "e": 25.84,
+   "text": "Saying, I do not know yet, can feel weak. Say it anyway."
+  },
+  {
+   "s": 26.8,
+   "e": 29.54,
+   "text": "Your team trusts you more when you say it plainly."
+  },
+  {
+   "s": 29.84,
+   "e": 34.379,
+   "text": "And always give a time for the next update. Then keep it."
+  }
+ ]
+}

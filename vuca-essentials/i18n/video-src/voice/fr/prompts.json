@@ -1,0 +1,62 @@
+{
+ "coach-welcome": {
+  "voice": "coach",
+  "text": "Bonjour, je m’appelle Arif. Comme vous, je dirige une équipe sur le terrain.\nVous me verrez plusieurs fois dans ce cours.\nLa narration vous guide page après page. Moi, j’ajoute ce que ça donne sur le terrain.\nUne chose avant de commencer. Les jours difficiles, personne n’a toutes les réponses.\nCe qui aide, c’est une façon de réfléchir, et un message clair pour votre équipe.\nLes trente minutes qui viennent vous donneront les deux.",
+  "chars": 433,
+  "cues": 6
+ },
+ "coach-ask": {
+  "voice": "coach",
+  "text": "Avant d’aller plus loin, un mot du terrain.\nQuand un poste devient difficile, la plupart d’entre nous commencent par agir.\nOn appelle quelqu’un, on change le plan, on met les bouchées doubles.\nArrêtez-vous plutôt dix secondes, et demandez-vous : qu’est-ce qui rend la situation difficile en ce moment ?\nEst-ce que tout change vite ? Est-ce qu’il manque des informations ? Est-ce que trop de choses sont liées ?\nOu est-ce qu’il n’y a pas de réponse claire ? Chaque cas demande une réponse différente.\nSi vous commencez par le nommer, l’étape suivante devient plus facile, et votre équipe entend un seul message clair.",
+  "chars": 616,
+  "cues": 7
+ },
+ "coach-match": {
+  "voice": "coach",
+  "text": "Voici l’erreur que je vois le plus souvent. On utilise la même réponse pour tout.\nPour certains responsables, c’est : travailler plus vite. Pour d’autres, c’est : attendre d’avoir plus d’informations.\nLes deux sont parfois la bonne réponse, et le plus souvent la mauvaise.\nSi tout change vite, votre équipe a besoin d’un repère stable. Stabilisez.\nS’il manque des informations, allez les chercher. Explorez.\nSi trop d’éléments sont liés, réduisez le problème. Simplifiez.\nEt si personne n’a de réponse claire, faites un petit pas sans risque. Testez.\nQuel que soit votre choix, la sécurité et la qualité passent avant tout.",
+  "chars": 623,
+  "cues": 8
+ },
+ "coach-tell": {
+  "voice": "coach",
+  "text": "Quand la situation devient difficile, les gens n’entendent plus les longues explications.\nAlors faites un point de situation court, et toujours dans le même ordre. Ce que nous savons.\nCe que nous ne savons pas encore. La priorité du moment. Ce qui se passe ensuite.\nEt quand vous ferez le prochain point. La deuxième partie est la plus difficile.\nDire « je ne sais pas encore », ça peut donner une impression de faiblesse. Dites-le quand même.\nVotre équipe vous fait davantage confiance quand vous le dites sans détour.\nEt annoncez toujours l’heure du prochain point. Puis respectez-la.",
+  "chars": 586,
+  "cues": 7
+ },
+ "coach-close": {
+  "voice": "coach",
+  "text": "Vous avez maintenant les trois réflexes. Demandez-vous ce qui rend la situation difficile. Adaptez votre réponse.\nInformez votre équipe sur cinq points. N’attendez pas une mauvaise journée pour les essayer.\nCette semaine, choisissez un briefing ordinaire et faites-y le point en cinq parties.\nLa première fois, ça vous paraîtra lent. À la troisième, votre équipe l’attendra.\nEt si une décision ne vous revient pas, faites-la remonter sans attendre.\nBien diriger, c’est aussi ça. Votre plan d’action vient juste après.\nÉcrivez une action, et inscrivez-la dans votre calendrier.",
+  "chars": 576,
+  "cues": 7
+ },
+ "stabilize": {
+  "voice": "narrator",
+  "text": "Stabiliser.\nSi tout change vite : volatilité.\nDites ce qui a changé.\nDites ce qui n’a pas changé.\nDonnez une seule priorité pour le moment et fixez le prochain point d’étape.",
+  "chars": 174,
+  "cues": 5
+ },
+ "explore": {
+  "voice": "narrator",
+  "text": "Explorer.\nS’il manque des informations : incertitude.\nSéparez les faits des suppositions.\nListez les questions en suspens.\nDites ce que vous savez, ce que vous ne savez pas et ce qui vient ensuite.",
+  "chars": 197,
+  "cues": 5
+ },
+ "simplify": {
+  "voice": "narrator",
+  "text": "Simplifier.\nSi beaucoup d’éléments sont liés : complexité.\nMettez-vous d’accord sur le résultat visé.\nNommez les facteurs et les personnes concernées.\nDécidez ensemble qui se charge de chaque étape à venir.",
+  "chars": 206,
+  "cues": 5
+ },
+ "test": {
+  "voice": "narrator",
+  "text": "Tester.\nS’il n’y a pas de réponse claire : ambiguïté.\nFaites un petit pas sans risque.\nMesurez le résultat.\nAnalysez-le, puis ajustez ou faites-en le standard.",
+  "chars": 159,
+  "cues": 5
+ },
+ "overview": {
+  "voice": "narrator",
+  "text": "C’est un poste normal sur la ligne trois.\nPuis le plan change.\nQuand le travail devient difficile, les chefs d’équipe ont trois réflexes.\nDemander. Adapter. Informer.\nD’abord, demandez-vous une chose.\nQu’est-ce qui rend cette situation difficile en ce moment ?\nEst-ce la vitesse du changement ?\nUn manque d’informations ?\nTrop d’éléments liés entre eux ?\nOu l’absence de réponse claire ?\nEnsuite, adaptez votre réponse au diagnostic.\nSi tout change vite, c’est de la volatilité.\nStabilisez.\nDites ce qui a changé, ce qui n’a pas changé et la priorité du moment.\nS’il manque des informations, c’est de l’incertitude.\nExplorez.\nSéparez les faits des suppositions et listez les questions en suspens.\nSi beaucoup d’éléments sont liés, c’est de la complexité.\nSimplifiez.\nMettez-vous d’accord sur le résultat visé et sur le responsable de chaque étape.\nS’il n’y a pas de réponse claire, c’est de l’ambiguïté.\nTestez.\nFaites un petit pas sans risque et mesurez le résultat.\nEnfin, informez votre équipe sur cinq points.\nCe que nous savons.\nCe que nous ne savons pas encore.\nLa priorité du moment.\nCe qui se passe ensuite.\nEt quand vous ferez le prochain point.\nDu début à la fin, préservez la sécurité et la qualité.\nSi une décision ne vous revient pas, faites-la remonter.\nDonnez à votre équipe assez de clarté pour avancer de façon responsable.\nDemander.\nAdapter.\nInformer.",
+  "chars": 1369,
+  "cues": 35
+ }
+}

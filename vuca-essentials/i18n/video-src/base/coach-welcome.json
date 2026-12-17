@@ -1,0 +1,59 @@
+{
+ "len": 27.65,
+ "pic_len": 27.65,
+ "tail": 0.0,
+ "joins": [
+  23.25
+ ],
+ "poster": 1.5,
+ "size": [
+  960,
+  540
+ ],
+ "labels": [
+  {
+   "kicker": "TEAM LEADER",
+   "text": "Arif",
+   "s": 0.86,
+   "e": 5.02
+  },
+  {
+   "kicker": "WHAT HELPS ON A HARD DAY",
+   "text": "A way to think. A clear message.",
+   "s": 18.24,
+   "e": 23.21
+  }
+ ],
+ "cues": [
+  {
+   "s": 0.04,
+   "e": 4.12,
+   "text": "Hi, I'm Arif. I lead a team on the floor, like you do."
+  },
+  {
+   "s": 4.58,
+   "e": 6.84,
+   "text": "You will see me a few times in this course."
+  },
+  {
+   "s": 7.24,
+   "e": 11.9,
+   "text": "The narrator takes you through each page. I add what it looks like on the floor."
+  },
+  {
+   "s": 12.46,
+   "e": 17.52,
+   "text": "One thing before you start. Nobody has all the answers on a hard day."
+  },
+  {
+   "s": 18.26,
+   "e": 22.88,
+   "text": "What helps is a way to think, and a clear message for your team."
+  },
+  {
+   "s": 23.67,
+   "e": 26.09,
+   "text": "The next thirty minutes give you both."
+  }
+ ]
+}

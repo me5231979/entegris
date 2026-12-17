@@ -1,0 +1,123 @@
+{
+ "len": 42.7,
+ "pic_len": 42.0,
+ "tail": 0.7,
+ "joins": [
+  16.0
+ ],
+ "poster": 1.5,
+ "size": [
+  960,
+  540
+ ],
+ "labels": [
+  {
+   "kicker": "ONE RESPONSE FOR EVERYTHING",
+   "text": "“Work faster”",
+   "s": 5.42,
+   "e": 8.52
+  },
+  {
+   "kicker": "ONE RESPONSE FOR EVERYTHING",
+   "text": "“Wait for more information”",
+   "s": 8.52,
+   "e": 12.4
+  },
+  {
+   "kicker": "CHANGING FAST",
+   "text": "",
+   "s": 16.24,
+   "e": 20.88
+  },
+  {
+   "kicker": "CHANGING FAST",
+   "text": "Stabilize",
+   "s": 20.88,
+   "e": 22.58
+  },
+  {
+   "kicker": "INFORMATION MISSING",
+   "text": "",
+   "s": 22.58,
+   "e": 26.38
+  },
+  {
+   "kicker": "INFORMATION MISSING",
+   "text": "Explore",
+   "s": 26.38,
+   "e": 28.08
+  },
+  {
+   "kicker": "TOO MANY CONNECTED PARTS",
+   "text": "",
+   "s": 28.08,
+   "e": 31.52
+  },
+  {
+   "kicker": "TOO MANY CONNECTED PARTS",
+   "text": "Simplify",
+   "s": 31.52,
+   "e": 33.22
+  },
+  {
+   "kicker": "NO CLEAR ANSWER",
+   "text": "",
+   "s": 33.22,
+   "e": 37.14
+  },
+  {
+   "kicker": "NO CLEAR ANSWER",
+   "text": "Test",
+   "s": 37.14,
+   "e": 38.84
+  },
+  {
+   "kicker": "WHATEVER YOU PICK",
+   "text": "Safety and quality come first",
+   "s": 38.84,
+   "e": 42.65
+  }
+ ],
+ "cues": [
+  {
+   "s": 0.3,
+   "e": 5.0,
+   "text": "Here is the mistake I see most. We use one response for everything."
+  },
+  {
+   "s": 5.44,
+   "e": 11.5,
+   "text": "For some leaders it is, work faster. For others it is, wait for more information."
+  },
+  {
+   "s": 11.98,
+   "e": 15.58,
+   "text": "Both are right sometimes, and wrong most of the time."
+  },
+  {
+   "s": 16.26,
+   "e": 21.82,
+   "text": "If things are changing fast, your team needs something steady. Stabilize."
+  },
+  {
+   "s": 22.18,
+   "e": 27.24,
+   "text": "If information is missing, go and find it. Explore."
+  },
+  {
+   "s": 28.0,
+   "e": 32.36,
+   "text": "If too many parts are connected, make it smaller. Simplify."
+  },
+  {
+   "s": 33.1,
+   "e": 37.72,
+   "text": "And if nobody has a clear answer, try one small, safe step. Test."
+  },
+  {
+   "s": 38.3,
+   "e": 42.0,
+   "text": "Whatever you pick, safety and quality come first."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "len": 35.94,
+ "pic_len": 35.94,
+ "tail": 0.0,
+ "joins": [
+  16.94
+ ],
+ "poster": 1.5,
+ "size": [
+  960,
+  540
+ ],
+ "labels": [
+  {
+   "kicker": "ASK FIRST",
+   "text": "What is making this hard right now?",
+   "s": 11.2,
+   "e": 16.9
+  },
+  {
+   "kicker": "IS IT",
+   "text": "Changing fast?",
+   "s": 17.94,
+   "e": 19.82
+  },
+  {
+   "kicker": "IS IT",
+   "text": "Information missing?",
+   "s": 19.82,
+   "e": 22.06
+  },
+  {
+   "kicker": "IS IT",
+   "text": "Too many things connected?",
+   "s": 22.06,
+   "e": 24.6
+  },
+  {
+   "kicker": "IS IT",
+   "text": "No clear answer?",
+   "s": 24.6,
+   "e": 27.46
+  },
+  {
+   "kicker": "NAME IT FIRST",
+   "text": "Then give one clear message",
+   "s": 30.36,
+   "e": 35.89
+  }
+ ],
+ "cues": [
+  {
+   "s": 0.32,
+   "e": 2.8,
+   "text": "Before you move on, one thing from the floor."
+  },
+  {
+   "s": 3.24,
+   "e": 6.8,
+   "text": "When a shift gets difficult, most of us act first."
+  },
+  {
+   "s": 7.38,
+   "e": 10.74,
+   "text": "We call someone, we change the plan, we push harder."
+  },
+  {
+   "s": 11.22,
+   "e": 16.34,
+   "text": "Stop for ten seconds instead, and ask: what is making this hard right now?"
+  },
+  {
+   "s": 17.96,
+   "e": 23.72,
+   "text": "Is it changing fast? Is information missing? Are too many things connected?"
+  },
+  {
+   "s": 24.62,
+   "e": 29.96,
+   "text": "Or is there no clear answer? Each one needs a different response."
+  },
+  {
+   "s": 30.38,
+   "e": 35.66,
+   "text": "If you name it first, your next step gets easier, and your team hears one clear message."
+  }
+ ]
+}

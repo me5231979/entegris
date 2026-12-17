@@ -1,0 +1,198 @@
+{
+ "fr": {
+  "narrator": {
+   "voice_id": "UaGvaD7NWzU5mJNoUqoY",
+   "name": "Perle | Premium French Corporate Voice",
+   "accent": "fr-standard",
+   "why": "Native French, middle-aged, warm and reassuring; described for e-learning, training modules and onboarding."
+  },
+  "narrator_backup": {
+   "voice_id": "QbsdzCokdlo98elkq4Pc",
+   "name": "Koraly - E-learning Instructor",
+   "accent": "parisian",
+   "why": "Parisian, middle-aged, clear pedagogical e-learning voice; widely used."
+  },
+  "coach": {
+   "voice_id": "kENkNtk0xyzG09WW40xE",
+   "name": "Marcel - French touch",
+   "accent": "French",
+   "why": "Middle-aged, warm, clear, conversational 'guy next door'; label says French but description does not state native explicitly."
+  },
+  "coach_backup": {
+   "voice_id": "0igQGE0lbNpTaWsexf1r",
+   "name": "Paul K — French E-Learning & Training",
+   "accent": "fr-standard",
+   "why": "Native French, neutral Parisian accent, middle-aged, warm trainer voice; a bit more upbeat/trainer than colleague."
+  }
+ },
+ "he": {
+  "narrator": {
+   "voice_id": "nuuc5IxOF8nXjwigOQWK",
+   "name": "Shani - Warm, Professional Hebrew",
+   "accent": "he-standard",
+   "why": "Native Israeli Hebrew, middle-aged, warm and clear at balanced pace; described for educational and corporate narration."
+  },
+  "narrator_backup": {
+   "voice_id": "PhPWomYAknMwwIN7FAh0",
+   "name": "Sarah - Dynamic Israeli Storyteller",
+   "accent": "he-standard",
+   "why": "Native Israeli, warm, clear, unhurried; lists explainer videos and e-learning (no age label)."
+  },
+  "coach": {
+   "voice_id": "ZiofZHcEBTn5sRySe5h8",
+   "name": "Nimrod - Warm and Confident",
+   "accent": "he-standard",
+   "why": "Native Israeli, middle-aged, warm, confident, conversational and approachable; most used Hebrew male voice."
+  },
+  "coach_backup": {
+   "voice_id": "AZzja2JCoYeMe9vDQBll",
+   "name": "Erez - Natural Israeli Hebrew",
+   "accent": "he-standard",
+   "why": "Native Israeli, middle-aged, natural easygoing conversational delivery."
+  }
+ },
+ "ko": {
+  "narrator": {
+   "voice_id": "DlU3oDWG5pC5PBITbfga",
+   "name": "Sori – E-Learning, Financial & Documentary Narration",
+   "accent": "ko-seoul",
+   "why": "Seoul accent, middle-aged, warm, clear, calm; built for e-learning and corporate training."
+  },
+  "narrator_backup": {
+   "voice_id": "0oqpliV6dVSr9XomngOW",
+   "name": "Jini - Warm & Intelligent Korean Female",
+   "accent": "ko-standard",
+   "why": "Standard Korean, middle-aged, warm and clear, stable on long scripts; educational series."
+  },
+  "coach": {
+   "voice_id": "5LbhUNiU0e2s8EafwnT5",
+   "name": "Rowan - Warm and Gentle Korean Voice",
+   "accent": "ko-standard",
+   "why": "Middle-aged, standard Korean pronunciation, warm, friendly, natural everyday-conversation delivery."
+  },
+  "coach_backup": {
+   "voice_id": "pb3lVZVjdFWbkhPKlelB",
+   "name": "Harry Kim - conversational",
+   "accent": "ko-standard",
+   "why": "Middle-aged, steady, soft, natural conversational voice; widely used."
+  }
+ },
+ "ms": {
+  "narrator": {
+   "voice_id": "vRaj2Gd0mefB1EU96ua2",
+   "name": "Syalala",
+   "accent": "ms-malaysian",
+   "why": "Mid-30s woman with natural Malaysian Malay accent; warm, clear, friendly yet professional, for narration and educational content."
+  },
+  "narrator_backup": {
+   "voice_id": "GRrjXNxBiQvkZ37pgMw0",
+   "name": "Aisyah - Customer Care Agent",
+   "accent": "ms-malaysian",
+   "why": "Malaysian Malay, warm, polite, calm and easy to follow; customer-care voice rather than narrator, age not stated (weaker)."
+  },
+  "coach": {
+   "voice_id": "Wc6X61hTD7yucJMheuLN",
+   "name": "Faizal - Conversational Bahasa Melayu & English",
+   "accent": "ms-malaysian",
+   "why": "40-year-old Malay man from Malaysia, middle-aged, conversational and narration; description is brief."
+  },
+  "coach_backup": {
+   "voice_id": "lvNyQwaZPcGFiNUWWiVa",
+   "name": "Johari – Friendly Malay Voice for Customer Care",
+   "accent": "ms-malaysian",
+   "why": "Malaysian Malay, warm, clear, relatable and trustworthy; lists onboarding; age not stated (weaker)."
+  }
+ },
+ "de": {
+  "narrator": {
+   "voice_id": "rKiu7lQ4c5P3az3745s3",
+   "name": "Carla Blum - Voice Agent & E-Learning for Businesses",
+   "accent": "de-standard",
+   "why": "Native German, middle-aged, warm, calm, neutral and friendly; made for e-learning and explainer content."
+  },
+  "narrator_backup": {
+   "voice_id": "8wPhfH9uUzEMHTmRkoAR",
+   "name": "Irene middle aged german explainer elearning",
+   "accent": "de-standard",
+   "why": "German native, neutral accent, clear, warm, professional; e-learning and corporate training."
+  },
+  "coach": {
+   "voice_id": "z1EhmmPwF0ENGYE8dBE6",
+   "name": "Christian Plasa - Conversational v2 Clean",
+   "accent": "not labelled (German speaker; returned under de + middle_aged filters)",
+   "why": "Natural, friendly, warm conversational mid-register voice, widely used; accent label missing so confirm Hochdeutsch on preview."
+  },
+  "coach_backup": {
+   "voice_id": "MMwckqU477oQxnAk1SgA",
+   "name": "Ben - Conversational Voice",
+   "accent": "de-standard",
+   "why": "Middle-aged, standard German, calm, relaxed, human conversational flow; pleasant over long listening."
+  }
+ },
+ "ja": {
+  "narrator": {
+   "voice_id": "EGPLqH9Wz2tNLu58EJVR",
+   "name": "Sakura – Professional Japanese Narration",
+   "accent": "ja-standard",
+   "why": "Standard Japanese, clear, calm, trustworthy with balanced warmth; lists corporate videos and e-learning; widely used."
+  },
+  "narrator_backup": {
+   "voice_id": "oRjJxMXs2RKFFbRt3qwK",
+   "name": "Hana - Clear Japanese Narrator",
+   "accent": "ja-standard",
+   "why": "Native Japanese, calm, warm, steady pace for e-learning and corporate training; description says best results with Eleven v3."
+  },
+  "coach": {
+   "voice_id": "8zFFBbtAT2eoznLuzUMT",
+   "name": "Ryu - Natural Japanese Male Conversation",
+   "accent": "ja-kanto",
+   "why": "Middle-aged, Kanto (Tokyo-area) accent, natural, friendly, calm everyday-conversation voice."
+  },
+  "coach_backup": {
+   "voice_id": "AYFJOmHxRJdmf572TQ7R",
+   "name": "Tatsuki",
+   "accent": "ja-kanto",
+   "why": "Japanese man in his 40s, Kanto accent, calm trustworthy tone for training sessions and briefings; slightly more formal."
+  }
+ },
+ "zh-CN": {
+  "narrator": {
+   "voice_id": "8RCmdqih4CKjJ7Bd3ZxT",
+   "name": "Ladaisy - Clear Mandarin Explainer",
+   "accent": "zh-standard",
+   "why": "native standard Mandarin, e-learning and localization"
+  },
+  "coach": {
+   "voice_id": "W8lBaQb9YIoddhxfQNLP",
+   "name": "Siqi Liu – Calm, Warm and Gentle",
+   "accent": "zh-beijing-mandarin",
+   "why": "calm warm middle-aged male, natural articulation"
+  },
+  "coach_backup": {
+   "voice_id": "vZZLclMx4wouUtKBRfZn",
+   "name": "Jin from Singapore",
+   "accent": "zh-standard",
+   "why": "warm casual male"
+  }
+ },
+ "zh-TW": {
+  "narrator": {
+   "voice_id": "GtmTpQCao3r0Mlh20d92",
+   "name": "Kate - Clear & Warm Taiwan Mandarin",
+   "accent": "zh-taiwan-mandarin",
+   "why": "Taiwan Mandarin, e-learning"
+  },
+  "narrator_backup": {
+   "voice_id": "Z8Aisvg1z70p27kGvkZZ",
+   "name": "Ling – Steady and Grounded",
+   "accent": "zh-taiwan-mandarin",
+   "why": "calm educational"
+  },
+  "coach": {
+   "voice_id": "BrbEfHMQu0fyclQR7lfh",
+   "name": "Kevin Tu",
+   "accent": "zh-taiwan-mandarin",
+   "why": "adult Taiwanese Mandarin male"
+  }
+ }
+}

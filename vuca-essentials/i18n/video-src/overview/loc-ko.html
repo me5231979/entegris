@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>film</title>
+<style>
+@font-face{font-family:'RC';font-weight:300;src:url(fonts/roboto-condensed-latin-300-normal.woff2) format('woff2');}
+@font-face{font-family:'RC';font-weight:400;src:url(fonts/roboto-condensed-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'RC';font-weight:700;src:url(fonts/roboto-condensed-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'OS';font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'OS';font-weight:600;src:url(fonts/open-sans-latin-600-normal.woff2) format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#1b1c17}
+#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#1b1c17;color:#fff;font-family:OS,sans-serif}
+.bg{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;opacity:0;transform-origin:58% 52%;will-change:transform,opacity}
+.scrim{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#1b1c17 0%,#1b1c17 9%,rgba(27,28,23,.95) 27%,rgba(27,28,23,.6) 40%,rgba(27,28,23,0) 54%)}
+.flash{position:absolute;inset:0;background:#B31A1B;opacity:0;mix-blend-mode:screen}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.eyebrow{font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:30px;color:#ECE9E7}
+.eyebrow b{color:#fff;background:#B31A1B;padding:2px 14px 4px;margin-right:16px;letter-spacing:.06em}
+.num{font-family:RC,sans-serif;font-weight:700;font-size:210px;line-height:.9;color:#B31A1B}
+.step{font-family:RC,sans-serif;font-weight:700;font-size:96px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.h1{font-family:RC,sans-serif;font-weight:300;font-size:80px;line-height:1.1}
+i{font-style:normal}
+.cond{font-family:RC,sans-serif;font-weight:300;font-size:112px;line-height:1}
+.verb{font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;font-size:126px;line-height:1.02;color:#fff}
+.rule{height:6px;background:#B31A1B;transform-origin:left center}
+.rule.teal{background:#5FB3D1}
+.body{font-size:34px;line-height:1.35;font-weight:400;color:#F5F1EB}
+.li{display:flex;gap:20px;align-items:baseline;font-size:34px;line-height:1.25;font-weight:600;color:#fff}
+.li span.n{font-family:RC,sans-serif;font-weight:700;font-size:34px;color:#5FB3D1;min-width:34px}
+.li span.d{width:14px;height:14px;background:#5FB3D1;flex:none;transform:translateY(-4px)}
+.center{left:0;right:0;text-align:center}
+.big{font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;font-size:176px;line-height:1}
+.row3{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:84px}
+.row3 .el{position:relative}
+.tile{position:absolute;width:468px;height:304px;overflow:hidden;background:#000;opacity:0}
+.tile img{position:absolute;width:660px;left:-96px;top:-34px}
+.tile .shade{position:absolute;inset:0;background:#1b1c17}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:54px 22px 18px;background:linear-gradient(0deg,rgba(20,20,17,.95) 30%,rgba(20,20,17,0));}
+.tile .q{font-size:26px;font-weight:600;line-height:1.2}
+.tile .nm{font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:20px;color:#F2B9B9;margin-bottom:4px}
+.tile .chip{position:absolute;right:16px;top:16px;background:#2A6A83;color:#fff;font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:28px;padding:6px 18px 7px;opacity:0}
+.tile .ring{position:absolute;inset:0;border:5px solid #B31A1B;opacity:0}
+.track{display:flex;gap:28px;font-family:RC,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:21px;color:rgba(255,255,255,.42)}
+.track span{padding-top:12px;border-top:4px solid rgba(255,255,255,.22)}
+.track span.on{color:#fff;border-top-color:#B31A1B}
+.end{position:absolute;inset:0;background:#393630;opacity:0}
+.end img{position:absolute;left:50%;top:400px;width:360px;margin-left:-180px}
+.end .t1{position:absolute;left:0;right:0;top:650px;text-align:center;font-family:RC,sans-serif;font-weight:300;font-size:54px}
+.end .t2{position:absolute;left:0;right:0;top:728px;text-align:center}
+</style></head><body><div id="stage">
+
+<!-- backgrounds: data-a/b = visible window, data-fi/fo = fade seconds, data-z = zoom from,to, data-x = shift % from,to -->
+<img class="bg" id="bgBase"  src="img/base.jpg" data-a="0" data-b="2.85" data-fi="0.5" data-fo="0" data-z="1.03,1.09" data-x="0,0">
+<img class="bg" id="bgV0"    src="img/v.jpg"    data-a="2.85" data-b="12.2" data-fi="0" data-fo="0.5" data-z="1.10,1.16" data-x="0,0">
+
+<img class="bg" data-clip="vs" data-s="32.3" src="img/v.jpg" data-a="28.7" data-b="38.75" data-fi="0.45" data-fo="0.35" data-z="1.0,1.035" data-x="15,15">
+<img class="bg" data-clip="ue" data-s="42.1" src="img/u.jpg" data-a="38.4" data-b="48.55" data-fi="0.35" data-fo="0.35" data-z="1.0,1.035" data-x="15,15">
+<img class="bg" data-clip="cm" data-s="51.4" src="img/c.jpg" data-a="48.2" data-b="56.85" data-fi="0.35" data-fo="0.35" data-z="1.0,1.035" data-x="15,15">
+<img class="bg" data-clip="at" data-s="59.9" src="img/a.jpg" data-a="56.5" data-b="65.75" data-fi="0.35" data-fo="0.35" data-z="1.0,1.035" data-x="15,15">
+
+<img class="bg" src="img/tell.jpg"    data-a="65.4" data-b="78.15" data-fi="0.35" data-fo="0.35" data-z="1.0,1.06" data-x="15,15">
+<img class="bg" src="img/protect.jpg" data-a="77.8" data-b="85.45" data-fi="0.35" data-fo="0.35" data-z="1.0,1.05" data-x="15,15">
+<img class="bg" id="bgEnd" src="img/base.jpg" data-a="85.1" data-b="96.0" data-fi="0.4" data-fo="0.6" data-z="1.10,1.02" data-x="0,0">
+
+<div class="scrim" id="scrim"></div>
+<div class="flash" id="flash"></div>
+
+<!-- S0 cold open -->
+<div class="el eyebrow" style="left:110px;top:920px" data-in="0.3" data-out="2.75"><b>Line 3</b>A normal shift</div>
+<div class="el h1" style="left:110px;top:880px;font-size:92px" data-in="2.95" data-out="4.5" data-fx="pop">Then the plan changes.</div>
+
+<!-- S1 title -->
+<div class="el h1 center" style="top:236px;font-size:62px;padding:0 330px" data-in="5.0" data-out="11.6">When work gets difficult, team leaders make three moves.</div>
+<div class="row3" style="top:500px"><div class="el big" data-in="8.75" data-out="11.6" data-fx="pop">Ask.</div><div class="el big" data-in="9.75" data-out="11.6" data-fx="pop">Match.</div><div class="el big" data-in="10.8" data-out="11.6" data-fx="pop">Tell.</div></div>
+<div class="el rule" style="left:480px;top:712px;width:960px" data-in="8.75" data-out="11.6" data-fx="wipe" data-d="2.4"></div>
+
+<!-- S2 ask + S3 match intro : tiles -->
+<div class="tile" id="t1" style="left:912px;top:206px"><img src="img/v.jpg"><div class="shade"></div><div class="cap"><div class="nm">Volatility</div><div class="q">The speed of change?</div></div><div class="ring"></div><div class="chip">Stabilize</div></div>
+<div class="tile" id="t2" style="left:1404px;top:206px"><img src="img/u.jpg"><div class="shade"></div><div class="cap"><div class="nm">Uncertainty</div><div class="q">Missing information?</div></div><div class="ring"></div><div class="chip">Explore</div></div>
+<div class="tile" id="t3" style="left:912px;top:534px"><img src="img/c.jpg"><div class="shade"></div><div class="cap"><div class="nm">Complexity</div><div class="q">Too many connected parts?</div></div><div class="ring"></div><div class="chip">Simplify</div></div>
+<div class="tile" id="t4" style="left:1404px;top:534px"><img src="img/a.jpg"><div class="shade"></div><div class="cap"><div class="nm">Ambiguity</div><div class="q">No single clear answer?</div></div><div class="ring"></div><div class="chip">Test</div></div>
+
+<div class="el num" style="left:104px;top:196px" data-in="12.1" data-out="26.2">1</div>
+<div class="el step" style="left:214px;top:246px" data-in="12.2" data-out="26.2">Ask</div>
+<div class="el eyebrow" style="left:110px;top:430px" data-in="12.5" data-out="26.2">First, ask one question</div>
+<div class="el h1" style="left:110px;top:492px;width:740px" data-in="14.85" data-out="26.2">What is making this situation difficult right now?</div>
+<div class="el rule" style="left:110px;top:842px;width:300px" data-in="15.3" data-out="26.2" data-fx="wipe"></div>
+
+<div class="el num" style="left:104px;top:196px" data-in="26.4" data-out="28.75">2</div>
+<div class="el step" style="left:232px;top:246px" data-in="26.45" data-out="28.75">Match</div>
+<div class="el h1" style="left:110px;top:470px;width:740px" data-in="26.6" data-out="28.75">Then match your response to the answer.</div>
+<div class="el rule teal" style="left:110px;top:738px;width:300px" data-in="26.9" data-out="28.75" data-fx="wipe"></div>
+
+<!-- S4..S7 condition to response -->
+<!-- V -->
+<div class="el eyebrow" style="left:110px;top:210px" data-in="29.1" data-out="38.5"><b>2 Match</b>If things are changing fast</div>
+<div class="el cond" style="left:106px;top:286px" data-in="30.9" data-out="38.5">Volatility</div>
+<div class="el rule" style="left:110px;top:424px;width:210px" data-in="31.1" data-out="38.5" data-fx="wipe"></div>
+<div class="el verb" style="left:104px;top:452px" data-in="32.55" data-out="38.5" data-fx="pop">Stabilize.</div>
+<div class="el li" style="left:110px;top:668px" data-in="34.2" data-out="38.5"><span class="d"></span>Say what changed</div>
+<div class="el li" style="left:110px;top:728px" data-in="35.3" data-out="38.5"><span class="d"></span>Say what did not</div>
+<div class="el li" style="left:110px;top:788px" data-in="36.3" data-out="38.5"><span class="d"></span>Name one priority for now</div>
+<!-- U -->
+<div class="el eyebrow" style="left:110px;top:210px" data-in="38.8" data-out="48.3"><b>2 Match</b>If information is missing</div>
+<div class="el cond" style="left:106px;top:286px" data-in="40.6" data-out="48.3">Uncertainty</div>
+<div class="el rule" style="left:110px;top:424px;width:210px" data-in="40.8" data-out="48.3" data-fx="wipe"></div>
+<div class="el verb" style="left:104px;top:452px" data-in="42.4" data-out="48.3" data-fx="pop">Explore.</div>
+<div class="el li" style="left:110px;top:668px" data-in="44.0" data-out="48.3"><span class="d"></span>Separate facts from guesses</div>
+<div class="el li" style="left:110px;top:728px" data-in="46.1" data-out="48.3"><span class="d"></span>List the open questions</div>
+<!-- C -->
+<div class="el eyebrow" style="left:110px;top:210px" data-in="48.6" data-out="56.6"><b>2 Match</b>If many parts are connected</div>
+<div class="el cond" style="left:106px;top:286px" data-in="50.2" data-out="56.6">Complexity</div>
+<div class="el rule" style="left:110px;top:424px;width:210px" data-in="50.4" data-out="56.6" data-fx="wipe"></div>
+<div class="el verb" style="left:104px;top:452px" data-in="51.65" data-out="56.6" data-fx="pop">Simplify.</div>
+<div class="el li" style="left:110px;top:668px" data-in="53.1" data-out="56.6"><span class="d"></span>Agree on the outcome</div>
+<div class="el li" style="left:110px;top:728px" data-in="54.5" data-out="56.6"><span class="d"></span>Agree who owns each step</div>
+<!-- A -->
+<div class="el eyebrow" style="left:110px;top:210px" data-in="56.9" data-out="65.5"><b>2 Match</b>If there is no clear answer</div>
+<div class="el cond" style="left:106px;top:286px" data-in="58.6" data-out="65.5">Ambiguity</div>
+<div class="el rule" style="left:110px;top:424px;width:210px" data-in="58.8" data-out="65.5" data-fx="wipe"></div>
+<div class="el verb" style="left:104px;top:452px" data-in="60.2" data-out="65.5" data-fx="pop">Test.</div>
+<div class="el li" style="left:110px;top:668px" data-in="61.3" data-out="65.5"><span class="d"></span>Try one small, safe step</div>
+<div class="el li" style="left:110px;top:728px" data-in="63.3" data-out="65.5"><span class="d"></span>Measure the result</div>
+
+<div class="el track" id="track" style="left:110px;top:940px" data-in="29.3" data-out="65.5"><span>Volatility</span><span>Uncertainty</span><span>Complexity</span><span>Ambiguity</span></div>
+
+<!-- S8 tell -->
+<div class="el num" style="left:104px;top:120px" data-in="65.9" data-out="77.9">3</div>
+<div class="el step" style="left:232px;top:170px" data-in="65.95" data-out="77.9">Tell</div>
+<div class="el h1" style="left:110px;top:340px;font-size:60px;width:700px" data-in="66.5" data-out="77.9">Tell your team five things.</div>
+<div class="el rule teal" style="left:110px;top:434px;width:300px" data-in="66.9" data-out="77.9" data-fx="wipe"></div>
+<div class="el li" style="left:110px;top:480px" data-in="69.1" data-out="77.9"><span class="n">1</span>What we know</div>
+<div class="el li" style="left:110px;top:548px" data-in="70.4" data-out="77.9"><span class="n">2</span>What we do not know yet</div>
+<div class="el li" style="left:110px;top:616px" data-in="72.25" data-out="77.9"><span class="n">3</span>The priority right now</div>
+<div class="el li" style="left:110px;top:684px" data-in="74.1" data-out="77.9"><span class="n">4</span>What happens next</div>
+<div class="el li" style="left:110px;top:752px" data-in="75.85" data-out="77.9"><span class="n">5</span>When the next update is</div>
+
+<!-- S9 protect -->
+<div class="el eyebrow" style="left:110px;top:300px" data-in="78.3" data-out="85.2"><b>Always</b>Through all of it</div>
+<div class="el h1" style="left:110px;top:372px;width:640px;font-size:74px" data-in="79.3" data-out="85.2">Protect safety and quality.</div>
+<div class="el rule" style="left:110px;top:574px;width:300px" data-in="79.8" data-out="85.2" data-fx="wipe"></div>
+<div class="el body" style="left:110px;top:616px;width:640px" data-in="81.85" data-out="85.2">If a decision is not yours to make, escalate it.</div>
+
+<!-- S10 close -->
+<div class="el h1 center" style="top:250px;font-size:68px;padding:0 300px" data-in="85.7" data-out="94.9">Create enough clarity for your team to move responsibly.</div>
+<div class="row3" style="top:560px"><div class="el big" data-in="89.85" data-out="94.9" data-fx="pop">Ask.</div><div class="el big" data-in="91.95" data-out="94.9" data-fx="pop">Match.</div><div class="el big" data-in="94.15" data-out="95.4" data-fx="pop">Tell.</div></div>
+<div class="el rule" style="left:480px;top:772px;width:960px" data-in="89.85" data-out="95.2" data-fx="wipe" data-d="4.6"></div>
+
+<div class="end" id="end"><img src="entegris-logo-white.png" alt=""><div class="t1">VUCA for Team Leaders</div><div class="t2 eyebrow">Essentials</div></div>
+
+</div>
+<script>
+var FPS=24, DUR=99.0;
+function clamp(x){return x<0?0:x>1?1:x;}
+function eo(x){x=clamp(x);return 1-Math.pow(1-x,3);}
+function eio(x){x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function back(x){x=clamp(x);var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}
+var els=[].slice.call(document.querySelectorAll('.el'));
+var bgs=[].slice.call(document.querySelectorAll('.bg'));
+var tiles=[1,2,3,4].map(function(i){return document.getElementById('t'+i);});
+var TQ=[18.45,20.38,22.24,23.94];      // each tile lights up
+var TC=[26.75,27.05,27.35,27.65];      // response chips
+var TRK=[[29.1,38.6],[38.6,48.4],[48.4,56.7],[56.7,65.6]];
+var cur={};
+function setSrc(img,src){
+  if(cur[img.dataset.k]===src) return null;
+  cur[img.dataset.k]=src; img.src=src;
+  return img.decode().catch(function(){});
+}
+bgs.forEach(function(b,i){b.dataset.k='b'+i; b.dataset.still=b.getAttribute('src');});
+window.render=function(t){
+  var waits=[];
+  // backgrounds
+  bgs.forEach(function(b){
+    var a=+b.dataset.a, e=+b.dataset.b, fi=+b.dataset.fi, fo=+b.dataset.fo;
+    var o=0;
+    if(t>=a && t<e){ o = (fi?clamp((t-a)/fi):1) * (fo?clamp((e-t)/fo):1); }
+    b.style.opacity=o;
+    if(o<=0) return;
+    var z=b.dataset.z.split(',').map(Number), x=b.dataset.x.split(',').map(Number);
+    var p=(t-a)/(e-a), zz=z[0]+(z[1]-z[0])*p, xx=x[0]+(x[1]-x[0])*p;
+    var tr='translateX('+xx+'%) scale('+zz+')', fl='';
+    if(b.id==='bgV0'){
+      var k=t-2.85;                              // impact shake then blur down under the title
+      if(k<0.5){ var d=(1-k/0.5); tr='translate('+(Math.sin(k*70)*14*d)+'px,'+(Math.cos(k*55)*9*d)+'px) scale('+zz+')'; }
+      var bl=eio((t-4.4)/0.9);
+      fl='blur('+(bl*14)+'px) brightness('+(1-bl*0.62)+')';
+    }
+    if(b.id==='bgEnd'){ var b2=eio((t-85.2)/1.2); fl='blur('+(b2*12)+'px) brightness('+(1-b2*0.6)+')'; }
+    b.style.transform=tr; b.style.filter=fl;
+    if(b.dataset.clip){
+      var s=+b.dataset.s, f=Math.floor((t-s)*FPS)+1, src;
+      if(f<1) src=b.dataset.still; else { if(f>121) f=121; src='frames/'+b.dataset.clip+'/'+('00'+f).slice(-3)+'.jpg'; }
+      var w=setSrc(b,src); if(w) waits.push(w);
+    }
+  });
+  // flash on the cut
+  var fk=t-2.85; document.getElementById('flash').style.opacity = (fk>=0&&fk<0.45)? 0.55*(1-fk/0.45):0;
+  // left scrim for the split scenes
+  var sc=0; if(t>=28.7&&t<85.45) sc=clamp((t-28.7)/0.45)*clamp((85.45-t)/0.35);
+  document.getElementById('scrim').style.opacity=sc;
+  // text elements
+  els.forEach(function(el){
+    var a=+el.dataset.in, e=+el.dataset.out, fx=el.dataset.fx||'rise';
+    var pi=(t-a)/0.5, po=(t-e)/0.3;
+    if(pi<=0||po>=1){ el.style.opacity=0; return; }
+    var o=eo(pi)*(1-eo(po)), tr='';
+    if(fx==='rise') tr='translateY('+((1-eo(pi))*34 - eo(po)*14)+'px)';
+    else if(fx==='pop'){ var s=0.82+0.18*back((t-a)/0.42); tr='scale('+s+')'; el.style.transformOrigin='left bottom'; o=eo((t-a)/0.22)*(1-eo(po)); }
+    else if(fx==='wipe'){ var d=+(el.dataset.d||0.6); tr='scaleX('+eio((t-a)/d)+')'; o=(1-eo(po)); }
+    el.style.opacity=o; el.style.transform=tr;
+  });
+  // progress track
+  var spans=document.querySelectorAll('#track span');
+  TRK.forEach(function(r,i){ spans[i].className=(t>=r[0]&&t<r[1])?'on':''; });
+  // tiles
+  tiles.forEach(function(tl,i){
+    var a=12.5+i*0.14, e=28.75, o=0;
+    if(t>a&&t<e+0.3) o=eo((t-a)/0.5)*(1-eo((t-e)/0.3));
+    tl.style.opacity=o;
+    tl.style.transform='translateY('+((1-eo((t-a)/0.5))*40)+'px)';
+    var lit=eo((t-TQ[i])/0.45);
+    tl.querySelector('.shade').style.opacity=0.72*(1-lit);
+    tl.querySelector('img').style.filter='grayscale('+(1-lit)+')';
+    tl.querySelector('img').style.transform='scale('+(1+0.05*clamp((t-TQ[i])/8))+')';
+    tl.querySelector('.cap').style.opacity=lit;
+    var rk=(t-TQ[i]); tl.querySelector('.ring').style.opacity=(rk>0&&rk<1.6)?(1-eio((rk-0.9)/0.7)):0;
+    var ck=(t-TC[i]); var ch=tl.querySelector('.chip'); ch.style.opacity=eo(ck/0.25); ch.style.transform='scale('+(0.8+0.2*back(ck/0.4))+')';
+  });
+  // end card
+  document.getElementById('end').style.opacity=eio((t-95.3)/0.7);
+  return Promise.all(waits).then(function(){ return new Promise(function(r){ requestAnimationFrame(function(){ r(true); }); }); });
+};
+window.ready=Promise.all([document.fonts.ready].concat([].slice.call(document.images).map(function(i){return i.decode().catch(function(){});})));
+</script>
+<style>
+@font-face{font-family:'LF';font-weight:100 900;src:url(fonts/NotoSansKR.ttf) format('truetype');}
+#stage, .eyebrow, .num, .step, .h1, .cond, .verb, .big, .tile .nm, .tile .chip, .track, .end .t1, .li span.n { font-family: RC, LF, sans-serif; }
+#stage { font-family: OS, LF, sans-serif; }
+.h1, .body, .tile .q { text-wrap: balance; word-break: keep-all; }
+.eyebrow, .track, .tile .nm, .step { letter-spacing: .06em; } .h1 { font-weight: 400; } .cond { font-weight: 400; } .h1, .body, .cond { text-shadow: 0 1px 2px rgba(0,0,0,.5), 0 0 16px rgba(0,0,0,.55); }
+</style>
+<script>
+(function(){
+var L = {"Line 3": "3라인", "A normal shift": "평소와 같은 근무", "Then the plan changes.": "그러다 계획이 바뀝니다.", "When work gets difficult, team leaders make three moves.": "일이 어려워지면 팀 리더는 세 가지 행동을 합니다.", "Ask.": "묻기.", "Match.": "맞추기.", "Tell.": "알리기.", "Volatility": "변동성", "The speed of change?": "변화의 속도 때문인가?", "Stabilize": "안정화", "Uncertainty": "불확실성", "Missing information?": "정보가 부족해서인가?", "Explore": "탐색", "Complexity": "복잡성", "Too many connected parts?": "얽힌 것이 너무 많아서인가?", "Simplify": "단순화", "Ambiguity": "모호성", "No single clear answer?": "딱 떨어지는 답이 없어서인가?", "Test": "테스트", "Ask": "묻기", "First, ask one question": "먼저 한 가지를 묻습니다", "What is making this situation difficult right now?": "지금 이 상황은 무엇 때문에 어려운가?", "Match": "맞추기", "Then match your response to the answer.": "그다음, 그 답에 대응을 맞춥니다.", "2 Match": "2 맞추기", "If things are changing fast": "상황이 빠르게 바뀌고 있다면", "Stabilize.": "안정화하세요.", "Say what changed": "바뀐 것을 말합니다", "Say what did not": "바뀌지 않은 것을 말합니다", "Name one priority for now": "지금 최우선 과제 하나를 말합니다", "If information is missing": "정보가 부족하다면", "Explore.": "탐색하세요.", "Separate facts from guesses": "사실과 추측을 구분합니다", "List the open questions": "아직 남은 질문을 적습니다", "If many parts are connected": "여러 가지가 서로 얽혀 있다면", "Simplify.": "단순화하세요.", "Agree on the outcome": "원하는 결과에 합의합니다", "Agree who owns each step": "단계별 담당자에 합의합니다", "If there is no clear answer": "분명한 답이 없다면", "Test.": "테스트하세요.", "Try one small, safe step": "작고 안전한 시도를 하나 해 봅니다", "Measure the result": "결과를 측정합니다", "Tell": "알리기", "Tell your team five things.": "팀에 다섯 가지를 알립니다.", "What we know": "우리가 아는 것", "What we do not know yet": "아직 모르는 것", "The priority right now": "지금 최우선 과제", "What happens next": "다음에 할 일", "When the next update is": "다음 공유 시간", "Always": "언제나", "Through all of it": "이 모든 과정에서", "Protect safety and quality.": "안전과 품질을 지키세요.", "If a decision is not yours to make, escalate it.": "내 권한 밖의 결정이면 결정권자에게 올리세요.", "Create enough clarity for your team to move responsibly.": "팀이 책임 있게 움직일 수 있을 만큼 상황을 분명히 하세요.", "VUCA for Team Leaders": "팀 리더를 위한 VUCA", "Essentials": "핵심 과정", "TEAM LEADER": "팀 리더", "Arif": "아리프", "WHAT HELPS ON A HARD DAY": "힘든 날 도움이 되는 것", "A way to think. A clear message.": "생각하는 방법. 분명한 메시지.", "ASK FIRST": "먼저 묻기", "What is making this hard right now?": "지금 무엇 때문에 어려운가?", "IS IT": "어느 쪽인가", "Changing fast?": "빠르게 바뀌고 있는가?", "Information missing?": "정보가 부족한가?", "Too many things connected?": "얽힌 것이 너무 많은가?", "No clear answer?": "분명한 답이 없는가?", "NAME IT FIRST": "먼저 이름 붙이기", "Then give one clear message": "그다음, 분명한 메시지 하나", "ONE RESPONSE FOR EVERYTHING": "무슨 일이든 한 가지 대응", "“Work faster”": "“더 빨리 하자”", "“Wait for more information”": "“정보를 더 기다리자”", "CHANGING FAST": "빠르게 바뀌고 있다면", "INFORMATION MISSING": "정보가 부족하다면", "TOO MANY CONNECTED PARTS": "얽힌 것이 너무 많다면", "NO CLEAR ANSWER": "분명한 답이 없다면", "WHATEVER YOU PICK": "무엇을 고르든", "Safety and quality come first": "안전과 품질이 먼저입니다", "YOUR UPDATE": "상황 공유", "Short. Same order every time.": "짧게. 늘 같은 순서로.", "1 OF 5": "1 / 5", "2 OF 5": "2 / 5", "3 OF 5": "3 / 5", "4 OF 5": "4 / 5", "5 OF 5": "5 / 5", "PART 2 IS THE HARD ONE": "어려운 건 두 번째", "“I do not know yet.” Say it anyway.": "“아직 모릅니다.” 그래도 말하세요.", "PART 5": "다섯 번째", "Give a time. Then keep it.": "시간을 알려 주세요. 그리고 지키세요.", "MOVE 1": "행동 1", "Ask what is making it difficult": "무엇 때문에 어려운지 묻기", "MOVE 2": "행동 2", "Match your response": "그 답에 대응 맞추기", "MOVE 3": "행동 3", "Tell your team five things": "팀에 다섯 가지 알리기", "THIS WEEK": "이번 주", "One normal huddle. Five-part update.": "평소 스탠딩 미팅 한 번. 다섯 항목 상황 공유.", "NOT YOURS TO DECIDE?": "내 권한 밖의 결정이면?", "Escalate it early": "일찍 결정권자에게 올리세요", "NEXT": "다음", "Write one action. Put it in your calendar.": "실천할 일 한 가지를 적어 캘린더에 넣으세요."}, PTS = [[0.0, 0.0], [0.35, 0.35], [3.73864, 2.818], [6.05068, 4.9], [9.947709999999999, 8.84], [13.1121, 12.1], [15.5735, 14.89], [18.491400000000002, 18.49], [20.2726, 20.4], [22.1274, 22.26], [24.329800000000002, 23.96], [27.7203, 26.374], [31.0499, 29.1], [34.5377, 32.71], [35.9712, 34.11], [41.3328, 38.8], [44.3562, 42.54], [45.6468, 43.94], [50.278600000000004, 48.369], [53.7907, 51.73], [55.2761, 53.05], [59.155100000000004, 56.633], [62.0934625, 60.29], [63.61878214285714, 61.22], [67.67008214285715, 65.9], [71.07908214285715, 69.16], [72.52678214285714, 70.43], [74.07268214285715, 72.3], [76.00808214285715, 74.16], [77.32518214285714, 75.92], [79.75358214285716, 78.3], [83.61058214285715, 81.7], [87.66628214285714, 85.6], [92.20638214285715, 89.89], [93.61193214285714, 91.98], [95.13018214285714, 94.22999999999999], [99.75368214285714, 99.0]], TOTAL = 99.75368214285714, RTL = false, EN = false;
+window.LOC = {missing: [], shrunk: [], overflow: []};
+function toOld(t){ for(var i=1;i<PTS.length;i++){ var a=PTS[i-1], b=PTS[i]; if(t<=b[0]) return a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0]); } return PTS[PTS.length-1][1]; }
+var base = window.render;
+var stage = document.getElementById('stage');
+window.TOTAL = TOTAL;
+function box(el){ var r = el.getBoundingClientRect(); return {w: r.width, h: r.height, l: r.left, r: r.right}; }
+function fs(el){ return parseFloat(getComputedStyle(el).fontSize); }
+function lh(el){ var c = getComputedStyle(el), v = parseFloat(c.lineHeight); return isNaN(v) ? fs(el)*1.2 : v; }
+var prep = window.ready.then(function(){
+  if(EN) return;
+  document.documentElement.lang = 'ko';
+  // the text boxes to fit, measured in English first
+  var fit = [].slice.call(document.querySelectorAll('.el:not(.rule):not(.num), .tile .nm, .tile .q, .tile .chip, #track span, .end .t1, .end .t2'));
+  var rows = [].slice.call(document.querySelectorAll('.row3'));
+  fit = fit.filter(function(e){ return !e.closest('.row3') && e.id !== 'track'; });
+  var m0 = fit.map(function(e){ var b = box(e); return {w: b.w, h: b.h, lines: Math.max(1, Math.round(b.h / lh(e))), f: fs(e)}; });
+  var r0 = rows.map(function(r){ return r.scrollWidth; });
+  // swap the words
+  var w = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT), n, todo = [];
+  while((n = w.nextNode())) todo.push(n);
+  todo.forEach(function(n){
+    var k = n.textContent.replace(/\s+/g, ' ').trim();
+    if(!k || /^\d+$/.test(k)) return;
+    if(L[k] === undefined){ window.LOC.missing.push(k); return; }
+    n.textContent = L[k];
+  });
+  if(RTL){
+    stage.style.direction = 'rtl';
+    var flip = document.createElement('div'); flip.style.cssText = 'position:absolute;inset:0;transform:scaleX(-1)';
+    [].slice.call(document.querySelectorAll('.bg, #scrim, #flash')).forEach(function(e){ flip.appendChild(e); });
+    stage.insertBefore(flip, stage.firstChild);
+    [].slice.call(document.querySelectorAll('.el, .tile')).forEach(function(e){
+      if(e.style.left && !e.style.right){ e.style.right = e.style.left; e.style.left = 'auto'; }
+    });
+  }
+  // fit: one-line boxes stay on one line inside the text column; taller boxes keep their English height
+  fit.forEach(function(e, i){
+    var m = m0[i], inTile = !!e.closest('.tile'), cap;
+    if(e.classList.contains('center') || e.closest('.end')){ cap = null; }
+    else if(inTile){ cap = e.classList.contains('chip') ? 330 : 424; }
+    else if(e.parentNode.id === 'track'){ cap = 260; }
+    else { var off = parseFloat(e.style.left === 'auto' ? e.style.right : e.style.left) || 110; cap = Math.max(m.w, 800 - off); }
+    if(m.lines === 1 && cap !== null && !(inTile && e.classList.contains('q'))) e.style.whiteSpace = 'nowrap';
+    var f = m.f, floor = m.f * 0.56, k = 0;
+    function bad(){ var b = box(e); return (cap !== null && e.style.whiteSpace === 'nowrap') ? Math.max(b.w, e.scrollWidth) > cap + 1 : b.h > Math.max(m.h, (inTile ? 2 : m.lines) * lh(e)) + 2; }
+    while(bad() && f > floor){ f -= 1; e.style.fontSize = f + 'px'; k++; }
+    if(k) window.LOC.shrunk.push((e.textContent||'').trim().slice(0, 40) + ' ' + m.f + '>' + f);
+    if(bad()) window.LOC.overflow.push((e.textContent||'').trim().slice(0, 60));
+  });
+  rows.forEach(function(r, i){
+    var kids = [].slice.call(r.children), f = fs(kids[0]), f0 = f;
+    kids.forEach(function(k){ k.style.whiteSpace = 'nowrap'; });
+    function wide(){ var a = kids[0].getBoundingClientRect(), b = kids[kids.length-1].getBoundingClientRect(); return Math.max(a.right, b.right) - Math.min(a.left, b.left); }
+    while(wide() > 1700 && f > f0 * 0.4){ f -= 2; kids.forEach(function(k){ k.style.fontSize = f + 'px'; }); }
+    if(f !== f0) window.LOC.shrunk.push('row ' + f0 + '>' + f);
+  });
+  var tr = document.getElementById('track');
+  (function(){ var f = fs(tr), f0 = f; tr.style.whiteSpace = 'nowrap'; while(tr.getBoundingClientRect().width > 780 && f > 12){ f -= 1; tr.style.fontSize = f + 'px'; } if(f !== f0) window.LOC.shrunk.push('track ' + f0 + '>' + f); })();
+  return document.fonts.ready;
+});
+window.ready = prep;
+window.render = function(t){
+  var p = base(toOld(t));
+  if(RTL){
+    [].slice.call(document.querySelectorAll('.el')).forEach(function(e){
+      if(e.dataset.fx === 'pop') e.style.transformOrigin = 'right bottom';
+      if(e.dataset.fx === 'wipe') e.style.transformOrigin = e.classList.contains('center') || !e.style.right ? 'center center' : 'right center';
+    });
+  }
+  return p;
+};
+})();
+</script>
+</body></html>

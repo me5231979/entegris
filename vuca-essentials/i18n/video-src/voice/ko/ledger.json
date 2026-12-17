@@ -1,0 +1,113 @@
+{
+ "coach-welcome": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "SwwAtYr6T9b1E7g6tME1",
+  "speech_session": "FJX29oYLPXD9QqN3uHi8",
+  "align_session": "U8ZcUfuPHieXYoHhagtn",
+  "credits": 108.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "coach-ask": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "tuGORO6NiuOdiHSmwNLV",
+  "speech_session": "0ipufrRfTQhk6qzBQjGm",
+  "align_session": "gZ6sVsWbTWycsOla5SFR",
+  "credits": 123.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "coach-match": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "5PRPMsclnSZxgrQQXF5f",
+  "speech_session": "3ufrMxaemkREU33Hdczl",
+  "align_session": "7jYauHwH7EZPbffICXQh",
+  "credits": 154.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "coach-tell": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "U0fA5qL5ebYdqpDR4Pyb",
+  "speech_session": "YpBnx8iGTG7kvd53mAan",
+  "align_session": "099NXY0rJ7NV1Yrnfps2",
+  "credits": 122.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "coach-close": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "PtNmXglV4yP70CVT9J9D",
+  "speech_session": "yM35Y44JH34WDl9lMiAr",
+  "align_session": "7KIl6nvWYOAsldIMrqZG",
+  "credits": 138.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "stabilize": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "Eqy1ljjydielTwXXKAjl",
+  "speech_session": "UDUbFDTSOK8VW5Cab4iS",
+  "align_session": "s8VUq7TfQoW6MvSILeHi",
+  "credits": 45.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "explore": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "NwDVIDfjEa3T8wTdL2kZ",
+  "speech_session": "qLl7Nx7Maeb35CEmymSX",
+  "align_session": "g8aqmH5pSqay9pinTamM",
+  "credits": 43.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "simplify": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "Yw1VqyZ0PfGAyCaJJAtK",
+  "speech_session": "m5IwgJfmnfKC4Pv1XgXN",
+  "align_session": "zZ5Lq4w4GjyToWRKlGFi",
+  "credits": 45.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "test": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "CsIr1vZEWz8T1uctEoWQ",
+  "speech_session": "FbXXxj6GpJ2A6D1IFVmx",
+  "align_session": "75LdaM8zxdaPQlPj7yFs",
+  "credits": 42.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ },
+ "overview": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "XdQKIcauzsCEQYHGgTXi",
+  "speech_session": "CTRcJNHPMOBKjrFS6KpA",
+  "align_session": null,
+  "credits": 304.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": true,
+  "why": "take 1: the word for volatility was heard as a non-word by the local recognizer"
+ },
+ "overview-take1": {
+  "flow_id": "Q1kBZyveJGScrwIKDqLM",
+  "speech_node": "bOM9K7nw2TApdi0cQUib",
+  "speech_session": "3RK6skYYM2vCyetzlR7W",
+  "align_session": "PGw1oP8vMNix9sHKOLaa",
+  "credits": 304.0,
+  "heard_node": null,
+  "heard_session": null,
+  "retake": false
+ }
+}

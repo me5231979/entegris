@@ -1,0 +1,92 @@
+{
+ "coach-welcome": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "DxWrc2zBvhA1QYGrPxBv",
+  "speech_session": "qJWLjQj7Kb9lgxyegtgS",
+  "credits": 216,
+  "align_session": "bVdzOhreS8dyYeA0vBgn",
+  "align_credits": 0
+ },
+ "coach-ask": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "0Nw4Uf7lTcbII2rWXVwI",
+  "speech_session": "SY38pjFASV1W0Y9mNjLT",
+  "credits": 308,
+  "align_session": "Da3tdatXeSwoBAGvaMzc",
+  "align_credits": 0
+ },
+ "coach-match": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "m62vMlvWcejL7zT0uCFl",
+  "speech_session": "eTLt30pyGcr7ZHy9VKWn",
+  "credits": 312,
+  "align_session": "64NQJZDwZwlLxNg7jeIG",
+  "align_credits": 0
+ },
+ "coach-tell": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "FgKLmBJox4e0B1e2PBeI",
+  "speech_session": "G4glM1keNji9meRuwTvn",
+  "credits": 293,
+  "align_session": "YSvYqTIDSH5J6t8JWuf1",
+  "align_credits": 0
+ },
+ "coach-close": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "TAPllXPxoSR52xSPcKhB",
+  "speech_session": "gvRlGlXRpq79VZlbdsvp",
+  "credits": 288,
+  "align_session": "n2qelgLIntfi3raxrECo",
+  "align_credits": 0
+ },
+ "stabilize": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "PjMqvWtXqzJ4TDyKF1hd",
+  "speech_session": "WniCWM2T2nSq1w8C8Us5",
+  "credits": 87,
+  "align_session": "fzbFYc0yF7aM0f0MCSLJ",
+  "align_credits": 0
+ },
+ "explore": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "zhO0yDjXfk9RPNi2qLi5",
+  "speech_session": "zlo9uZTLKyXtl56mwhTm",
+  "credits": 99,
+  "align_session": "YlXqiUhzd93t2CSXY8xZ",
+  "align_credits": 0
+ },
+ "simplify": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "erUOPdmujJWw1scPBQ8m",
+  "speech_session": "2pWnaxl0YvUTbdaQSBFj",
+  "credits": 103,
+  "align_session": "ujkTi3DLVjd0y0kvenPC",
+  "align_credits": 0
+ },
+ "test": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "IwWMiTDXJAd4xbaiKoKu",
+  "speech_session": "ve1x9kimDnMGm0MCWdmi",
+  "credits": 80,
+  "align_session": "oCRtJFYtZiLAo8QeZEIj",
+  "align_credits": 0
+ },
+ "overview": {
+  "retake": false,
+  "flow_id": "LPQhNGA7fDM8o8cHEBCq",
+  "speech_node": "CGmtWwPOalMb4QYf648m",
+  "speech_session": "0AswoOk30OPk7nAeiI3H",
+  "credits": 684,
+  "align_session": "74o3aSh2qOl8D7kdFx24",
+  "align_credits": 0
+ }
+}

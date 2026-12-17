@@ -1,0 +1,62 @@
+{
+ "coach-welcome": {
+  "voice": "coach",
+  "text": "Hallo, ich bin Arif. Ich leite ein Team in der Fertigung, genau wie Sie.\nSie sehen mich in diesem Kurs ein paar Mal.\nDurch jede Seite führt Sie eine Sprecherstimme. Von mir hören Sie dazu, wie es in der Fertigung aussieht.\nEins noch, bevor Sie anfangen. An einem harten Tag hat niemand auf alles eine Antwort.\nWas hilft, ist ein Weg, die Lage zu durchdenken, und eine klare Botschaft für Ihr Team.\nBeides bekommen Sie in den nächsten dreißig Minuten.",
+  "chars": 450,
+  "cues": 6
+ },
+ "coach-ask": {
+  "voice": "coach",
+  "text": "Bevor Sie weitermachen, noch eins aus der Fertigung.\nWenn eine Schicht schwierig wird, legen die meisten von uns sofort los.\nWir rufen jemanden an, wir ändern den Plan, wir machen mehr Druck.\nHalten Sie stattdessen zehn Sekunden inne und fragen Sie sich: Was macht es gerade schwierig?\nÄndert sich vieles schnell? Fehlen Informationen? Hängt zu viel zusammen?\nOder gibt es keine eindeutige Antwort? Jeder dieser Fälle braucht eine andere Reaktion.\nWenn Sie es zuerst benennen, fällt Ihnen der nächste Schritt leichter, und Ihr Team hört eine klare Botschaft.",
+  "chars": 558,
+  "cues": 7
+ },
+ "coach-match": {
+  "voice": "coach",
+  "text": "Diesen Fehler sehe ich am häufigsten: Wir nehmen für alles dieselbe Reaktion.\nBei manchen Führungskräften heißt sie: schneller arbeiten. Bei anderen: auf mehr Informationen warten.\nBeides ist manchmal richtig und meistens falsch.\nWenn sich vieles schnell ändert, braucht Ihr Team Halt. Stabilisieren.\nWenn Informationen fehlen, machen Sie sich auf die Suche. Erkunden.\nWenn zu viel zusammenhängt, machen Sie die Sache kleiner. Vereinfachen.\nUnd wenn niemand eine eindeutige Antwort hat, versuchen Sie es mit einem kleinen, sicheren Schritt. Testen.\nWofür Sie sich auch entscheiden: Sicherheit und Qualität gehen vor.",
+  "chars": 616,
+  "cues": 8
+ },
+ "coach-tell": {
+  "voice": "coach",
+  "text": "Wenn es schwierig wird, kommen lange Erklärungen bei den Leuten nicht mehr an.\nHalten Sie Ihr Update deshalb kurz, und immer in derselben Reihenfolge. Was wir wissen.\nWas wir noch nicht wissen. Was jetzt Priorität hat. Wie es weitergeht.\nUnd wann das nächste Update kommt. Der zweite Punkt ist der schwierige.\nDer Satz „Das weiß ich noch nicht“ kann sich wie Schwäche anfühlen. Sagen Sie ihn trotzdem.\nIhr Team vertraut Ihnen mehr, wenn Sie es offen aussprechen.\nUnd nennen Sie immer eine Uhrzeit für das nächste Update. Halten Sie sich dann auch daran.",
+  "chars": 553,
+  "cues": 7
+ },
+ "coach-close": {
+  "voice": "coach",
+  "text": "Jetzt kennen Sie die drei Schritte. Fragen Sie, was die Situation schwierig macht. Passen Sie Ihre Reaktion an.\nInformieren Sie Ihr Team in fünf Punkten. Warten Sie mit dem Ausprobieren nicht auf einen schlechten Tag.\nSuchen Sie sich diese Woche eine ganz normale Teamrunde aus und nutzen Sie dort das Fünf-Punkte-Update.\nBeim ersten Mal fühlt es sich noch langsam an. Beim dritten Mal rechnet Ihr Team schon damit.\nUnd was Sie nicht selbst entscheiden dürfen, eskalieren Sie früh.\nAuch das gehört zu guter Führung. Als Nächstes kommt Ihr Maßnahmenplan.\nSchreiben Sie eine Maßnahme auf und tragen Sie sie in Ihren Kalender ein.",
+  "chars": 627,
+  "cues": 7
+ },
+ "stabilize": {
+  "voice": "narrator",
+  "text": "Stabilisieren.\nWenn sich vieles schnell ändert: Volatilität.\nSagen Sie, was sich geändert hat.\nSagen Sie, was gleich bleibt.\nNennen Sie eine Priorität für den Moment und legen Sie den nächsten Checkpoint fest.",
+  "chars": 209,
+  "cues": 5
+ },
+ "explore": {
+  "voice": "narrator",
+  "text": "Erkunden.\nWenn Informationen fehlen: Ungewissheit.\nTrennen Sie Fakten von Vermutungen.\nListen Sie die offenen Fragen auf.\nSagen Sie, was Sie wissen, was Sie nicht wissen und wie es weitergeht.",
+  "chars": 192,
+  "cues": 5
+ },
+ "simplify": {
+  "voice": "narrator",
+  "text": "Vereinfachen.\nWenn vieles zusammenhängt: Komplexität.\nEinigen Sie sich auf das Ziel.\nBenennen Sie die Faktoren und die Beteiligten.\nVereinbaren Sie, wer welchen der nächsten Schritte übernimmt.",
+  "chars": 193,
+  "cues": 5
+ },
+ "test": {
+  "voice": "narrator",
+  "text": "Testen.\nWenn es keine eindeutige Antwort gibt: Mehrdeutigkeit.\nVersuchen Sie es mit einem kleinen, sicheren Schritt.\nMessen Sie das Ergebnis.\nWerten Sie es aus. Dann bessern Sie nach oder machen es zum Standard.",
+  "chars": 211,
+  "cues": 5
+ },
+ "overview": {
+  "voice": "narrator",
+  "text": "An Linie 3 läuft eine normale Schicht.\nDann ändert sich der Plan.\nWenn die Arbeit schwierig wird, gehen Teamleitungen in drei Schritten vor.\nFragen. Anpassen. Informieren.\nStellen Sie zuerst eine Frage.\nWas macht diese Situation gerade schwierig?\nÄndert sich vieles schnell?\nFehlen Informationen?\nHängt zu viel zusammen?\nOder gibt es keine eindeutige Antwort?\nDann passen Sie Ihre Reaktion an die Antwort an.\nWenn sich vieles schnell ändert, ist das Volatilität.\nStabilisieren.\nSagen Sie, was sich geändert hat und was gleich bleibt, und nennen Sie die eine Priorität für den Moment.\nWenn Informationen fehlen, ist das Ungewissheit.\nErkunden.\nTrennen Sie Fakten von Vermutungen und listen Sie die offenen Fragen auf.\nWenn vieles zusammenhängt, ist das Komplexität.\nVereinfachen.\nEinigen Sie sich auf das Ziel und darauf, wer welchen Schritt übernimmt.\nWenn es keine eindeutige Antwort gibt, ist das Mehrdeutigkeit.\nTesten.\nVersuchen Sie es mit einem kleinen, sicheren Schritt und messen Sie das Ergebnis.\nZum Schluss informieren Sie Ihr Team in fünf Punkten.\nWas wir wissen.\nWas wir noch nicht wissen.\nWas jetzt Priorität hat.\nWie es weitergeht.\nUnd wann Sie sich wieder melden.\nSchützen Sie bei alldem Sicherheit und Qualität.\nWas Sie nicht selbst entscheiden dürfen, eskalieren Sie.\nSorgen Sie für so viel Klarheit, dass Ihr Team verantwortungsvoll handeln kann.\nFragen.\nAnpassen.\nInformieren.",
+  "chars": 1395,
+  "cues": 35
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "coach-welcome": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "speech_node": "RUZcN9SjHtDCMng7imZB",
+  "speech_session": "6PHSqiXkoM4Cy6RtgCST",
+  "align_session": "5hCaUqfyG6fcc7yzTxCb",
+  "credits": 65,
+  "retake": false,
+  "heard_node": "L9Y1fekonCKZVNtwgPKf",
+  "heard_session": "xdQi9hB0F2XyDOLNRZaY",
+  "heard_transcribe_node": "pLq8gp8akuTsdkmihAhZ",
+  "heard_estimate_credits": "9.6",
+  "heard_credits_reported": "143",
+  "heard_note": "STOP: estimate_only said 9.6 credits (0.37/s) but the real transcription call reported 143 credits (5.5/s) for 26 s",
+  "heard_price_in_status": "142.56"
+ },
+ "coach-ask": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "Pc8Z95T1JrJ3Qi2Xfyv8",
+  "speech_session": "GZC7Ifuipk2ERRxcriWz",
+  "credits": 75,
+  "align_session": "gCnLuG1Ny4YYEFXAa2LB",
+  "align_node": "wZpBZSfSe0NktldNJLHU",
+  "align_credits_reported": "165",
+  "align_note": "alignment done before the rule change; 165 credits reported, usage reading could not confirm it",
+  "heard_node": "xBEyPl3WnAVLy0paVmgK"
+ },
+ "coach-match": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "kM5SR9pmhiiY6aNcVDsd",
+  "speech_session": "0KuHQj9vF6utlhzkcVW9",
+  "credits": 83,
+  "align_session": "9FSekbBR64yXgwVZ0VDu",
+  "align_node": "ranvecIHEecpPP9qN7fr",
+  "align_credits_reported": "0",
+  "heard_node": "118Z0UG6t2zSm7Sqp7s8"
+ },
+ "coach-tell": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "FIntkLnwoQmb5wjmYJeI",
+  "speech_session": "3wIaPUdksUsN0ZETbaSv",
+  "credits": 76,
+  "align_session": "xnoZhhmxbDmKqTHHy1Ba",
+  "align_node": "GoP9E9ct3wciPdpEU0Us",
+  "align_credits_reported": "0",
+  "heard_node": "bPyemDWv7HvZCsAZ2izN"
+ },
+ "coach-close": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "7fqVvT66nVv4kvQZ8ccd",
+  "speech_session": "b4am594SV2W61c1w4tKn",
+  "credits": 78,
+  "align_session": "qCbF8eQEP3hp7snedKS3",
+  "align_node": "gljUORfKCT0jlPZ9oCe1",
+  "align_credits_reported": "0",
+  "heard_node": "4hbxydy4WMnugN5qAnc2"
+ },
+ "stabilize": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "bNztptMd6WARhrjjRjg4",
+  "speech_session": "82yqaNx8ilQXuFSTUKq6",
+  "credits": 26,
+  "align_session": "tQq2QtGX20ItPoX4eSi9",
+  "align_node": "cI9PZatEpUl2zPPYrwQG",
+  "align_credits_reported": "0"
+ },
+ "explore": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "kwi5g62elFRlQgaKwSUu",
+  "speech_session": "DYBEKEXIhIUwGMMh4MmR",
+  "credits": 29,
+  "align_session": "04EOYeMuDfcsWqIUygJo",
+  "align_node": "AKuyH7i59zZYLWcg2moo",
+  "align_credits_reported": "0"
+ },
+ "simplify": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "bgf4M6sxOfzrew4vTjj9",
+  "speech_session": "a02Re8n7xT3wcwCaK8KU",
+  "credits": 28,
+  "align_session": "XhB9jXe4DIs1u5DS4cSC",
+  "align_node": "JXQKsgHfcc8BWfrek2HG",
+  "align_credits_reported": "0"
+ },
+ "test": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "UtzBfsCedtuEaEo8KbS0",
+  "speech_session": "O5SoM4uQM2LJluNKz5rX",
+  "credits": 26,
+  "align_session": "FqikDQQXEK86zMTjfFKx",
+  "align_node": "LN5xdhYeQvgbskgF031S",
+  "align_credits_reported": "0"
+ },
+ "overview": {
+  "flow_id": "nSXHoZmLRaMDcFNaEYuh",
+  "retake": false,
+  "speech_node": "BiT0w0ZvAC072mypcV7Y",
+  "speech_session": "rRddg61E0bsEn92gNC6n",
+  "credits": 199,
+  "align_session": "Y29LlmEg1abvxskGFqmw",
+  "align_node": "kTBl9FemlP70NP0ifTFj",
+  "align_credits_reported": "0"
+ }
+}

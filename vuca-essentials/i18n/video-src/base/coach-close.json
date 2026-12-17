@@ -1,0 +1,88 @@
+{
+ "len": 33.0,
+ "pic_len": 33.0,
+ "tail": 0.0,
+ "joins": [
+  15.0
+ ],
+ "poster": 0.9,
+ "size": [
+  960,
+  540
+ ],
+ "labels": [
+  {
+   "kicker": "MOVE 1",
+   "text": "Ask what is making it difficult",
+   "s": 2.9,
+   "e": 5.56
+  },
+  {
+   "kicker": "MOVE 2",
+   "text": "Match your response",
+   "s": 5.56,
+   "e": 7.26
+  },
+  {
+   "kicker": "MOVE 3",
+   "text": "Tell your team five things",
+   "s": 7.26,
+   "e": 9.88
+  },
+  {
+   "kicker": "THIS WEEK",
+   "text": "One normal huddle. Five-part update.",
+   "s": 11.82,
+   "e": 15.9
+  },
+  {
+   "kicker": "NOT YOURS TO DECIDE?",
+   "text": "Escalate it early",
+   "s": 21.1,
+   "e": 25.76
+  },
+  {
+   "kicker": "NEXT",
+   "text": "Write one action. Put it in your calendar.",
+   "s": 29.7,
+   "e": 32.95
+  }
+ ],
+ "cues": [
+  {
+   "s": 0.12,
+   "e": 6.7,
+   "text": "You have the three moves now. Ask what is making it difficult. Match your response."
+  },
+  {
+   "s": 7.22,
+   "e": 11.44,
+   "text": "Tell your team five things. Do not wait for a bad day to try them."
+  },
+  {
+   "s": 11.84,
+   "e": 15.0,
+   "text": "Pick one normal huddle this week, and use the five-part update."
+  },
+  {
+   "s": 15.3,
+   "e": 20.34,
+   "text": "It will feel slow the first time. By the third time, your team will expect it."
+  },
+  {
+   "s": 21.12,
+   "e": 24.86,
+   "text": "And if a decision is not yours to make, escalate it early."
+  },
+  {
+   "s": 25.58,
+   "e": 29.04,
+   "text": "That is part of leading well. Your action plan is next."
+  },
+  {
+   "s": 29.72,
+   "e": 32.64,
+   "text": "Write one action, and put it in your calendar."
+  }
+ ]
+}
