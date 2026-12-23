@@ -1108,6 +1108,42 @@ html.sim-open{ overflow:hidden; }
 /* ---- progress bars change at once (a width is never animated) ---- */
 .prog-fill, .pbar .fill{ transition:none; }
 
+/* ---- second audit ---- */
+/* The scroll hint is a strip of its own between the page and the bottom bar. The page area ends
+   above it, so the hint never sits on top of page text. */
+html.paged main#main.more{ bottom:calc(var(--bar-h) + 28px); }
+#pgMore{ position:fixed; right:0; left:0; bottom:var(--bar-h); height:28px; justify-content:center; padding:0; background:#4F4B45; color:#fff; }
+
+/* A quiz question sits inside its box. As a plain legend it straddled the top border, and a
+   two-line question on a phone had the border running through it. */
+.qz legend{ float:right; width:100%; padding:0; margin-bottom:4px; }
+.qz legend + *{ clear:both; }
+
+/* The belief is one statement, so it holds the middle of its page at a size to match. */
+html.paged .page:has(> .manifesto){ display:flex; flex-direction:column; }
+html.paged .page > .manifesto{ flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; padding:32px 0; }
+.creed{ font-size:clamp(1.5rem, 1.1rem + 2.2vw, 3rem); line-height:1.25; max-width:26ch; }
+.creed-src{ max-width:60ch; font-size:.95rem; }
+
+/* Touch: every control is at least 44px in each direction on a phone or tablet. */
+@media (max-width:760px), (pointer:coarse){
+  .film-bar button, .film-sm .film-bar button{ min-height:44px; }
+  .film-tx summary, .coach-tx summary{ min-height:44px; display:flex; align-items:center; gap:8px; }
+  .film-tx summary::before, .coach-tx summary::before{ content:''; flex:none; border-style:solid; border-width:5px 7px 5px 0; border-color:transparent currentColor transparent transparent; }
+  .film-tx[open] summary::before, .coach-tx[open] summary::before{ transform:rotate(-90deg); }
+  .film-tx summary::-webkit-details-marker, .coach-tx summary::-webkit-details-marker{ display:none; }
+  .film-tx summary, .coach-tx summary{ list-style:none; }
+  .bb-done, .bb-listen{ min-width:44px; justify-content:center; }
+  .linkbtn{ min-height:44px; display:inline-flex; align-items:center; }
+  .logo{ min-height:44px; }
+}
+
+/* Small type: nothing a learner reads is under 12px, and long lines stop near 75 characters. */
+sup.cite{ font-size:max(.68em, 12px); }
+.evidence p{ max-width:72ch; }
+.sources{ max-width:76ch; }
+.flegal{ max-width:84ch; }
+
 .lang-pick{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 12px; border:1px solid #A9A6A2; background:#fff; color:#393630; font-size:.85rem; font-weight:600; white-space:nowrap; }
 .lang-pick:hover{ border-color:#393630; }
 .lang-pick select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }

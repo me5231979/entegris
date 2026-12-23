@@ -195,6 +195,12 @@ embedded). No italic emphasis anywhere.
 The direction came from an audit with the `unslop` skill (in
 `.claude/skills/unslop`, by Damir Sokolovsky, CC BY 4.0).
 
+A second audit added, in `src/polish.css` under "second audit": the scroll hint is a strip of its
+own above the bottom bar and never covers page text; quiz questions sit inside their box; the
+belief statement holds the middle of its page; every control is at least 44px on a phone;
+citation numbers are at least 12px; long lines stop near 75 characters. Keep these when the
+page changes: a hint or label must never float over page text.
+
 ## Privacy
 
 Progress is stored in `localStorage` under `vucaess-page` and
