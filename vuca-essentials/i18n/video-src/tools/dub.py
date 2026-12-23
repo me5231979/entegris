@@ -241,6 +241,46 @@ def plan(en, vlen, ph, fmin, fmax, max_tempo=1.12):
     return A, Dn, pieces, caps
 
 
+FIXED = os.environ.get('DUB_FIXED') == '1'        # coach clips: leave the picture's timing alone and put each line of the voice where the picture has it (the lips are then re-rendered to the voice)
+PIC = os.environ.get('DUB_PIC')                    # coach clips: a picture to use in place of base/<name>.mp4, e.g. the lip-synced one ("{name}" is replaced)
+STAGE = os.environ.get('DUB_STAGE', '')            # "pic": write only tmp/<lang>/<name>.pic.mp4 (the picture on the new timeline, no labels, with the voice) for the lip-sync render
+PIC_READY = os.environ.get('DUB_PIC_READY') == '1'  # DUB_PIC is already on the new timeline (it is the lip-synced tmp/<lang>/<name>.pic.mp4): do not re-time it again
+
+
+def plan_fixed(en, vlen, ph, soft=0.12, late_max=0.4):
+    """Coach clips with re-rendered lips. The voice keeps its own pace; the picture is never made faster.
+    Each line starts where the picture has it. If the voice needs longer than the picture gives a line,
+    the picture is slowed there (up to `soft` without anything else giving), and beyond that the next
+    line may start up to `late_max` seconds after its picture; if the voice needs less, it waits.
+    Returns P (new time of each line's picture start), pieces, caption times and the total length."""
+    N = len(en)
+    A = [c[0] for c in en] + [vlen]
+    P, Vs = [A[0]], [A[0]]
+    for i in range(N - 1):
+        slot = A[i + 1] - A[i]
+        nat = ph[i + 1]['sp_s'] - ph[i]['sp_s']
+        if Vs[i] + nat <= P[i] + slot:
+            P.append(P[i] + slot)
+            Vs.append(P[-1])
+        else:
+            excess = Vs[i] + nat - (P[i] + slot)
+            late = min(late_max, max(0.0, excess - soft * slot))
+            Vs.append(Vs[i] + nat)
+            P.append(Vs[-1] - late)
+    total = max(P[-1] + (vlen - A[N - 1]), Vs[-1] + (ph[-1]['sp_e'] - ph[-1]['sp_s']) + 0.5) + TAIL
+    pieces, caps = [], []
+    for i in range(N):
+        a = max(ph[i]['seg_s'], ph[i]['sp_s'] - 0.08)
+        b = min(ph[i]['seg_e'], ph[i]['sp_e'] + 0.15)
+        pieces.append({'at': max(0.0, Vs[i] - (ph[i]['sp_s'] - a)), 'a': a, 'b': b, 'tempo': 1.0})
+        caps.append([Vs[i], Vs[i] + (ph[i]['sp_e'] - ph[i]['sp_s'])])
+    for i in range(N):
+        s, e = caps[i]
+        nxt = caps[i + 1][0] - 0.06 if i + 1 < N else total
+        caps[i] = [max(0.0, s - 0.06), max(s + 0.5, min(e + 0.4, nxt))]
+    return P, pieces, caps, total
+
+
 def warp_points(A, Dn):
     """Pairs (new time, English time), from 0 to the end."""
     pts = [(0.0, 0.0)]
@@ -417,11 +457,21 @@ def build(lang, name, strings, report):
     else:
         ph, warn = split(voice, texts)
         match = None
-    A, Dn, pieces, caps = plan(en, vlen, ph, fmin, fmax)
-    total = Dn[-1]
-    pts = warp_points(A, Dn)
-    if pts[-1][1] < vlen - 0.02:
+    if coach and PIC:
+        pic = PIC.replace('{name}', name)
+    if coach and FIXED:
+        Dn, pieces, caps, total = plan_fixed(en, vlen, ph)
+        pts = [(0.0, 0.0)]
+        for a, d in zip([c[0] for c in en], Dn):
+            if d > pts[-1][0] + 0.02 and a > pts[-1][1] + 0.02:
+                pts.append((d, a))
         pts.append((total, vlen))
+    else:
+        A, Dn, pieces, caps = plan(en, vlen, ph, fmin, fmax)
+        total = Dn[-1]
+        pts = warp_points(A, Dn)
+        if pts[-1][1] < vlen - 0.02:
+            pts.append((total, vlen))
     vt = tmp + name + '-voice.wav'
     voice_track(voice, pieces, total, vt)
     vtt = 'WEBVTT\n\n' + ''.join('%s --> %s\n%s\n\n' % (ts(s), ts(min(e, total)), t) for (s, e), t in zip(caps, texts))
@@ -433,12 +483,23 @@ def build(lang, name, strings, report):
         json.dump({'pts': pts, 'total': total, 'voice': vt}, open(tmp + 'overview-plan.json', 'w'))
         report[name] = rep
         return
+    rep['pts'] = [[round(d, 3), round(a, 3)] for d, a in pts]
+    rep['pieces'] = [[round(p['at'], 3), round(p['a'], 3), round(p['b'], 3)] for p in pieces]
     # picture, re-timed segment by segment
     cmd = ['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', pic]
     fc, segs = [], list(zip(pts, pts[1:]))
+    if coach and PIC and PIC_READY:
+        segs = [((0.0, 0.0), (total, total))]
+    if coach and STAGE == 'pic':
+        fc.append(''.join('[0:v]trim=%.3f:%.3f,setpts=(PTS-STARTPTS)*%.5f[s%d];' % (a0, a1, (d1 - d0) / (a1 - a0), k) for k, ((d0, a0), (d1, a1)) in enumerate(segs))
+                  + ''.join('[s%d]' % k for k in range(len(segs))) + 'concat=n=%d:v=1:a=0,fps=24,tpad=stop_mode=clone:stop_duration=2[base]' % len(segs))
+        run(*(cmd + ['-i', vt, '-filter_complex', fc[0], '-map', '[base]', '-map', '1:a', '-t', '%.3f' % total, '-c:v', 'libx264', '-preset', 'medium', '-crf', '14',
+                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', tmp + name + '.pic.mp4']))
+        report[name] = rep
+        return
     for k, ((d0, a0), (d1, a1)) in enumerate(segs):
         fc.append('[0:v]trim=%.3f:%.3f,setpts=(PTS-STARTPTS)*%.5f[s%d]' % (a0, a1, (d1 - d0) / (a1 - a0), k))
-    fc.append(''.join('[s%d]' % k for k in range(len(segs))) + 'concat=n=%d:v=1:a=0,fps=24,tpad=stop_mode=clone:stop_duration=1[base]' % len(segs))
+    fc.append(''.join('[s%d]' % k for k in range(len(segs))) + 'concat=n=%d:v=1:a=0,fps=24,tpad=stop_mode=clone:stop_duration=%.2f[base]' % (len(segs), max(1.0, total - pts[-1][0] + 1.0)))
     cur, nin, wide = 'base', 1, []
     if coach:
         lab = []

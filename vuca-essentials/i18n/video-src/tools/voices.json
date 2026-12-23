@@ -197,10 +197,10 @@
  },
  "en": {
   "coach": {
-   "voice_id": "x3czyiHSDFVJx5YMGPV6",
-   "name": "Bryan - Rich & Bold",
-   "accent": "en-american",
-   "why": "Clear, full-band American male voice with a strong low end. Chosen by measurement after the first coach voice sounded muffled: it had almost nothing above 6 kHz."
+   "voice_id": "LBx9hD0nDyLqCrog9zzj",
+   "name": "Gerome",
+   "accent": "en-filipino",
+   "why": "Calm, deep, middle-aged male voice with Filipino-accented English, chosen to fit the man on screen. Measured before use: pitch about 110 Hz, the same as the clips' original voice, and full band (clear up to 9 kHz)."
   }
  }
 }

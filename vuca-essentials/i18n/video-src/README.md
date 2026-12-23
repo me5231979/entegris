@@ -10,6 +10,7 @@ uses `assets/video/<lang>/`.
 |---|---|
 | `voice/<lang>/` | One recorded voice track per video (`<name>.mp3`), its word timings (`<name>.words.json`), the exact text sent for recording (`prompts.json`) and a cost record (`ledger.json`). `*.take1.*` files are first takes that were replaced. |
 | `base/` | The five coach clips without burned-in labels, plus the cut list for each (`coach-*.json`). |
+| `lipsync/en/` | The five English coach clips, still without labels, on the timeline of the English voice and with the coach's lips re-rendered to it. The English clips are built from these. |
 | `overview/` | The 99-second overview as an HTML composition: `index.html` (English), `loc-<lang>.html` (one per language), pictures in `img/`. |
 | `tools/` | The scripts that assemble the videos and check them. |
 | `tools/page-tools/` | The scripts that test a built language page. |

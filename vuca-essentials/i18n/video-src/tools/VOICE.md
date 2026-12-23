@@ -68,22 +68,46 @@ Load with ToolSearch: `select:mcp__ElevenLabs__creative_create_flow,mcp__ElevenL
    and, as a native speaker reading the heard text, anything in the script itself that a voice actor
    would stumble over.
 
-## English coach clips, re-voiced
+## English coach clips: voice and lip sync
 
-The first English coach voice sounded muffled: it had almost no sound above
-6 kHz, in every clip. All five English clips are now recordings of the exact
-scripts in the coach voice listed under `en` in `voices.json`
-(`voice/en/coach-*.mp3` with their `words.json`, 1,104 credits in total). The
-pictures are re-timed to them with `dub.py en coach-welcome coach-ask
-coach-match coach-tell coach-close`, the same way as the other languages. For
-that run, put each recording at `tts/en/<name>.wav` with its `words.json`.
+The English coach clips are recordings of the exact scripts in the coach
+voice listed under `en` in `voices.json` (`voice/en/coach-*.mp3` with their
+`words.json`), and the lips in every shot where the coach speaks to the
+camera are re-rendered to that voice. `lipsync/en/coach-*.mp4` holds those
+re-rendered pictures, without labels, so the clips can be rebuilt without
+paying for the lip sync again.
+
+Earlier versions failed in three ways, each worth avoiding: the video model's
+own voice had nothing above 3 kHz and sounded muffled; an American announcer
+voice did not fit the man on screen; and re-timing the picture to a new voice
+never makes lips match.
+
+To rebuild from the saved pictures (put each recording at
+`tts/en/<name>.wav` with its `words.json` first):
+
+    DUB_FIXED=1 DUB_PIC="lipsync/en/{name}.mp4" DUB_PIC_READY=1 \
+      python3 dub.py en coach-welcome coach-ask coach-match coach-tell coach-close
+
+To change the voice or the words, the lips must be rendered again:
+
+1. `DUB_FIXED=1 DUB_STAGE=pic python3 dub.py en <names>` writes
+   `tmp/en/<name>.pic.mp4`: the label-free picture on the new timeline, with
+   the voice. Each line starts where the picture has it. The voice keeps its
+   own pace and the picture is never made faster; where a line needs more
+   room the picture is slowed (15% at most so far).
+2. Lip-sync that picture to its voice (Higgsfield model `sync_so`, mode
+   `cut_off`) with one `segments` entry per shot where the coach speaks to the
+   camera, each with a point on his face. The shot times are the cuts in
+   `base/<name>.json` mapped through `pts` in `out/en/report.json`. About 3.6
+   credits per second of video.
+3. Run the rebuild command above with `DUB_PIC` set to the lip-synced files.
 
 Two rules for the English clips:
 
 - The page states each clip's length, and a translation finds its video by
   that number, so no two English videos may round to the same number of
-  seconds. `build.py` stops if they do. `coach-tell` is built with
-  `DUB_TAIL=0.6` (0.6 seconds more after the last word) for this reason.
+  seconds. `build.py` stops if they do. `DUB_TAIL` adds time after the last
+  word if two ever collide.
 - For coach clips, `dub.py` takes the picture time of each line from
   `base/<name>.json`, not from the published English captions, because those
   captions move when an English clip is re-voiced.
