@@ -15,8 +15,16 @@ The reference build is `vuca/` (33 clips, about 13 minutes).
   is not a button: read the page before writing the line.
 - Do not read the page aloud. Add the why, the one thing to notice, and the
   instruction. 40 to 90 words a page; 15 to 30 seconds.
-- Open each section with "Section N: <name>." so audio-only listeners keep
-  their place.
+- Open each section by naming it in a sentence ("Section one is Ask.") so
+  audio-only listeners keep their place.
+- Write every clip as whole spoken sentences, sub clips included. A label
+  and a colon ("Stabilize: what changed, the priority, the checkpoint."), a
+  one-word opener ("Volatility.") or a question answered by a fragment reads
+  fine on screen and sounds like broken English when a voice reads it word
+  for word. The page text can stay short; the spoken line cannot.
+- Use the contractions a person would say ("it's", "you'll", "don't"), in
+  every clip. A course that mixes "I'll" on one page and "It is" on the next
+  sounds like two writers.
 - The same copy rules as the page: no em or en dashes, no filler, no forced
   triads. Write numbers the way they should be spoken ("twelve", "seven out
   of eight").
