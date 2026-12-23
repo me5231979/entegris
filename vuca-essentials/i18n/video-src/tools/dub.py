@@ -245,6 +245,8 @@ FIXED = os.environ.get('DUB_FIXED') == '1'        # coach clips: leave the pictu
 PIC = os.environ.get('DUB_PIC')                    # coach clips: a picture to use in place of base/<name>.mp4, e.g. the lip-synced one ("{name}" is replaced)
 STAGE = os.environ.get('DUB_STAGE', '')            # "pic": write only tmp/<lang>/<name>.pic.mp4 (the picture on the new timeline, no labels, with the voice) for the lip-sync render
 PIC_READY = os.environ.get('DUB_PIC_READY') == '1'  # DUB_PIC is already on the new timeline (it is the lip-synced tmp/<lang>/<name>.pic.mp4): do not re-time it again
+PLAN = os.environ.get('DUB_PLAN')                  # with DUB_PIC_READY: the plan saved when that picture was made ("{name}" is replaced); default tmp/<lang>/<name>.plan.json
+GREEDY = os.environ.get('DUB_GREEDY') == '1'       # the first fixed plan (used for the English clips); the default now spreads any slow-down evenly
 
 
 def plan_fixed(en, vlen, ph, soft=0.12, late_max=0.4):
@@ -279,6 +281,73 @@ def plan_fixed(en, vlen, ph, soft=0.12, late_max=0.4):
         nxt = caps[i + 1][0] - 0.06 if i + 1 < N else total
         caps[i] = [max(0.0, s - 0.06), max(s + 0.5, min(e + 0.4, nxt))]
     return P, pieces, caps, total
+
+
+def plan_even(en, vlen, ph, tail=0.5, tries=((0.35, 0.45, 1.0), (0.6, 0.7, 1.0), (0.6, 0.7, 1.03), (0.6, 0.7, 1.06), (0.6, 0.7, 1.09)), fine=1.22):
+    """Coach clips with re-rendered lips, for a voice that needs more room than the picture has.
+    The picture is never made faster. Where the voice needs more time the picture is slowed, and the
+    slow-down is spread so that no stretch of picture is slowed more than it has to be: a line may start
+    a little before its picture or a little after. `tries` are (seconds early, seconds late, voice tempo),
+    used in order until no stretch of picture is slowed by more than `fine`: first the lines are allowed
+    further from their pictures, and only then is the voice sped up a little.
+    Returns P (new time of each line's picture start), pieces, caption times and the total length."""
+    N = len(en)
+    A = [c[0] for c in en] + [vlen]
+    slot = [A[i + 1] - A[i] for i in range(N)]
+
+    def solve(early, late, tempo):
+        dur = [(ph[i]['sp_e'] - ph[i]['sp_s']) / tempo for i in range(N)]
+        gap = [min(max((ph[i + 1]['sp_s'] - ph[i]['sp_e']) / tempo, 0.2), 0.45) for i in range(N - 1)]
+        need = [dur[i] + gap[i] for i in range(N - 1)]
+
+        def dmax(F):                       # how late each line may start and the rest still fit
+            m = [0.0] * N
+            m[N - 1] = min(late, F * slot[N - 1] - dur[N - 1] - tail - TAIL)
+            for i in range(N - 2, -1, -1):
+                m[i] = min(late, m[i + 1] - need[i] + F * slot[i])
+            return m
+
+        def ok(F):
+            m = dmax(F)
+            return m[0] >= 0 and all(x >= -early for x in m)
+        lo, hi = 1.0, 4.0
+        if ok(1.0):
+            hi = 1.0
+        else:
+            for _ in range(40):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if ok(mid) else (mid, hi)
+        F = hi + (0.0 if hi == 1.0 else 1e-4)
+        m = dmax(F)
+        P, Vs, d = [A[0]], [A[0]], 0.0
+        for i in range(N - 1):
+            st = max(slot[i], d + need[i] - min(m[i + 1], 0.15))            # first choice: start the next line on its picture, or nearly
+            if st > 1.1 * slot[i]:                                          # too slow for that: let the line start later instead
+                st = max(1.1 * slot[i], d + need[i] - m[i + 1])
+            st = min(F * slot[i], max(st, slot[i]))
+            d = min(m[i + 1], max(d + need[i] - st, min(0.0, m[i + 1]), -early))
+            P.append(P[i] + st)
+            Vs.append(P[i + 1] + d)
+        total = max(P[-1] + slot[N - 1], Vs[-1] + dur[N - 1] + tail) + TAIL
+        return F, P, Vs, dur, total
+    for early, late, tempo in tries:
+        F, P, Vs, dur, total = solve(early, late, tempo)
+        if F <= fine:
+            break
+    pieces, caps = [], []
+    for i in range(N):
+        a = max(ph[i]['seg_s'], ph[i]['sp_s'] - 0.08)
+        b = min(ph[i]['seg_e'], ph[i]['sp_e'] + 0.15)
+        pieces.append({'at': max(0.0, Vs[i] - (ph[i]['sp_s'] - a) / tempo), 'a': a, 'b': b, 'tempo': tempo})
+        caps.append([Vs[i], Vs[i] + dur[i]])
+    for i in range(N):
+        s, e = caps[i]
+        nxt = caps[i + 1][0] - 0.06 if i + 1 < N else total
+        caps[i] = [max(0.0, s - 0.06), max(s + 0.5, min(e + 0.4, nxt))]
+    return P, pieces, caps, total
+
+
+PLANNER = plan_fixed if GREEDY else plan_even
 
 
 def warp_points(A, Dn):
@@ -459,13 +528,24 @@ def build(lang, name, strings, report):
         match = None
     if coach and PIC:
         pic = PIC.replace('{name}', name)
+    plan_file = PLAN.replace('{name}', name) if PLAN else tmp + name + '.plan.json'
     if coach and FIXED:
-        Dn, pieces, caps, total = plan_fixed(en, vlen, ph)
-        pts = [(0.0, 0.0)]
-        for a, d in zip([c[0] for c in en], Dn):
-            if d > pts[-1][0] + 0.02 and a > pts[-1][1] + 0.02:
-                pts.append((d, a))
-        pts.append((total, vlen))
+        if PIC and PIC_READY and os.path.isfile(plan_file):
+            # the lip-synced picture was rendered on this exact timeline: use it, never work it out again
+            saved = json.load(io.open(plan_file, encoding='utf-8'))
+            pieces, caps, total, pts = saved['pieces'], saved['caps'], saved['total'], [tuple(x) for x in saved['pts']]
+        else:
+            if PIC and PIC_READY:
+                sys.exit('no saved plan for %s (%s): the lip-synced picture cannot be lined up without it' % (name, plan_file))
+            Dn, pieces, caps, total = PLANNER(en, vlen, ph)
+            pts = [(0.0, 0.0)]
+            for a, d in zip([c[0] for c in en], Dn):
+                if d > pts[-1][0] + 0.02 and a > pts[-1][1] + 0.02:
+                    pts.append((d, a))
+            pts.append((total, vlen))
+            if STAGE == 'pic':
+                json.dump({'pieces': pieces, 'caps': caps, 'total': total, 'pts': pts, 'voice_tempo': max(p['tempo'] for p in pieces)},
+                          io.open(tmp + name + '.plan.json', 'w', encoding='utf-8'), indent=1)
     else:
         A, Dn, pieces, caps = plan(en, vlen, ph, fmin, fmax)
         total = Dn[-1]

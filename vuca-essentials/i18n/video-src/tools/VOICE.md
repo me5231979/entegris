@@ -68,39 +68,55 @@ Load with ToolSearch: `select:mcp__ElevenLabs__creative_create_flow,mcp__ElevenL
    and, as a native speaker reading the heard text, anything in the script itself that a voice actor
    would stumble over.
 
-## English coach clips: voice and lip sync
+## Coach clips: voice and lip sync
 
-The English coach clips are recordings of the exact scripts in the coach
-voice listed under `en` in `voices.json` (`voice/en/coach-*.mp3` with their
-`words.json`), and the lips in every shot where the coach speaks to the
-camera are re-rendered to that voice. `lipsync/en/coach-*.mp4` holds those
-re-rendered pictures, without labels, so the clips can be rebuilt without
-paying for the lip sync again.
+In a lip-synced language, the lips in every shot where the coach speaks to
+the camera are re-rendered to that language's coach voice.
+`lipsync/<lang>/coach-*.mp4` holds those pictures, without labels, and
+`coach-*.plan.json` beside each one is the timeline it was rendered on. The
+clips are built from the two together, so they can be rebuilt without paying
+for the lip sync again. Lip-synced so far: `en`, `zh-CN`. The other
+languages are still voice-over dubs with the picture re-timed to the voice.
 
-Earlier versions failed in three ways, each worth avoiding: the video model's
-own voice had nothing above 3 kHz and sounded muffled; an American announcer
-voice did not fit the man on screen; and re-timing the picture to a new voice
-never makes lips match.
+The English coach voice is the one listed under `en` in `voices.json`
+(`voice/en/coach-*.mp3` with their `words.json`). Earlier English versions
+failed in three ways, each worth avoiding: the video model's own voice had
+nothing above 3 kHz and sounded muffled; an American announcer voice did not
+fit the man on screen; and re-timing the picture to a new voice never makes
+lips match.
 
-To rebuild from the saved pictures (put each recording at
-`tts/en/<name>.wav` with its `words.json` first):
+To rebuild a language from its saved pictures (put each recording at
+`tts/<lang>/<name>.wav` with its `words.json` first):
 
-    DUB_FIXED=1 DUB_PIC="lipsync/en/{name}.mp4" DUB_PIC_READY=1 \
-      python3 dub.py en coach-welcome coach-ask coach-match coach-tell coach-close
+    DUB_FIXED=1 DUB_PIC="lipsync/<lang>/{name}.mp4" DUB_PLAN="lipsync/<lang>/{name}.plan.json" DUB_PIC_READY=1 \
+      python3 dub.py <lang> coach-welcome coach-ask coach-match coach-tell coach-close
 
-To change the voice or the words, the lips must be rendered again:
+To lip-sync a language, or to change a voice or its words:
 
-1. `DUB_FIXED=1 DUB_STAGE=pic python3 dub.py en <names>` writes
-   `tmp/en/<name>.pic.mp4`: the label-free picture on the new timeline, with
-   the voice. Each line starts where the picture has it. The voice keeps its
-   own pace and the picture is never made faster; where a line needs more
-   room the picture is slowed (15% at most so far).
-2. Lip-sync that picture to its voice (Higgsfield model `sync_so`, mode
-   `cut_off`) with one `segments` entry per shot where the coach speaks to the
-   camera, each with a point on his face. The shot times are the cuts in
-   `base/<name>.json` mapped through `pts` in `out/en/report.json`. About 3.6
-   credits per second of video.
-3. Run the rebuild command above with `DUB_PIC` set to the lip-synced files.
+1. `DUB_FIXED=1 DUB_STAGE=pic python3 dub.py <lang> <names>` writes
+   `tmp/<lang>/<name>.pic.mp4` (the label-free picture on the new timeline),
+   its voice track and `<name>.plan.json`. The picture is never made faster.
+   Where the voice needs more room the picture is slowed, and the slow-down
+   is spread evenly: a line may start a little before or after its picture,
+   and only if a stretch would still be slowed by more than 1.22 is the voice
+   sped up, by 9% at most. (The English clips were made with the first
+   version of this plan, `DUB_GREEDY=1`; their saved plans keep them exact.)
+2. `python3 arifcut.py build <lang>` joins every shot where the coach is on
+   camera, from all five clips, into one video with its voice
+   (`cut/<lang>/arif.mp4`, `arif.mp3`) and lists one lip-sync segment per
+   shot in `manifest.json`. Only these shots are paid for: about 100 seconds
+   a language instead of about 180.
+3. Lip-sync that video to that voice (Higgsfield model `sync_so`, mode
+   `cut_off`, the manifest's `segments`). About 3.6 credits per second:
+   362 credits for `zh-CN`. Save the result as `cut/<lang>/arif.synced.mp4`.
+4. `python3 arifcut.py splice <lang>` checks that the frames came back in
+   the same order and puts them back into each picture
+   (`sync/<lang>/<name>.raw.mp4`).
+5. Run the rebuild command above with `DUB_PIC` set to those files, then
+   `python3 i18n.py lengths` and `python3 build.py`.
+
+The five English clips were lip-synced whole, one clip at a time, before
+step 2 existed (640 credits).
 
 Two rules for the English clips:
 
