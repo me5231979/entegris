@@ -67,3 +67,11 @@ Load with ToolSearch: `select:mcp__ElevenLabs__creative_create_flow,mcp__ElevenL
    (sum of every credit cost the tools reported, generations and transcriptions); anything that failed;
    and, as a native speaker reading the heard text, anything in the script itself that a voice actor
    would stumble over.
+
+## English welcome clip, re-voiced
+
+The generated speech in the English `coach-welcome` clip had four wrong words.
+Its voice is now a recording of the exact script (`voice/en/coach-welcome.mp3`,
+coach voice from `voices.json`, 176 credits), and the picture is re-timed to it
+with `dub.py en coach-welcome`, the same way as the other languages. For that
+run, put the recording at `tts/en/coach-welcome.wav` with its `words.json`.

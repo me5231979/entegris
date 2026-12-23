@@ -58,10 +58,8 @@
   "bc981983": "Suivant",
   "450bdc4d": "Tout le cours en une vidéo de 99 secondes, à la page suivante.",
   "8b39a2f1": "Vu du terrain : Arif se présente",
-  "6d0a93bd": "Arif, chef d’équipe, parle face à la caméra, avec de courtes scènes tournées dans l’atelier et des mots clés à l’écran. 28 secondes, avec sous-titres et transcription.",
   "5d12bd53": "Lire",
   "eefa2e91": "la vidéo : Arif se présente",
-  "4a4f0d5b": "28 secondes",
   "1201f5be": "Sous-titres",
   "5aab6261": "Vu du terrain &middot; facultatif",
   "c2adca7e": "Voici Arif.",
@@ -605,7 +603,9 @@
   "bbfa773e": "Fermer",
   "2a20c750": "Conversation",
   "0ba83cb8": "Votre question",
-  "c96468bb": "Posez une question sur ce cours"
+  "c96468bb": "Posez une question sur ce cours",
+  "d8e582df": "Arif, chef d’équipe, parle face à la caméra, avec de courtes scènes tournées dans l’atelier et des mots clés à l’écran. 23 secondes, avec sous-titres et transcription.",
+  "de561589": "23 secondes"
  },
  "settings": {
   "4cf59cf7": "VUCA pour les chefs d’équipe : l’essentiel | Entegris",
