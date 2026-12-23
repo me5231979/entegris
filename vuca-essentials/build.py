@@ -77,12 +77,12 @@ GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="cu
          'stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>')
 # the language picker: a native select laid over a small button, so it works with a keyboard, a screen reader and a phone
 PICK_CSS = (
-    '.lang-pick{ position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 12px; border:1px solid #A9A6A2; '
+    '.lang-pick{ position:relative; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 12px; border:1px solid #A9A6A2; '
     'background:#fff; color:#393630; font-size:.85rem; font-weight:600; white-space:nowrap; }\n'
     '.lang-pick:hover{ border-color:#393630; }\n'
     '.lang-pick select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }\n'
     '.lang-pick:focus-within{ outline:2px solid var(--focus,#2A6A83); outline-offset:3px; }\n'
-    '@media (max-width:420px){ .lang-pick{ padding:8px 9px; } .lang-pick svg{ display:none; } }\n'
+    '@media (max-width:420px){ .lang-pick{ padding:8px 8px; } .lang-pick svg{ display:none; } }\n'
     '@media print{ .lang-pick{ display:none; } }\n')
 # Chinese, Japanese and Korean pages: the brand fonts have no such glyphs, so name the system fonts and drop the Latin letter-spacing
 CJK_FONTS = {
@@ -97,7 +97,28 @@ def cjk_css(lang):
     if not f:
         return ''
     return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
-            "html *{ letter-spacing:0 !important; }\nbody{ line-break:strict; }\n" % (f, f, f))
+            "html *, .cover-course{ letter-spacing:0 !important; }\nbody{ line-break:strict; line-height:1.7; }\n"
+            "h1, h2, h3, .cover-title, .bigq{ line-height:1.3; }\n%s" % (f, f, f, "body{ word-break:keep-all; overflow-wrap:anywhere; }\n" if lang == 'ko' else ''))
+
+# This course's own finish on the shared stylesheet. src/style.css is shared with other courses and
+# is not edited here; the differences are made at build time.
+TYPE_SCALE = (.75, .8125, .875, .9375, 1, 1.125, 1.25, 1.5, 1.75, 2, 2.5, 3)
+_SPACING = re.compile(r'(?<![\w-])((?:margin|padding)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?|(?:row-|column-)?gap)(\s*:\s*)([^;{}]+)')
+_PX = re.compile(r'(?<![\w.#])(-?)(\d+(?:\.\d+)?)px')
+_REM = re.compile(r'(font-size\s*:\s*)(\d*\.?\d+)rem')
+
+def polish(css):
+    """Spacing on a 4px grid, type sizes on one scale, then src/polish.css on top."""
+    def px(m):
+        v = float(m.group(2))
+        return m.group(0) if v < 4 else '%s%dpx' % (m.group(1), max(4, int(round(v / 4.0)) * 4))
+    css = _SPACING.sub(lambda m: m.group(1) + m.group(2) + _PX.sub(px, m.group(3)), css)
+    def rem(m):
+        v = float(m.group(2))
+        return m.group(0) if v > 3.2 else '%s%srem' % (m.group(1), ('%g' % min(TYPE_SCALE, key=lambda x: abs(x - v))))
+    css = _REM.sub(rem, css)
+    extra = os.path.join(SRC, 'polish.css')
+    return css + ('\n' + read(SRC, 'polish.css') if os.path.isfile(extra) else '')
 
 RTL_FONTS = {'he': "'Segoe UI','Arial Hebrew','Noto Sans Hebrew',Arial"}
 RTLCSS_DIRS = [os.path.join(HERE, 'node_modules'), os.environ.get('NODE_PATH', '')]
@@ -125,10 +146,11 @@ def rtl_css(css):
 def rtl_extra(lang):
     f = RTL_FONTS.get(lang, "'Segoe UI',Arial")
     return (":root{ --sans:'Open Sans',%s,system-ui,sans-serif; --head:'Roboto Condensed',%s,sans-serif; --label:'Roboto Condensed',%s,sans-serif; }\n"
-            "html *{ letter-spacing:0 !important; }\n"
+            "html *, .cover-course{ letter-spacing:0 !important; }\n"
             "svg.ic-dir, #pgPrev svg, #pgNext svg{ transform:scaleX(-1); }\n"
             "video, .film, .hf, .coach-clip video{ direction:ltr; }\n"
             "sup.cite{ unicode-bidi:isolate; }\n"
+            "h1, h2, h3, .cover-title, .bigq{ line-height:1.2; }\n"
             "@media print{ #printSummary .ps-do::before{ content:'\\2190'; } }\n" % (f, f, f))
 
 def rtl_js(pager_js, app_js):
@@ -298,7 +320,7 @@ def render(tr, langs):
         body = re.sub(r'assets/video/([A-Za-z0-9_.-]+\.(?:mp4|vtt|jpg|webp))', local, body)
         body = re.sub(r'<track([^>]*?)srclang="en" label="English"([^>]*?src="assets/video/%s/[^>]*)>' % re.escape(lang),
                       lambda m: '<track%ssrclang="%s" label="%s"%s>' % (m.group(1), lang, tr['_name'], m.group(2)), body)
-    css = read(SRC, 'style.css')
+    css = polish(read(SRC, 'style.css'))
     if rtl:
         css = rtl_css(css)
     for key, fn in FONTS.items():

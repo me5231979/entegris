@@ -1,0 +1,55 @@
+/* Polish layer for this course only. build.py adds it after src/style.css, which this course
+   shares with other courses and which stays as it is.
+   The direction: steady, exact, a little warm. Red marks the main action and where the learner
+   is. The short red rule sits with the section label and the current step, and nowhere else. */
+
+/* ---- labels: one above each title, with at most one quiet note beside it ---- */
+.lm{ margin-inline-start:12px; padding-inline-start:12px; border-inline-start:1px solid var(--bdh); color:var(--tx3); font-weight:400; }
+.hero ul.meta-line{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 24px; }
+.hero ul.meta-line li:first-child{ color:var(--tx); }
+.cover-course{ letter-spacing:.14em !important; }
+
+/* ---- color: labels, numerals and card edges are neutral ---- */
+.th-light, .th-warm{ --eyebrow:#4F4B45; }
+.hw-step .hw-no, .fcard .abbr, .resp .verb, .tell5 li::before, .coach-b > .coach-h, .acr-line b, .score .big{ color:var(--tx); }
+.amt-n{ color:var(--tx); }
+.amt.amt-side .amt-n{ color:var(--bdh); }
+.amt.amt-side li[aria-current] .amt-n{ color:var(--eg-red); }
+.pp-h{ color:#4F4B45; }
+.logo .ctitle b, .prog-btn b{ color:#393630; }
+.book-bar{ border-top-color:#393630; }
+.prog-panel{ border-top-color:#BFB6AF; }
+.fcard button{ border-top:1px solid var(--bd); }
+.fcard button:hover{ border-color:var(--bdh); }
+.fcard button.flipped{ border-top-color:var(--bdh); }
+.resp{ border-top:1px solid var(--bd); }
+.tell5{ border-top:1px solid var(--bd); }
+.fact{ border-top-color:var(--bdh); }
+.bridge .b-label::before{ background:var(--bdh); }
+
+/* ---- boxes: a hairline card, a quote rule, a dark panel ---- */
+.case, .coach{ border-left:1px solid var(--bd); }
+.moment{ border:1px solid var(--bd); }
+.adult{ border:1px solid var(--bd); }
+.concept, .say, .isle-alert{ border-left-color:var(--bdh); }
+.scene, .film-main, .simcall, .protect, .hero-film{ border-left:0; }
+.sim-result{ border-left-color:rgba(255,255,255,.5); }
+
+/* ---- module notes ("You'll learn", "You'll do", "Time"): a quiet line, not three boxes ---- */
+.lf-chip{ border:0; background:none; padding:0; margin:0 24px 4px 0; gap:8px; }
+.lf-chip b{ color:var(--tx3); }
+
+/* ---- the cover picture carries the cover: no red glow over it, nothing loops ---- */
+.cover-shade{ background:linear-gradient(180deg, rgba(30,28,25,.7) 0%, rgba(30,28,25,.12) 30%, rgba(30,28,25,.35) 62%, rgba(30,28,25,.9) 100%); }
+.cover-scene .cover-shade{ background:
+    linear-gradient(90deg, rgba(30,28,25,.96) 0%, rgba(30,28,25,.8) 34%, rgba(30,28,25,.1) 54%, rgba(30,28,25,0) 100%),
+    linear-gradient(180deg, rgba(30,28,25,.55) 0%, rgba(30,28,25,0) 22%, rgba(30,28,25,0) 66%, rgba(30,28,25,.88) 100%); }
+@media (max-width:760px){
+  .cover-scene .cover-shade{ background:linear-gradient(180deg, rgba(30,28,25,.55) 0%, rgba(30,28,25,0) 12%, rgba(30,28,25,.05) 30%, rgba(30,28,25,.92) 46%, rgba(30,28,25,.97) 100%); }
+}
+@media (max-width:760px) and (min-height:761px){ .cover-floor{ top:5%; right:2%; width:88vw; } }   /* phone: the picture sits between the top label and the course name */
+.page.cur .cover-rings{ animation:none; }
+.page.cur .cover-floor img, .page.cur .cf-in{ animation:none; }
+
+/* ---- progress bars change at once (a width is never animated) ---- */
+.prog-fill, .pbar .fill{ transition:none; }

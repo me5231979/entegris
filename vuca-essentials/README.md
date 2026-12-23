@@ -176,6 +176,25 @@ Roboto Condensed for headlines and labels, Open Sans for body, matched to
 entegris.com (Trade Gothic and Open Sans; Trade Gothic is licensed and is not
 embedded). No italic emphasis anywhere.
 
+## Finish (this course only)
+
+`src/style.css` is shared with other courses and is not edited for this one.
+`build.py` applies this course's finish when it builds:
+
+- Spacing values are moved onto a 4px grid and type sizes onto one scale
+  (`polish()` in `build.py`).
+- `src/polish.css` is added on top. It keeps red for the main action and for
+  where the learner is (the rule beside the section label, the current step),
+  makes labels, numerals and card edges neutral, removes the red glow and the
+  looping motion on the cover, and reduces the box styles to three.
+- Each section title has one label. A label may carry one quiet note beside
+  it, written as `<span class="lm">`, for example "Module B | Objective 1".
+- Chinese, Japanese, Korean and Hebrew pages get their own line height and
+  line breaking, and no letter-spacing.
+
+The direction came from an audit with the `unslop` skill (in
+`.claude/skills/unslop`, by Damir Sokolovsky, CC BY 4.0).
+
 ## Privacy
 
 Progress is stored in `localStorage` under `vucaess-page` and
