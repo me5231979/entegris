@@ -239,6 +239,9 @@ def video_lengths(tr, lang, body_src):
             sys.exit('video length: expected one "%d" in the %s translation of %s, found %d' % (was, lang, where, len(hits)))
         return re.sub(r'(?<!\d)%d(?!\d)' % was, str(now), text)
 
+    rounded = [round(en[n]) for n in TIMED_VIDEOS if n in en]
+    if len(set(rounded)) != len(rounded):      # each stated length is how a translation finds its video
+        sys.exit('two English videos round to the same number of seconds (%s). Make one a little longer: see DUB_TAIL in i18n/video-src/tools/dub.py' % sorted(rounded))
     by_number = {round(en[n]): n for n in TIMED_VIDEOS if n in en and n in mine}
     for uid, text in english.items():
         for was, name in by_number.items():

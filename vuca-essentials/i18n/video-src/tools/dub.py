@@ -205,6 +205,8 @@ def split_words(audio, texts, words):
 
 
 # ---------------------------------------------------------------- the new timeline
+TAIL = float(os.environ.get('DUB_TAIL', '0'))   # extra seconds held after the last word (two English clips must not round to the same length: the page states each length)
+
 def plan(en, vlen, ph, fmin, fmax, max_tempo=1.12):
     """en: English cues (s, e, text); vlen: English video length; ph: from split().
     Returns D (new picture anchor of each cue start, plus the new end), pieces (where each piece of
@@ -218,7 +220,7 @@ def plan(en, vlen, ph, fmin, fmax, max_tempo=1.12):
         if i < N - 1:
             nat = ph[i]['seg_e'] - ph[i]['seg_s']
         else:
-            nat = (ph[i]['sp_e'] - ph[i]['seg_s']) + max(0.5, vlen - en[-1][1])
+            nat = (ph[i]['sp_e'] - ph[i]['seg_s']) + max(0.5, vlen - en[-1][1]) + TAIL
         tempo = 1.0
         n = nat
         if nat > fmax * ln:
@@ -372,6 +374,8 @@ def label_png(kicker, text, path, lang, W, H):
 def sources(lang, name):
     """(voice file, cue texts)"""
     en = read_vtt(REPO + 'assets/video/%s.vtt' % name)
+    if name in COACH:      # picture times of each line, from the label-free picture's record
+        en = [(c['s'], c['e'], c['text']) for c in json.load(io.open(V + 'base/%s.json' % name, encoding='utf-8'))['cues']]
     if lang == 'en':
         a = V + 'tts/en/%s.wav' % name
         if not os.path.exists(a):
@@ -477,7 +481,7 @@ def build(lang, name, strings, report):
     else:
         venc = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '900k', '-bufsize', '1800k']
     cmd += ['-filter_complex', ';'.join(fc), '-map', '[%s]' % cur, '-map', '[a]', '-t', '%.3f' % total] + venc + [
-        '-pix_fmt', 'yuv420p', '-profile:v', 'main', '-g', '48', '-movflags', '+faststart', '-ac', '1', '-c:a', 'aac', '-b:a', '72k', dst]
+        '-pix_fmt', 'yuv420p', '-profile:v', 'main', '-g', '48', '-movflags', '+faststart', '-ac', '1', '-c:a', 'aac', '-b:a', '112k', dst]
     run(*cmd)
     if coach:
         run('ffmpeg', '-nostdin', '-y', '-v', 'error', '-ss', '%.2f' % to_new(pts, meta['poster']), '-i', dst, '-frames:v', '1', '-q:v', '4', out + name + '.jpg')

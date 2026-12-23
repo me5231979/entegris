@@ -194,5 +194,13 @@
    "accent": "zh-taiwan-mandarin",
    "why": "adult Taiwanese Mandarin male"
   }
+ },
+ "en": {
+  "coach": {
+   "voice_id": "x3czyiHSDFVJx5YMGPV6",
+   "name": "Bryan - Rich & Bold",
+   "accent": "en-american",
+   "why": "Clear, full-band American male voice with a strong low end. Chosen by measurement after the first coach voice sounded muffled: it had almost nothing above 6 kHz."
+  }
  }
 }

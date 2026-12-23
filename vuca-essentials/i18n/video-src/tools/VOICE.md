@@ -68,10 +68,25 @@ Load with ToolSearch: `select:mcp__ElevenLabs__creative_create_flow,mcp__ElevenL
    and, as a native speaker reading the heard text, anything in the script itself that a voice actor
    would stumble over.
 
-## English welcome clip, re-voiced
+## English coach clips, re-voiced
 
-The generated speech in the English `coach-welcome` clip had four wrong words.
-Its voice is now a recording of the exact script (`voice/en/coach-welcome.mp3`,
-coach voice from `voices.json`, 176 credits), and the picture is re-timed to it
-with `dub.py en coach-welcome`, the same way as the other languages. For that
-run, put the recording at `tts/en/coach-welcome.wav` with its `words.json`.
+The first English coach voice sounded muffled: it had almost no sound above
+6 kHz, in every clip. All five English clips are now recordings of the exact
+scripts in the coach voice listed under `en` in `voices.json`
+(`voice/en/coach-*.mp3` with their `words.json`, 1,104 credits in total). The
+pictures are re-timed to them with `dub.py en coach-welcome coach-ask
+coach-match coach-tell coach-close`, the same way as the other languages. For
+that run, put each recording at `tts/en/<name>.wav` with its `words.json`.
+
+Two rules for the English clips:
+
+- The page states each clip's length, and a translation finds its video by
+  that number, so no two English videos may round to the same number of
+  seconds. `build.py` stops if they do. `coach-tell` is built with
+  `DUB_TAIL=0.6` (0.6 seconds more after the last word) for this reason.
+- For coach clips, `dub.py` takes the picture time of each line from
+  `base/<name>.json`, not from the published English captions, because those
+  captions move when an English clip is re-voiced.
+
+Before choosing a voice, measure a sample of it: the share of sound between
+8 and 12 kHz should be within about 10 dB of the narrator's.
